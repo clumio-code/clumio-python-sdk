@@ -44,8 +44,8 @@ class EBSRestoreTarget:
             tags that were applied
             to the original volume. to find the tags that were applied to the original
             volume,
-            use the [get /backups/aws/ebs-volumes](#operation/list-aws-ebs-volumes) endpoint
-            to display the original volume's tag keys (`tags.key`) and tag values
+            use the [get /backups/aws/ebs-volumes](#operation/list-backup-aws-ebs-volumes)
+            endpoint to display the original volume's tag keys (`tags.key`) and tag values
             (`tags.value`).
 
         Type:

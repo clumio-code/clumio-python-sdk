@@ -24,9 +24,11 @@ class ListGcpConnectionsV1FilterT(base_controller_filter_types.BaseControllerFil
     ProjectId: Optional[dict[Literal['contains'], str]] = None
     ProjectName: Optional[dict[Literal['contains'], str]] = None
     ConnectionStatus: Optional[dict[Literal['in'], list]] = None
+    OrganizationalUnitId: Optional[dict[Literal['in', 'not_in'], list]] = None
 
 
 class ListGcpConnectionsV1FilterTypeDef(TypedDict, total=False):
     project_id: Mapping[Literal['$contains'], str]
     project_name: Mapping[Literal['$contains'], str]
     connection_status: Mapping[Literal['$in'], list]
+    organizational_unit_id: Mapping[Literal['$in', '$not_in'], list]

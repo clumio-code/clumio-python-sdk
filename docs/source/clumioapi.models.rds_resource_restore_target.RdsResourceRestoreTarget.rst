@@ -37,6 +37,7 @@ clumioapi.models.rds\_resource\_restore\_target.RdsResourceRestoreTarget
       ~RdsResourceRestoreTarget.OptionGroupName
       ~RdsResourceRestoreTarget.ParameterGroupName
       ~RdsResourceRestoreTarget.SecurityGroupNativeIds
+      ~RdsResourceRestoreTarget.ShouldRestoreAsSnapshot
       ~RdsResourceRestoreTarget.SubnetGroupName
       ~RdsResourceRestoreTarget.Tags
    

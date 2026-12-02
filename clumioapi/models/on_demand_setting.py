@@ -24,8 +24,8 @@ class OnDemandSetting:
             support additional settings, this field is `null`.
 
         BackupAwsRegion:
-            The region in which this backup is stored. this might be used for cross-region
-            backup.
+            `us-east-1`, `us-west-2`, ...
+            if no value is provided, it defaults to in-region (the asset's source region).
 
         RetentionDuration:
             The retention time for this sla. for example, to retain the backup for 1 month,

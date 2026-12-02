@@ -43,6 +43,7 @@ clumioapi.models.create\_gcp\_connection\_response.CreateGCPConnectionResponse
       ~CreateGCPConnectionResponse.ProjectId
       ~CreateGCPConnectionResponse.ProjectName
       ~CreateGCPConnectionResponse.ProjectNumber
+      ~CreateGCPConnectionResponse.RegionConfiguration
       ~CreateGCPConnectionResponse.Regions
       ~CreateGCPConnectionResponse.TemplatePermissionSet
       ~CreateGCPConnectionResponse.Token

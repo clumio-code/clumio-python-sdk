@@ -49,6 +49,10 @@ class ReadEC2BackupResponse:
         BackupTier:
             The tier to which the backup is tagged to.
 
+        BootMode:
+            The firmware the backed up instance boots with. empty for backups taken before
+            this was recorded.
+
         BrowsingFailedReason:
             The reason that browsing is unavailable for the backup.
             if browse indexing is successful, then this field has a value of `null`.
@@ -113,6 +117,11 @@ class ReadEC2BackupResponse:
         Tags:
             The instance tags applied to the original ec2 instance before backup.
 
+        TpmSupport:
+            The nitrotpm version the backed up instance was launched with, for example
+            "v2.0".
+            empty when the instance has none or the backup predates this field.
+
         Type:
             The type of the backup.
 
@@ -141,6 +150,7 @@ class ReadEC2BackupResponse:
     AwsRegion: str | None = None
     BackupAmi: ami_model_.AmiModel | None = None
     BackupTier: str | None = None
+    BootMode: str | None = None
     BrowsingFailedReason: str | None = None
     ExpirationTimestamp: str | None = None
     IamInstanceProfile: iam_instance_profile_model_.IamInstanceProfileModel | None = None
@@ -161,6 +171,7 @@ class ReadEC2BackupResponse:
     StartTimestamp: str | None = None
     SubnetNativeId: str | None = None
     Tags: Sequence[aws_tag_common_model_.AwsTagCommonModel] | None = None
+    TpmSupport: str | None = None
     Type: str | None = None
     UtilizedSizeInBytes: int | None = None
     VpcNativeId: str | None = None
@@ -232,6 +243,9 @@ class ReadEC2BackupResponse:
 
         val = dictionary.get('backup_tier', None)
         val_backup_tier = val
+
+        val = dictionary.get('boot_mode', None)
+        val_boot_mode = val
 
         val = dictionary.get('browsing_failed_reason', None)
         val_browsing_failed_reason = val
@@ -307,6 +321,9 @@ class ReadEC2BackupResponse:
             for value in val:
                 val_tags.append(aws_tag_common_model_.AwsTagCommonModel.from_dictionary(value))
 
+        val = dictionary.get('tpm_support', None)
+        val_tpm_support = val
+
         val = dictionary.get('type', None)
         val_type = val
 
@@ -326,6 +343,7 @@ class ReadEC2BackupResponse:
             val_aws_region,
             val_backup_ami,
             val_backup_tier,
+            val_boot_mode,
             val_browsing_failed_reason,
             val_expiration_timestamp,
             val_iam_instance_profile,
@@ -344,6 +362,7 @@ class ReadEC2BackupResponse:
             val_start_timestamp,
             val_subnet_native_id,
             val_tags,
+            val_tpm_support,
             val_type,
             val_utilized_size_in_bytes,
             val_vpc_native_id,

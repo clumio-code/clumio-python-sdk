@@ -21,7 +21,9 @@ class GlueOrphanFileDeletionConfiguration:
 
         RunRateInHours
 
-        Status
+        Status:
+            Whether orphan file deletion is enabled. possible values include "enabled" and
+            "disabled".
 
     """
 

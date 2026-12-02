@@ -33,12 +33,15 @@ clumioapi.models.read\_dynamo\_db\_table\_backup\_response.ReadDynamoDBTableBack
       ~ReadDynamoDBTableBackupResponse.AwsRegion
       ~ReadDynamoDBTableBackupResponse.BillingMode
       ~ReadDynamoDBTableBackupResponse.ContributorInsightsStatus
+      ~ReadDynamoDBTableBackupResponse.CreatedItemsCount
+      ~ReadDynamoDBTableBackupResponse.DeletedItemsCount
       ~ReadDynamoDBTableBackupResponse.DeletionProtectionEnabled
       ~ReadDynamoDBTableBackupResponse.Etag
       ~ReadDynamoDBTableBackupResponse.ExpirationTimestamp
       ~ReadDynamoDBTableBackupResponse.GlobalSecondaryIndexes
       ~ReadDynamoDBTableBackupResponse.GlobalTableVersion
       ~ReadDynamoDBTableBackupResponse.Id
+      ~ReadDynamoDBTableBackupResponse.IsSeedBackup
       ~ReadDynamoDBTableBackupResponse.ItemCount
       ~ReadDynamoDBTableBackupResponse.Links
       ~ReadDynamoDBTableBackupResponse.LocalSecondaryIndexes
@@ -54,6 +57,7 @@ clumioapi.models.read\_dynamo\_db\_table\_backup\_response.ReadDynamoDBTableBack
       ~ReadDynamoDBTableBackupResponse.TableName
       ~ReadDynamoDBTableBackupResponse.Tags
       ~ReadDynamoDBTableBackupResponse.Type
+      ~ReadDynamoDBTableBackupResponse.UpdatedItemsCount
       ~ReadDynamoDBTableBackupResponse.raw_response
    
    

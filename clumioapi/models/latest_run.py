@@ -26,7 +26,7 @@ class LatestRun:
             The rfc3339 format time when the report run was created.
 
         Expired:
-            The rfc3339 format time when the report run was expired.
+            The rfc3339 format time when the report run will be expired.
 
         Id:
             The unique identifier of the report run.

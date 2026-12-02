@@ -30,6 +30,7 @@ clumioapi.models.gcp\_connection\_links.GCPConnectionLinks
    .. autosummary::
    
       ~GCPConnectionLinks.DeleteGcpConnection
+      ~GCPConnectionLinks.ReadOrganizationalUnit
       ~GCPConnectionLinks.Self
       ~GCPConnectionLinks.UpdateGcpConnection
    

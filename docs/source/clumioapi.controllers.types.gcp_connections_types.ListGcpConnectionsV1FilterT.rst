@@ -58,5 +58,6 @@ clumioapi.controllers.types.gcp\_connections\_types.ListGcpConnectionsV1FilterT
       ~ListGcpConnectionsV1FilterT.ProjectId
       ~ListGcpConnectionsV1FilterT.ProjectName
       ~ListGcpConnectionsV1FilterT.ConnectionStatus
+      ~ListGcpConnectionsV1FilterT.OrganizationalUnitId
    
    

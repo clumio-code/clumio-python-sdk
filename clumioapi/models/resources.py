@@ -6,7 +6,6 @@ from typing import Any, Dict, Mapping, Optional, overload, TypeVar
 
 from clumioapi import api_helper
 from clumioapi.models import event_rules as event_rules_
-from clumioapi.models import service_instance_profiles as service_instance_profiles_
 from clumioapi.models import service_roles as service_roles_
 import requests
 
@@ -32,8 +31,6 @@ class Resources:
 
         EventRules
 
-        ServiceInstanceProfiles
-
         ServiceRoles
 
     """
@@ -42,7 +39,6 @@ class Resources:
     ClumioIamRoleArn: str | None = None
     ClumioSupportRoleArn: str | None = None
     EventRules: event_rules_.EventRules | None = None
-    ServiceInstanceProfiles: service_instance_profiles_.ServiceInstanceProfiles | None = None
     ServiceRoles: service_roles_.ServiceRoles | None = None
 
     def dict(self) -> Dict[str, Any]:
@@ -92,11 +88,6 @@ class Resources:
         val = dictionary.get('event_rules', None)
         val_event_rules = event_rules_.EventRules.from_dictionary(val)
 
-        val = dictionary.get('service_instance_profiles', None)
-        val_service_instance_profiles = (
-            service_instance_profiles_.ServiceInstanceProfiles.from_dictionary(val)
-        )
-
         val = dictionary.get('service_roles', None)
         val_service_roles = service_roles_.ServiceRoles.from_dictionary(val)
 
@@ -106,7 +97,6 @@ class Resources:
             val_clumio_iam_role_arn,
             val_clumio_support_role_arn,
             val_event_rules,
-            val_service_instance_profiles,
             val_service_roles,
         )
 

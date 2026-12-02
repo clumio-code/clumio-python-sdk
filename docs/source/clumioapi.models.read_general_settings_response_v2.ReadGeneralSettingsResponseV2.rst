@@ -31,6 +31,7 @@ clumioapi.models.read\_general\_settings\_response\_v2.ReadGeneralSettingsRespon
    
       ~ReadGeneralSettingsResponseV2.AutoLogoutDuration
       ~ReadGeneralSettingsResponseV2.IpAllowlist
+      ~ReadGeneralSettingsResponseV2.IsRemoteMcpEnabled
       ~ReadGeneralSettingsResponseV2.Links
       ~ReadGeneralSettingsResponseV2.OrganizationalUnitDataGroups
       ~ReadGeneralSettingsResponseV2.PasswordExpirationDuration

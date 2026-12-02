@@ -6,7 +6,6 @@ from typing import Any, ClassVar, Dict, Mapping, Optional, overload, TypeVar
 
 from clumioapi import api_helper
 from clumioapi.models import read_task_hateoas_outer_embedded as read_task_hateoas_outer_embedded_
-from clumioapi.models import restore_iceberg_table_links as restore_iceberg_table_links_
 import requests
 
 T = TypeVar('T', bound='RestoreAWSIcebergTableResponse')
@@ -20,9 +19,6 @@ class RestoreAWSIcebergTableResponse:
         Embedded:
             Embedded responses related to the resource.
 
-        Links:
-            Urls to pages related to the resource.
-
         TaskId:
             The clumio-assigned id of the task created by this restore request.
             the progress of the task can be monitored using the
@@ -35,11 +31,9 @@ class RestoreAWSIcebergTableResponse:
     # ``Eq`` <-> key ``$eq``, ``Links`` <-> ``_links``, ``Type`` <-> ``@type``.
     _names: ClassVar[Dict[str, str]] = {
         'Embedded': '_embedded',
-        'Links': '_links',
     }
 
     Embedded: read_task_hateoas_outer_embedded_.ReadTaskHateoasOuterEmbedded | None = None
-    Links: restore_iceberg_table_links_.RestoreIcebergTableLinks | None = None
     TaskId: str | None = None
     raw_response: Optional[requests.Response] = None
 
@@ -83,16 +77,12 @@ class RestoreAWSIcebergTableResponse:
             read_task_hateoas_outer_embedded_.ReadTaskHateoasOuterEmbedded.from_dictionary(val)
         )
 
-        val = dictionary.get('_links', None)
-        val_links = restore_iceberg_table_links_.RestoreIcebergTableLinks.from_dictionary(val)
-
         val = dictionary.get('task_id', None)
         val_task_id = val
 
         # Return an object of this model
         return cls(
             val_embedded,
-            val_links,
             val_task_id,
         )
 

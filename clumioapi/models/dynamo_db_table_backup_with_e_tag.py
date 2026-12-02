@@ -39,8 +39,8 @@ class DynamoDBTableBackupWithETag:
         BillingMode:
             The billing mode of the dynamodb table. possible values are provisioned or
             pay_per_request.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), this
-            is defaulted to the
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            this is defaulted to the
             configuration of source table if both 'billing_mode' and
             'provisioned_throughput' are empty or `null`.
 
@@ -48,16 +48,28 @@ class DynamoDBTableBackupWithETag:
             Indicates whether dynamodb contributor insights is enabled (true) or disabled
             (false)
             on the table.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), this
-            is defaulted to the
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            this is defaulted to the
             value set in backup if `null`.
+
+        CreatedItemsCount:
+            The number of items this backup recorded as created. `null` when the backup did
+            not record
+            whether each item was created, updated or deleted, as for `aws_snapshot`
+            backups.
+
+        DeletedItemsCount:
+            The number of items this backup recorded as deleted. `null` when the backup did
+            not record
+            whether each item was created, updated or deleted, as for `aws_snapshot`
+            backups.
 
         DeletionProtectionEnabled:
             Indicates whether dynamodb deletion protection is enabled (true) or disabled
             (false)
             on the table.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), this
-            is defaulted to the
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            this is defaulted to the
             value set in backup if `null`.
 
         ExpirationTimestamp:
@@ -65,8 +77,8 @@ class DynamoDBTableBackupWithETag:
 
         GlobalSecondaryIndexes:
             Describes the global secondary indexes of the dynamodb table.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), a
-            subset of the source tables'
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            a subset of the source tables'
             global_secondary_indexes can be specified.
             the restored table will not have any global secondary indexes if this is
             specified empty or `null`.
@@ -76,19 +88,26 @@ class DynamoDBTableBackupWithETag:
             aws regions. if the table
             is not a global table, then this field has a value of `null`. possible values
             are 2017.11.29 or 2019.11.21.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), the
-            version is defaulted to 2019.11.21.
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            the version is defaulted to 2019.11.21.
 
         Id:
             The clumio-assigned id of the backup.
+
+        IsSeedBackup:
+            Whether this backup read the whole table, as a table's first backup or a re-
+            seed, rather
+            than only the items changed since the previous backup. `null` for `aws_snapshot`
+            backups
+            and for older backups that did not record it.
 
         ItemCount:
             The number of items in dynamodb table backup.
 
         LocalSecondaryIndexes:
             Describes the local secondary indexes of the dynamodb table.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), a
-            subset of the source tables'
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            a subset of the source tables'
             local_secondary_indexes can be specified.
             the restored table will not have any local secondary indexes if this is
             specified empty or `null`.
@@ -97,8 +116,8 @@ class DynamoDBTableBackupWithETag:
             Indicates whether dynamodb continuous backup (pitr) is enabled (true) or
             disabled (false)
             on the table.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), this
-            is defaulted to the
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            this is defaulted to the
             value set in backup if `null`.
 
         ProvisionedThroughput:
@@ -107,7 +126,7 @@ class DynamoDBTableBackupWithETag:
         Replicas:
             Describes the replicas of the table, if the table is replicated across aws
             regions.
-            not applicable for [post /restores/aws/dynamodb](#operation/restore-aws-
+            not applicable for [post /restores/aws/dynamodb-tables](#operation/restore-aws-
             dynamodb-table) currently,
             but will be used to specify the replication group information in a future
             release.
@@ -128,8 +147,8 @@ class DynamoDBTableBackupWithETag:
         TableClass:
             The table class of the dynamodb table. possible values are standard or
             standard_infrequent_access.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), this
-            is defaulted to the
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            this is defaulted to the
             standard storage class if empty.
 
         TableId:
@@ -143,6 +162,12 @@ class DynamoDBTableBackupWithETag:
 
         Type:
             The type of backup. possible values include `clumio_backup` and `aws_snapshot`.
+
+        UpdatedItemsCount:
+            The number of items this backup recorded as updated. `null` when the backup did
+            not record
+            whether each item was created, updated or deleted, as for `aws_snapshot`
+            backups.
 
     """
 
@@ -160,11 +185,14 @@ class DynamoDBTableBackupWithETag:
     AwsRegion: str | None = None
     BillingMode: str | None = None
     ContributorInsightsStatus: bool | None = None
+    CreatedItemsCount: int | None = None
+    DeletedItemsCount: int | None = None
     DeletionProtectionEnabled: bool | None = None
     ExpirationTimestamp: str | None = None
     GlobalSecondaryIndexes: Sequence[global_secondary_index_.GlobalSecondaryIndex] | None = None
     GlobalTableVersion: str | None = None
     Id: str | None = None
+    IsSeedBackup: bool | None = None
     ItemCount: int | None = None
     LocalSecondaryIndexes: Sequence[local_secondary_index_.LocalSecondaryIndex] | None = None
     PitrStatus: bool | None = None
@@ -179,6 +207,7 @@ class DynamoDBTableBackupWithETag:
     TableName: str | None = None
     Tags: Sequence[aws_tag_common_model_.AwsTagCommonModel] | None = None
     Type: str | None = None
+    UpdatedItemsCount: int | None = None
 
     def dict(self) -> Dict[str, Any]:
         """Returns the dictionary representation of the model."""
@@ -233,6 +262,12 @@ class DynamoDBTableBackupWithETag:
         val = dictionary.get('contributor_insights_status', None)
         val_contributor_insights_status = val
 
+        val = dictionary.get('created_items_count', None)
+        val_created_items_count = val
+
+        val = dictionary.get('deleted_items_count', None)
+        val_deleted_items_count = val
+
         val = dictionary.get('deletion_protection_enabled', None)
         val_deletion_protection_enabled = val
 
@@ -253,6 +288,9 @@ class DynamoDBTableBackupWithETag:
 
         val = dictionary.get('id', None)
         val_id = val
+
+        val = dictionary.get('is_seed_backup', None)
+        val_is_seed_backup = val
 
         val = dictionary.get('item_count', None)
         val_item_count = val
@@ -312,6 +350,9 @@ class DynamoDBTableBackupWithETag:
         val = dictionary.get('type', None)
         val_type = val
 
+        val = dictionary.get('updated_items_count', None)
+        val_updated_items_count = val
+
         # Return an object of this model
         return cls(
             val_etag,
@@ -320,11 +361,14 @@ class DynamoDBTableBackupWithETag:
             val_aws_region,
             val_billing_mode,
             val_contributor_insights_status,
+            val_created_items_count,
+            val_deleted_items_count,
             val_deletion_protection_enabled,
             val_expiration_timestamp,
             val_global_secondary_indexes,
             val_global_table_version,
             val_id,
+            val_is_seed_backup,
             val_item_count,
             val_local_secondary_indexes,
             val_pitr_status,
@@ -339,6 +383,7 @@ class DynamoDBTableBackupWithETag:
             val_table_name,
             val_tags,
             val_type,
+            val_updated_items_count,
         )
 
     @classmethod

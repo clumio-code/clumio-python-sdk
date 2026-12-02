@@ -5,7 +5,7 @@ import dataclasses
 from typing import Any, Dict, Mapping, Optional, overload, Sequence, TypeVar
 
 from clumioapi import api_helper
-from clumioapi.models import consolidated_alert_with_e_tag as consolidated_alert_with_e_tag_
+from clumioapi.models import alert_with_e_tag as alert_with_e_tag_
 import requests
 
 T = TypeVar('T', bound='AlertListEmbedded')
@@ -23,7 +23,7 @@ class AlertListEmbedded:
 
     """
 
-    Items: Sequence[consolidated_alert_with_e_tag_.ConsolidatedAlertWithETag] | None = None
+    Items: Sequence[alert_with_e_tag_.AlertWithETag] | None = None
 
     def dict(self) -> Dict[str, Any]:
         """Returns the dictionary representation of the model."""
@@ -65,9 +65,7 @@ class AlertListEmbedded:
         val_items = []
         if val:
             for value in val:
-                val_items.append(
-                    consolidated_alert_with_e_tag_.ConsolidatedAlertWithETag.from_dictionary(value)
-                )
+                val_items.append(alert_with_e_tag_.AlertWithETag.from_dictionary(value))
 
         # Return an object of this model
         return cls(

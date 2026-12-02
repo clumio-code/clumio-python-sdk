@@ -31,6 +31,7 @@ clumioapi.models.protect\_config.ProtectConfig
    
       ~ProtectConfig.AssetTypesEnabled
       ~ProtectConfig.Ebs
+      ~ProtectConfig.InstalledTemplateMinorVersion
       ~ProtectConfig.InstalledTemplateVersion
       ~ProtectConfig.Rds
    

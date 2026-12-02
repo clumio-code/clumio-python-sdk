@@ -7,6 +7,7 @@ from typing import Any, ClassVar, Dict, Mapping, Optional, overload, Sequence, T
 from clumioapi import api_helper
 from clumioapi.models import configuration as configuration_
 from clumioapi.models import gcp_connection_links as gcp_connection_links_
+from clumioapi.models import region_configuration_model as region_configuration_model_
 import requests
 
 T = TypeVar('T', bound='UpdateGCPConnectionResponse')
@@ -61,6 +62,9 @@ class UpdateGCPConnectionResponse:
         ProjectNumber:
             The gcp-assigned numeric int64 project number associated with the connection.
 
+        RegionConfiguration:
+            The per-region configuration of the connection.
+
         Regions:
             The gcp regions used for inventory.
 
@@ -97,6 +101,9 @@ class UpdateGCPConnectionResponse:
     ProjectId: str | None = None
     ProjectName: str | None = None
     ProjectNumber: str | None = None
+    RegionConfiguration: Sequence[region_configuration_model_.RegionConfigurationModel] | None = (
+        None
+    )
     Regions: Sequence[str] | None = None
     TemplatePermissionSet: str | None = None
     Token: str | None = None
@@ -180,6 +187,15 @@ class UpdateGCPConnectionResponse:
         val = dictionary.get('project_number', None)
         val_project_number = val
 
+        val = dictionary.get('region_configuration', None)
+
+        val_region_configuration = []
+        if val:
+            for value in val:
+                val_region_configuration.append(
+                    region_configuration_model_.RegionConfigurationModel.from_dictionary(value)
+                )
+
         val = dictionary.get('regions', None)
         val_regions = val
 
@@ -208,6 +224,7 @@ class UpdateGCPConnectionResponse:
             val_project_id,
             val_project_name,
             val_project_number,
+            val_region_configuration,
             val_regions,
             val_template_permission_set,
             val_token,

@@ -58,6 +58,7 @@ clumioapi.models.create\_aws\_connection\_response.CreateAWSConnectionResponse
       ~CreateAWSConnectionResponse.StackName
       ~CreateAWSConnectionResponse.TargetSetupStatus
       ~CreateAWSConnectionResponse.TemplatePermissionSet
+      ~CreateAWSConnectionResponse.TemplateType
       ~CreateAWSConnectionResponse.Token
       ~CreateAWSConnectionResponse.raw_response
    

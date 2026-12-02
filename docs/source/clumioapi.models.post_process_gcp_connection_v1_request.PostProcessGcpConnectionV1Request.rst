@@ -33,6 +33,7 @@ clumioapi.models.post\_process\_gcp\_connection\_v1\_request.PostProcessGcpConne
       ~PostProcessGcpConnectionV1Request.ProjectId
       ~PostProcessGcpConnectionV1Request.ProjectName
       ~PostProcessGcpConnectionV1Request.ProjectNumber
+      ~PostProcessGcpConnectionV1Request.RegionConfiguration
       ~PostProcessGcpConnectionV1Request.Regions
       ~PostProcessGcpConnectionV1Request.RequestType
       ~PostProcessGcpConnectionV1Request.ResourceProperties

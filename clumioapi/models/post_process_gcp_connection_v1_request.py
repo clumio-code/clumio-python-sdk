@@ -29,6 +29,10 @@ class PostProcessGcpConnectionV1Request:
         ProjectNumber:
             The gcp-assigned numeric int64 project number associated with the connection.
 
+        RegionConfiguration:
+            Regionconfigurationstring represents the gcp region configuration in json string
+            format.
+
         Regions:
             The gcp regions to be used for inventory.
             each region must be a valid gcp region identifier (e.g., "us-central1", "europe-
@@ -63,6 +67,7 @@ class PostProcessGcpConnectionV1Request:
     ProjectId: str | None = None
     ProjectName: str | None = None
     ProjectNumber: str | None = None
+    RegionConfiguration: Sequence[str] | None = None
     Regions: Sequence[str] | None = None
     RequestType: str | None = None
     ResourceProperties: Mapping[str, str] | None = None
@@ -118,6 +123,9 @@ class PostProcessGcpConnectionV1Request:
         val = dictionary.get('project_number', None)
         val_project_number = val
 
+        val = dictionary.get('region_configuration', None)
+        val_region_configuration = val
+
         val = dictionary.get('regions', None)
         val_regions = val
 
@@ -145,6 +153,7 @@ class PostProcessGcpConnectionV1Request:
             val_project_id,
             val_project_name,
             val_project_number,
+            val_region_configuration,
             val_regions,
             val_request_type,
             val_resource_properties,

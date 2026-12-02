@@ -17,11 +17,15 @@ class EC2MSSQLProtectConfig:
     EC2MSSQLProtectConfigThe installed information for the EC2_MSSQL feature.
 
     Attributes:
+        InstalledTemplateMinorVersion:
+            The current minor version of the feature.
+
         InstalledTemplateVersion:
             The current version of the feature.
 
     """
 
+    InstalledTemplateMinorVersion: str | None = None
     InstalledTemplateVersion: str | None = None
 
     def dict(self) -> Dict[str, Any]:
@@ -59,11 +63,15 @@ class EC2MSSQLProtectConfig:
         if not dictionary:
             return None
         # Extract variables from the dictionary
+        val = dictionary.get('installed_template_minor_version', None)
+        val_installed_template_minor_version = val
+
         val = dictionary.get('installed_template_version', None)
         val_installed_template_version = val
 
         # Return an object of this model
         return cls(
+            val_installed_template_minor_version,
             val_installed_template_version,
         )
 

@@ -22,12 +22,16 @@ class DiscoverConfig:
         AssetTypesEnabled:
             The asset types supported on the current version of the feature.
 
+        InstalledTemplateMinorVersion:
+            The current minor version of the feature.
+
         InstalledTemplateVersion:
             The current version of the feature.
 
     """
 
     AssetTypesEnabled: Sequence[str] | None = None
+    InstalledTemplateMinorVersion: str | None = None
     InstalledTemplateVersion: str | None = None
 
     def dict(self) -> Dict[str, Any]:
@@ -68,12 +72,16 @@ class DiscoverConfig:
         val = dictionary.get('asset_types_enabled', None)
         val_asset_types_enabled = val
 
+        val = dictionary.get('installed_template_minor_version', None)
+        val_installed_template_minor_version = val
+
         val = dictionary.get('installed_template_version', None)
         val_installed_template_version = val
 
         # Return an object of this model
         return cls(
             val_asset_types_enabled,
+            val_installed_template_minor_version,
             val_installed_template_version,
         )
 

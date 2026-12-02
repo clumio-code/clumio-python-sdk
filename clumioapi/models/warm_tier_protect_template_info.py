@@ -21,6 +21,9 @@ class WarmTierProtectTemplateInfo:
         AssetTypesEnabled:
             The aws asset types supported with the available version of the template.
 
+        AvailableTemplateMinorVersion:
+            The latest available minor version for the template.
+
         AvailableTemplateVersion:
             The latest available version for the template.
 
@@ -30,6 +33,7 @@ class WarmTierProtectTemplateInfo:
     """
 
     AssetTypesEnabled: Sequence[str] | None = None
+    AvailableTemplateMinorVersion: str | None = None
     AvailableTemplateVersion: str | None = None
     Dynamodb: dynamodb_template_info_.DynamodbTemplateInfo | None = None
 
@@ -71,6 +75,9 @@ class WarmTierProtectTemplateInfo:
         val = dictionary.get('asset_types_enabled', None)
         val_asset_types_enabled = val
 
+        val = dictionary.get('available_template_minor_version', None)
+        val_available_template_minor_version = val
+
         val = dictionary.get('available_template_version', None)
         val_available_template_version = val
 
@@ -80,6 +87,7 @@ class WarmTierProtectTemplateInfo:
         # Return an object of this model
         return cls(
             val_asset_types_enabled,
+            val_available_template_minor_version,
             val_available_template_version,
             val_dynamodb,
         )

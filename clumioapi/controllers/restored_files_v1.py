@@ -54,9 +54,8 @@ class RestoredFilesV1Controller:
             limit:
                 Limits the size of the items returned in the response.
             start:
-                Sets the page token used to browse the collection. Leave this parameter empty to
-                get the first page.
-                Other pages can be traversed using HATEOAS links.
+                Sets the page number used to browse the collection.
+                Pages are indexed starting from 1 (i.e., `start=1`).
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria. The
                 following table lists the supported filter fields for this resource and the
@@ -85,12 +84,10 @@ class RestoredFilesV1Controller:
         # Prepare query URL
         _url_path = '/restores/files'
 
-        if start:
-            _url_path = f'{_url_path}?start={start}'
-
         _query_parameters: dict[str, Any] = {}
         _query_parameters = {
             'limit': limit,
+            'start': start,
             'filter': api_helper.to_filter_query_str(
                 filter, restored_files_types.ListRestoredFilesV1FilterT
             ),
@@ -361,9 +358,8 @@ class RestoredFilesV1ControllerPaginator:
             limit:
                 Limits the size of the items returned in the response.
             start:
-                Sets the page token used to browse the collection. Leave this parameter empty to
-                get the first page.
-                Other pages can be traversed using HATEOAS links.
+                Sets the page number used to browse the collection.
+                Pages are indexed starting from 1 (i.e., `start=1`).
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria. The
                 following table lists the supported filter fields for this resource and the

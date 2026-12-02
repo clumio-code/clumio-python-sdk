@@ -29,6 +29,7 @@ clumioapi.models.dynamodb\_template\_info.DynamodbTemplateInfo
 
    .. autosummary::
    
+      ~DynamodbTemplateInfo.AvailableTemplateMinorVersion
       ~DynamodbTemplateInfo.AvailableTemplateVersion
    
    

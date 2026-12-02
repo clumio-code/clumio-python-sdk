@@ -29,6 +29,7 @@ clumioapi.models.gcs\_protection\_group\_asset\_backup\_links.GCSProtectionGroup
 
    .. autosummary::
    
+      ~GCSProtectionGroupAssetBackupLinks.RestoreGcsProtectionGroupAsset
       ~GCSProtectionGroupAssetBackupLinks.Self
    
    

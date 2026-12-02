@@ -29,6 +29,7 @@ clumioapi.models.iceberg\_on\_glue\_template\_info.IcebergOnGlueTemplateInfo
 
    .. autosummary::
    
+      ~IcebergOnGlueTemplateInfo.AvailableTemplateMinorVersion
       ~IcebergOnGlueTemplateInfo.AvailableTemplateVersion
    
    

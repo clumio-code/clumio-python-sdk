@@ -33,9 +33,13 @@ class GCSObject:
         RestoreCookie:
             Encrypted metadata for the object to be restored
             you can get `restore_cookie` via
-            [post /restores/gcp/protection-
-            groups/{gcs_protection_group_id}/previews](#operation/preview-gcs-protection-
-            group).
+            [get /restores/gcp/protection-
+            groups/{gcs_protection_group_id}/previews/{preview_id}](#operation/preview-
+            details-gcs-protection-group)
+            or
+            [get /restores/gcp/protection-
+            groups/assets/{gcs_asset_id}/previews/{preview_id}](#operation/preview-details-
+            gcs-protection-group-asset).
 
         SizeInBytes:
             Size in bytes.

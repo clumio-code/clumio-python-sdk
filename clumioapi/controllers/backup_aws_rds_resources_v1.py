@@ -11,8 +11,10 @@ from clumioapi import sdk_version
 from clumioapi.controllers import base_controller
 from clumioapi.controllers.types import backup_aws_rds_resources_types
 from clumioapi.exceptions import clumio_exception
+from clumioapi.models import create_backup_aws_rds_resource_v1_request
 from clumioapi.models import list_rds_database_backups_response
 from clumioapi.models import list_rds_option_groups_response
+from clumioapi.models import on_demand_rds_backup_response
 from clumioapi.models import read_rds_database_backup_response
 import requests
 import retrying
@@ -137,6 +139,71 @@ class BackupAwsRdsResourcesV1Controller:
 
         return resp_instance
 
+    def create_backup_aws_rds_resource(
+        self,
+        embed: str | None = None,
+        body: (
+            create_backup_aws_rds_resource_v1_request.CreateBackupAwsRdsResourceV1Request | None
+        ) = None,
+        **kwargs,
+    ) -> on_demand_rds_backup_response.OnDemandRDSBackupResponse:
+        """Performs an on-demand backup for the specified RDS database.
+
+        Args:
+            embed:
+                Embeds the details of each associated resource. Set the parameter to one of the
+                following embeddable
+                links to include additional details associated with the resource.
+
+                +-----------------+------------------------------------------------------------+
+                | Embeddable Link |                        Description                         |
+                +=================+============================================================+
+                | read-task       | Embeds the associated task in the response. For example,   |
+                |                 | embed=read-task                                            |
+                +-----------------+------------------------------------------------------------+
+
+                For more information about embedded links, refer to the
+                Embedding Referenced Resources section of this guide.
+            body:
+
+        """
+
+        def get_instance_from_response(resp: requests.Response) -> Any:
+            return on_demand_rds_backup_response.OnDemandRDSBackupResponse.from_response(resp)
+
+        # Prepare query URL
+        _url_path = '/backups/aws/rds-resources'
+
+        _query_parameters: dict[str, Any] = {}
+        _query_parameters = {
+            'embed': embed,
+        }
+
+        resp_instance: on_demand_rds_backup_response.OnDemandRDSBackupResponse
+        # Execute request
+        resp: requests.Response
+        try:
+            resp = self.client.post(
+                _url_path,
+                headers=self.headers,
+                params=_query_parameters,
+                json=body.dict() if body else None,
+                raw_response=True,
+                **kwargs,
+            )
+        except requests.exceptions.HTTPError as e:
+            resp = e.response
+
+        if not resp.ok:
+            error_str = (
+                f'create_backup_aws_rds_resource for url {urllib.parse.unquote(resp.url)} failed.'
+            )
+            raise clumio_exception.ClumioException(error_str, resp=resp)
+
+        resp_instance = get_instance_from_response(resp)
+
+        return resp_instance
+
     def read_backup_aws_rds_resource(
         self, backup_id: str | None = None, **kwargs
     ) -> read_rds_database_backup_response.ReadRdsDatabaseBackupResponse:
@@ -208,7 +275,9 @@ class BackupAwsRdsResourcesV1Controller:
             start:
                 Sets the page token used to browse the collection. Leave this parameter empty to
                 get the first page.
-                Other pages can be traversed using HATEOAS links.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria. The
                 following table lists
@@ -385,7 +454,9 @@ class BackupAwsRdsResourcesV1ControllerPaginator:
             start:
                 Sets the page token used to browse the collection. Leave this parameter empty to
                 get the first page.
-                Other pages can be traversed using HATEOAS links.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria. The
                 following table lists

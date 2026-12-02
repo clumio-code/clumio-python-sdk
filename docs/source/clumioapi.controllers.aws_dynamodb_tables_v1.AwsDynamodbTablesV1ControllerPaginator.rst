@@ -17,6 +17,7 @@ clumioapi.controllers.aws\_dynamodb\_tables\_v1.AwsDynamodbTablesV1ControllerPag
    .. autosummary::
    
       ~AwsDynamodbTablesV1ControllerPaginator.__init__
+      ~AwsDynamodbTablesV1ControllerPaginator.list_aws_dynamodb_table_pitr_intervals
       ~AwsDynamodbTablesV1ControllerPaginator.list_aws_dynamodb_tables
    
    

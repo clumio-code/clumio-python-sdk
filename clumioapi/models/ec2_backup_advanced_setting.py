@@ -20,13 +20,9 @@ class EC2BackupAdvancedSetting:
         BackupTier:
             (empty) equivalent to standard, `standard`, and `lite`.
 
-        RansomwareAnalysis:
-            Determines whether ransomware analysis is performed for each backup.
-
     """
 
     BackupTier: str | None = None
-    RansomwareAnalysis: bool | None = None
 
     def dict(self) -> Dict[str, Any]:
         """Returns the dictionary representation of the model."""
@@ -66,13 +62,9 @@ class EC2BackupAdvancedSetting:
         val = dictionary.get('backup_tier', None)
         val_backup_tier = val
 
-        val = dictionary.get('ransomware_analysis', None)
-        val_ransomware_analysis = val
-
         # Return an object of this model
         return cls(
             val_backup_tier,
-            val_ransomware_analysis,
         )
 
     @classmethod

@@ -17,47 +17,69 @@ class UpdateProtectionGroupV1Request:
 
     Attributes:
         BucketRule:
-            `{'$in':[{'key':'environment','value':'prod'}, {'key':'hello',
-            'value':'world'}]}`.
+            A json-encoded string describing which buckets are automatically added to the
+            protection group.
+            conditions on different fields are combined with and. each account or region
+            condition accepts
+            at most one inclusion operator (`$eq` or `$in`) and one exclusion operator
+            (`$not_eq` or `$not_in`),
+            also combined with and. `$eq` and `$not_eq` take a string; `$in` and `$not_in`
+            take a list of strings.
+            for aws tags, `$eq`, `$not_eq`, `$contains`, and `$not_contains` take a
+            key/value object;
+            the other operators take a list of key/value objects.
+            for example, this request field excludes one account:
+            "bucket_rule":"{\"aws_account_native_id\":{\"$not_eq\":\"111111111111\"}}"
 
-            +-------------------+-----------------------------+----------------------------+
-            |       field       |       rule condition        |        description         |
-            +===================+=============================+============================+
-            | aws_tag           | $eq, $not_eq, $contains,    | supports filtering by aws  |
-            |                   | $not_contains, $all,        | tag(s) using the following |
-            |                   | $not_all, $in, $not_in      | operators. for example,    |
-            |                   |                             |                            |
-            |                   |                             | {"aws_tag":{"$eq":{"key":" |
-            |                   |                             | environment",              |
-            |                   |                             | "value":"prod"}}}          |
-            |                   |                             |                            |
-            |                   |                             |                            |
-            +-------------------+-----------------------------+----------------------------+
-            | account_native_id | $eq, $in                    |                            |
-            |                   |                             | this will be deprecated    |
-            |                   |                             | and use                    |
-            |                   |                             | aws_account_native_id      |
-            |                   |                             | instead.                   |
-            |                   |                             | supports filtering by aws  |
-            |                   |                             | account(s) using the       |
-            |                   |                             | following operators. for   |
-            |                   |                             | example,                   |
-            |                   |                             |                            |
-            |                   |                             | {"account_native_id":{"$in |
-            |                   |                             | ":["111111111111"]}}       |
-            |                   |                             |                            |
-            |                   |                             |                            |
-            +-------------------+-----------------------------+----------------------------+
-            | aws_region        | $eq, $in                    | supports filtering by aws  |
-            |                   |                             | region(s) using the        |
-            |                   |                             | following operators. for   |
-            |                   |                             | example,                   |
-            |                   |                             |                            |
-            |                   |                             | {"aws_region":{"$eq":"us-  |
-            |                   |                             | west-2"}}                  |
-            |                   |                             |                            |
-            |                   |                             |                            |
-            +-------------------+-----------------------------+----------------------------+
+            +--------------------------+-------------------------+-------------------------+
+            |          field           |     rule condition      |       description       |
+            +==========================+=========================+=========================+
+            | aws_tag                  | $eq, $not_eq,           | supports filtering by   |
+            |                          | $contains,              | aws tag(s) using the    |
+            |                          | $not_contains, $all,    | following operators.    |
+            |                          | $not_all, $in, $not_in  | for example,            |
+            |                          |                         |                         |
+            |                          |                         | {"aws_tag":{"$eq":{"key |
+            |                          |                         | ":"environment",        |
+            |                          |                         | "value":"prod"}}}       |
+            |                          |                         |                         |
+            |                          |                         |                         |
+            +--------------------------+-------------------------+-------------------------+
+            | aws_account_native_id    | $eq, $in, $not_eq,      | matches or excludes aws |
+            |                          | $not_in                 | accounts by native      |
+            |                          |                         | account id. for         |
+            |                          |                         | example,                |
+            |                          |                         |                         |
+            |                          |                         | {"aws_account_native_id |
+            |                          |                         | ":{"$not_eq":"111111111 |
+            |                          |                         | 111"}}                  |
+            |                          |                         |                         |
+            |                          |                         |                         |
+            +--------------------------+-------------------------+-------------------------+
+            | account_native_iddepreca | $eq, $in, $not_eq,      | legacy alias for        |
+            | ted                      | $not_in                 | aws_account_native_id   |
+            |                          |                         | with identical          |
+            |                          |                         | behavior.               |
+            |                          |                         | specify only one        |
+            |                          |                         | account field name in a |
+            |                          |                         | rule. for example,      |
+            |                          |                         |                         |
+            |                          |                         | {"account_native_id":{" |
+            |                          |                         | $not_in":["111111111111 |
+            |                          |                         | "]}}                    |
+            |                          |                         |                         |
+            |                          |                         |                         |
+            +--------------------------+-------------------------+-------------------------+
+            | aws_region               | $eq, $in, $not_eq,      | matches or excludes aws |
+            |                          | $not_in                 | regions. for example,   |
+            |                          |                         |                         |
+            |                          |                         | {"aws_region":{"$in":[" |
+            |                          |                         | us-west-2","us-         |
+            |                          |                         | east-1"],"$not_eq":"us- |
+            |                          |                         | west-2"}}               |
+            |                          |                         |                         |
+            |                          |                         |                         |
+            +--------------------------+-------------------------+-------------------------+
 
         Description:
             The user-assigned description of the protection group.

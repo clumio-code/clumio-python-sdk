@@ -14,12 +14,13 @@ T = TypeVar('T', bound='RDSLogicalBackupAdvancedSetting')
 class RDSLogicalBackupAdvancedSetting:
     """Implementation of the 'RDSLogicalBackupAdvancedSetting' model.
 
-    Settings for determining if a RDS policy is created with standard or archive
-    tier.
+    Additional policy configuration settings for the
+    `aws_rds_resource_granular_backup` operation.
 
     Attributes:
         BackupTier:
             `standard`, `archive`.
+            new policies must use `archive`. `standard` is for existing policies only.
 
     """
 

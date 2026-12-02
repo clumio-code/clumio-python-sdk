@@ -15,13 +15,17 @@ class ModelSummary:
     """Implementation of the 'ModelSummary' model.
 
     Attributes:
-        AddedRecords
+        AddedRecords:
+            The number of records added in this snapshot.
 
-        Operation
+        Operation:
+            The operation that produced this snapshot. for example, "append" or "overwrite".
 
-        TotalFilesSize
+        TotalFilesSize:
+            The total size of the data files in this snapshot. measured in bytes.
 
-        TotalRecords
+        TotalRecords:
+            The total number of records in the iceberg table at this snapshot.
 
     """
 

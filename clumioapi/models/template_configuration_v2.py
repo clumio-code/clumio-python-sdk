@@ -30,6 +30,9 @@ class TemplateConfigurationV2:
         AssetTypesEnabled:
             The aws asset types supported with the available version of the template.
 
+        AvailableTemplateMinorVersion:
+            The latest available minor version for the template.
+
         AvailableTemplateVersion:
             The latest available version for the template.
 
@@ -62,6 +65,7 @@ class TemplateConfigurationV2:
     """
 
     AssetTypesEnabled: Sequence[str] | None = None
+    AvailableTemplateMinorVersion: str | None = None
     AvailableTemplateVersion: str | None = None
     Dynamodb: dynamodb_template_info_.DynamodbTemplateInfo | None = None
     Ebs: ebs_template_info_.EbsTemplateInfo | None = None
@@ -113,6 +117,9 @@ class TemplateConfigurationV2:
         val = dictionary.get('asset_types_enabled', None)
         val_asset_types_enabled = val
 
+        val = dictionary.get('available_template_minor_version', None)
+        val_available_template_minor_version = val
+
         val = dictionary.get('available_template_version', None)
         val_available_template_version = val
 
@@ -152,6 +159,7 @@ class TemplateConfigurationV2:
         # Return an object of this model
         return cls(
             val_asset_types_enabled,
+            val_available_template_minor_version,
             val_available_template_version,
             val_dynamodb,
             val_ebs,

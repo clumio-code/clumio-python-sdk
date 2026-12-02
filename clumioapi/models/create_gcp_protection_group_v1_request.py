@@ -10,13 +10,6 @@ import requests
 
 T = TypeVar('T', bound='CreateGcpProtectionGroupV1Request')
 
-StorageClassesValues = [
-    'STANDARD',
-    'NEARLINE',
-    'COLDLINE',
-    'ARCHIVE',
-]
-
 
 @dataclasses.dataclass
 class CreateGcpProtectionGroupV1Request:
@@ -61,7 +54,6 @@ class CreateGcpProtectionGroupV1Request:
     IncludePrefixes: Sequence[str] | None = None
     LatestVersionOnly: bool | None = None
     Name: str | None = None
-
     StorageClasses: Sequence[str] | None = None
     UpdatedAfter: str | None = None
 

@@ -39,6 +39,12 @@ class PatchGeneralSettingsResponseV2:
             if not configured, the value defaults to ["0.0.0.0/0"] meaning all addresses
             will be allowed.
 
+        IsRemoteMcpEnabled:
+            Whether the organization may use remote mcp.
+            if false, clumio refuses remote mcp requests from the organization.
+            a change can take up to 10 minutes to take effect.
+            if not configured, the value defaults to false.
+
         OrganizationalUnitDataGroups:
             This struct is deprecated and will be removed in the future.
             it is being kept for backward compatibility.
@@ -62,6 +68,7 @@ class PatchGeneralSettingsResponseV2:
     Links: general_settings_links_.GeneralSettingsLinks | None = None
     AutoLogoutDuration: int | None = None
     IpAllowlist: Sequence[str] | None = None
+    IsRemoteMcpEnabled: bool | None = None
     OrganizationalUnitDataGroups: ou_grouping_criteria_.OUGroupingCriteria | None = None
     PasswordExpirationDuration: int | None = None
     raw_response: Optional[requests.Response] = None
@@ -110,6 +117,9 @@ class PatchGeneralSettingsResponseV2:
         val = dictionary.get('ip_allowlist', None)
         val_ip_allowlist = val
 
+        val = dictionary.get('is_remote_mcp_enabled', None)
+        val_is_remote_mcp_enabled = val
+
         val = dictionary.get('organizational_unit_data_groups', None)
         val_organizational_unit_data_groups = (
             ou_grouping_criteria_.OUGroupingCriteria.from_dictionary(val)
@@ -123,6 +133,7 @@ class PatchGeneralSettingsResponseV2:
             val_links,
             val_auto_logout_duration,
             val_ip_allowlist,
+            val_is_remote_mcp_enabled,
             val_organizational_unit_data_groups,
             val_password_expiration_duration,
         )

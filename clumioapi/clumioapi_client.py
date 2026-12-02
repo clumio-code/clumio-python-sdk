@@ -8,25 +8,30 @@ from clumioapi.controllers import auto_user_provisioning_rules_v1
 from clumioapi.controllers import auto_user_provisioning_settings_v1
 from clumioapi.controllers import aws_connection_groups_v1
 from clumioapi.controllers import aws_connections_v1
+from clumioapi.controllers import aws_documentdb_v1
 from clumioapi.controllers import aws_dynamodb_tables_v1
 from clumioapi.controllers import aws_ebs_volumes_v1
 from clumioapi.controllers import aws_ec2_instances_v1
 from clumioapi.controllers import aws_environment_tags_v1
 from clumioapi.controllers import aws_environments_v1
 from clumioapi.controllers import aws_iceberg_tables_v1
+from clumioapi.controllers import aws_neptune_v1
 from clumioapi.controllers import aws_rds_resource_restored_records_v1
 from clumioapi.controllers import aws_rds_resources_v1
 from clumioapi.controllers import aws_regions_v1
 from clumioapi.controllers import aws_s3_buckets_v1
 from clumioapi.controllers import aws_templates_v1
+from clumioapi.controllers import backup_aws_documentdb_v1
 from clumioapi.controllers import backup_aws_dynamodb_tables_v1
 from clumioapi.controllers import backup_aws_ebs_volumes_v1
 from clumioapi.controllers import backup_aws_ebs_volumes_v2
 from clumioapi.controllers import backup_aws_ec2_instances_v1
 from clumioapi.controllers import backup_aws_iceberg_tables_v1
+from clumioapi.controllers import backup_aws_neptune_v1
 from clumioapi.controllers import backup_aws_rds_resource_database_tables_v1
 from clumioapi.controllers import backup_aws_rds_resource_databases_v1
 from clumioapi.controllers import backup_aws_rds_resources_v1
+from clumioapi.controllers import backup_deletion_v1
 from clumioapi.controllers import backup_ec2_mssql_databases_v1
 from clumioapi.controllers import backup_filesystem_directories_v1
 from clumioapi.controllers import backup_filesystems_v1
@@ -51,7 +56,6 @@ from clumioapi.controllers import gcp_protection_groups_v1
 from clumioapi.controllers import gcp_report_v1
 from clumioapi.controllers import general_settings_v2
 from clumioapi.controllers import individual_alerts_v1
-from clumioapi.controllers import management_groups_v1
 from clumioapi.controllers import organizational_units_v1
 from clumioapi.controllers import organizational_units_v2
 from clumioapi.controllers import policy_assignments_v1
@@ -65,11 +69,13 @@ from clumioapi.controllers import report_compliance_runs_v1
 from clumioapi.controllers import report_compliance_v1
 from clumioapi.controllers import report_downloads_v1
 from clumioapi.controllers import restore_ec2_mssql_database_v1
+from clumioapi.controllers import restored_aws_documentdb_v1
 from clumioapi.controllers import restored_aws_dynamodb_tables_v1
 from clumioapi.controllers import restored_aws_ebs_volumes_v1
 from clumioapi.controllers import restored_aws_ebs_volumes_v2
 from clumioapi.controllers import restored_aws_ec2_instances_v1
 from clumioapi.controllers import restored_aws_iceberg_tables_v1
+from clumioapi.controllers import restored_aws_neptune_v1
 from clumioapi.controllers import restored_aws_rds_resources_v1
 from clumioapi.controllers import restored_aws_s3_buckets_v1
 from clumioapi.controllers import restored_files_v1
@@ -119,6 +125,28 @@ class ClumioAPIClient:
     @property
     def audit_trails_v1(self) -> audit_trails_v1.AuditTrailsV1Controller:
         return audit_trails_v1.AuditTrailsV1Controller(self.base_controller)
+
+    @property
+    def backup_deletion_v1_paginator(
+        self,
+    ) -> backup_deletion_v1.BackupDeletionV1ControllerPaginator:
+        return backup_deletion_v1.BackupDeletionV1ControllerPaginator(self.base_controller)
+
+    @property
+    def backup_deletion_v1(self) -> backup_deletion_v1.BackupDeletionV1Controller:
+        return backup_deletion_v1.BackupDeletionV1Controller(self.base_controller)
+
+    @property
+    def backup_aws_documentdb_v1_paginator(
+        self,
+    ) -> backup_aws_documentdb_v1.BackupAwsDocumentdbV1ControllerPaginator:
+        return backup_aws_documentdb_v1.BackupAwsDocumentdbV1ControllerPaginator(
+            self.base_controller
+        )
+
+    @property
+    def backup_aws_documentdb_v1(self) -> backup_aws_documentdb_v1.BackupAwsDocumentdbV1Controller:
+        return backup_aws_documentdb_v1.BackupAwsDocumentdbV1Controller(self.base_controller)
 
     @property
     def backup_aws_dynamodb_tables_v1_paginator(
@@ -207,6 +235,16 @@ class ClumioAPIClient:
         self,
     ) -> backup_aws_iceberg_tables_v1.BackupAwsIcebergTablesV1Controller:
         return backup_aws_iceberg_tables_v1.BackupAwsIcebergTablesV1Controller(self.base_controller)
+
+    @property
+    def backup_aws_neptune_v1_paginator(
+        self,
+    ) -> backup_aws_neptune_v1.BackupAwsNeptuneV1ControllerPaginator:
+        return backup_aws_neptune_v1.BackupAwsNeptuneV1ControllerPaginator(self.base_controller)
+
+    @property
+    def backup_aws_neptune_v1(self) -> backup_aws_neptune_v1.BackupAwsNeptuneV1Controller:
+        return backup_aws_neptune_v1.BackupAwsNeptuneV1Controller(self.base_controller)
 
     @property
     def backup_aws_rds_resources_v1_paginator(
@@ -405,6 +443,14 @@ class ClumioAPIClient:
         return gcp_connections_v1.GcpConnectionsV1Controller(self.base_controller)
 
     @property
+    def aws_documentdb_v1_paginator(self) -> aws_documentdb_v1.AwsDocumentdbV1ControllerPaginator:
+        return aws_documentdb_v1.AwsDocumentdbV1ControllerPaginator(self.base_controller)
+
+    @property
+    def aws_documentdb_v1(self) -> aws_documentdb_v1.AwsDocumentdbV1Controller:
+        return aws_documentdb_v1.AwsDocumentdbV1Controller(self.base_controller)
+
+    @property
     def aws_dynamodb_tables_v1_paginator(
         self,
     ) -> aws_dynamodb_tables_v1.AwsDynamodbTablesV1ControllerPaginator:
@@ -539,6 +585,14 @@ class ClumioAPIClient:
         return aws_iceberg_tables_v1.AwsIcebergTablesV1Controller(self.base_controller)
 
     @property
+    def aws_neptune_v1_paginator(self) -> aws_neptune_v1.AwsNeptuneV1ControllerPaginator:
+        return aws_neptune_v1.AwsNeptuneV1ControllerPaginator(self.base_controller)
+
+    @property
+    def aws_neptune_v1(self) -> aws_neptune_v1.AwsNeptuneV1Controller:
+        return aws_neptune_v1.AwsNeptuneV1Controller(self.base_controller)
+
+    @property
     def aws_rds_resources_v1_paginator(
         self,
     ) -> aws_rds_resources_v1.AwsRdsResourcesV1ControllerPaginator:
@@ -635,16 +689,6 @@ class ClumioAPIClient:
         )
 
     @property
-    def management_groups_v1_paginator(
-        self,
-    ) -> management_groups_v1.ManagementGroupsV1ControllerPaginator:
-        return management_groups_v1.ManagementGroupsV1ControllerPaginator(self.base_controller)
-
-    @property
-    def management_groups_v1(self) -> management_groups_v1.ManagementGroupsV1Controller:
-        return management_groups_v1.ManagementGroupsV1Controller(self.base_controller)
-
-    @property
     def organizational_units_v2_paginator(
         self,
     ) -> organizational_units_v2.OrganizationalUnitsV2ControllerPaginator:
@@ -729,6 +773,20 @@ class ClumioAPIClient:
     @property
     def report_downloads_v1(self) -> report_downloads_v1.ReportDownloadsV1Controller:
         return report_downloads_v1.ReportDownloadsV1Controller(self.base_controller)
+
+    @property
+    def restored_aws_documentdb_v1_paginator(
+        self,
+    ) -> restored_aws_documentdb_v1.RestoredAwsDocumentdbV1ControllerPaginator:
+        return restored_aws_documentdb_v1.RestoredAwsDocumentdbV1ControllerPaginator(
+            self.base_controller
+        )
+
+    @property
+    def restored_aws_documentdb_v1(
+        self,
+    ) -> restored_aws_documentdb_v1.RestoredAwsDocumentdbV1Controller:
+        return restored_aws_documentdb_v1.RestoredAwsDocumentdbV1Controller(self.base_controller)
 
     @property
     def restored_aws_dynamodb_tables_v1_paginator(
@@ -839,6 +897,16 @@ class ClumioAPIClient:
         return restored_aws_iceberg_tables_v1.RestoredAwsIcebergTablesV1Controller(
             self.base_controller
         )
+
+    @property
+    def restored_aws_neptune_v1_paginator(
+        self,
+    ) -> restored_aws_neptune_v1.RestoredAwsNeptuneV1ControllerPaginator:
+        return restored_aws_neptune_v1.RestoredAwsNeptuneV1ControllerPaginator(self.base_controller)
+
+    @property
+    def restored_aws_neptune_v1(self) -> restored_aws_neptune_v1.RestoredAwsNeptuneV1Controller:
+        return restored_aws_neptune_v1.RestoredAwsNeptuneV1Controller(self.base_controller)
 
     @property
     def restored_aws_rds_resources_v1_paginator(

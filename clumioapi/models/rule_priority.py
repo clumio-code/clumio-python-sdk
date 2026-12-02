@@ -18,11 +18,19 @@ class RulePriority:
 
     Attributes:
         BeforeRuleId:
-            The rule id before which this rule should be inserted.
+            The rule id before which this rule should be inserted. when empty, the rule is
+            placed
+            at the lowest priority.
+
+        KeepCurrent:
+            If true, an update keeps the rule at its current priority. cannot be set
+            together
+            with `before_rule_id`.
 
     """
 
     BeforeRuleId: str | None = None
+    KeepCurrent: bool | None = None
 
     def dict(self) -> Dict[str, Any]:
         """Returns the dictionary representation of the model."""
@@ -62,9 +70,13 @@ class RulePriority:
         val = dictionary.get('before_rule_id', None)
         val_before_rule_id = val
 
+        val = dictionary.get('keep_current', None)
+        val_keep_current = val
+
         # Return an object of this model
         return cls(
             val_before_rule_id,
+            val_keep_current,
         )
 
     @classmethod

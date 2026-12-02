@@ -14,7 +14,7 @@ T = TypeVar('T', bound='HateoasNextLink')
 class HateoasNextLink:
     """Implementation of the 'HateoasNextLink' model.
 
-    The HATEOAS link to the next page of results.
+    The link to the next page of results.
 
     Attributes:
         Href:

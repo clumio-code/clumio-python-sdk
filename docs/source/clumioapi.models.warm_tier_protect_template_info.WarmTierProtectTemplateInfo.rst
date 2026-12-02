@@ -30,6 +30,7 @@ clumioapi.models.warm\_tier\_protect\_template\_info.WarmTierProtectTemplateInfo
    .. autosummary::
    
       ~WarmTierProtectTemplateInfo.AssetTypesEnabled
+      ~WarmTierProtectTemplateInfo.AvailableTemplateMinorVersion
       ~WarmTierProtectTemplateInfo.AvailableTemplateVersion
       ~WarmTierProtectTemplateInfo.Dynamodb
    

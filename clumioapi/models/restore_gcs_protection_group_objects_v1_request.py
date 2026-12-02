@@ -20,6 +20,8 @@ class RestoreGcsProtectionGroupObjectsV1Request:
     Attributes:
         Source:
             Objects to restore. these are supposed to come from the preview result.
+            at most 500 objects can be restored in one request; split larger
+            restores into batches.
 
         Target:
             The destination where the gcs protection group will be restored.

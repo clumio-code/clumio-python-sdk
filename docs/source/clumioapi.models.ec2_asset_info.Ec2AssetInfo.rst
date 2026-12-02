@@ -29,6 +29,7 @@ clumioapi.models.ec2\_asset\_info.Ec2AssetInfo
 
    .. autosummary::
    
+      ~Ec2AssetInfo.InstalledTemplateMinorVersion
       ~Ec2AssetInfo.InstalledTemplateVersion
    
    

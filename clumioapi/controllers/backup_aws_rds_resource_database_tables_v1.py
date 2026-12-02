@@ -37,7 +37,6 @@ class BackupAwsRdsResourceDatabaseTablesV1Controller:
         self,
         backup_id: str | None = None,
         database_name: str | None = None,
-        current_count: int | None = None,
         limit: int | None = None,
         start: str | None = None,
         filter: (
@@ -54,12 +53,14 @@ class BackupAwsRdsResourceDatabaseTablesV1Controller:
                 Performs the operation on tables within the specified backup.
             database_name:
                 Performs the operation on the database with the specified name.
-            current_count:
-                The number of items listed on the current page.
             limit:
                 Limits the size of the items returned in the response.
             start:
-                The page token used to get this response.
+                Sets the page token used to browse the collection. Leave this parameter empty to
+                get the first page.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria. The
                 following table lists
@@ -90,7 +91,6 @@ class BackupAwsRdsResourceDatabaseTablesV1Controller:
 
         _query_parameters: dict[str, Any] = {}
         _query_parameters = {
-            'current_count': current_count,
             'limit': limit,
             'filter': api_helper.to_filter_query_str(
                 filter,
@@ -262,7 +262,6 @@ class BackupAwsRdsResourceDatabaseTablesV1ControllerPaginator:
         self,
         backup_id: str | None = None,
         database_name: str | None = None,
-        current_count: int | None = None,
         limit: int | None = None,
         start: str | None = None,
         filter: (
@@ -279,12 +278,14 @@ class BackupAwsRdsResourceDatabaseTablesV1ControllerPaginator:
                 Performs the operation on tables within the specified backup.
             database_name:
                 Performs the operation on the database with the specified name.
-            current_count:
-                The number of items listed on the current page.
             limit:
                 Limits the size of the items returned in the response.
             start:
-                The page token used to get this response.
+                Sets the page token used to browse the collection. Leave this parameter empty to
+                get the first page.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria. The
                 following table lists
@@ -303,7 +304,6 @@ class BackupAwsRdsResourceDatabaseTablesV1ControllerPaginator:
             response = controller.list_backup_aws_rds_resource_database_tables(
                 backup_id=backup_id,
                 database_name=database_name,
-                current_count=current_count,
                 limit=limit,
                 start=start,
                 filter=filter,

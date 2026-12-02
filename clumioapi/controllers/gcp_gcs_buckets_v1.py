@@ -42,6 +42,7 @@ class GcpGcsBucketsV1Controller:
             | None
         ) = None,
         bucket_matcher: str | None = None,
+        sort: str | None = None,
         **kwargs,
     ) -> list_gcs_buckets_response.ListGCSBucketsResponse:
         """Returns a list of GCS buckets.
@@ -85,6 +86,26 @@ class GcpGcsBucketsV1Controller:
                 For example, bucket_matcher={"gcp_label":{"$eq":{"key":"env","value":"prod"}},
                 "gcp_project_id":{"$eq":"my-project"},"gcp_location":{"$in":["us-central1","us-
                 west1"]}}
+            sort:
+                Sorts the results using one or more sortable fields. Prefix a field with a minus
+                sign
+                (`-`) for descending order. Multiple fields may be provided as a comma-separated
+                list,
+                in which case sorting is applied in the order the fields are provided.
+
+                The following table lists the supported sort fields for this resource:
+
+                +--------------+-------------------------------------------------------+
+                |  Sort Field  |                      Description                      |
+                +==============+=======================================================+
+                | bucket_name  | Sorts the results by bucket name.                     |
+                +--------------+-------------------------------------------------------+
+                | location     | Sorts the results by GCP location (e.g. us-central1). |
+                +--------------+-------------------------------------------------------+
+                | size_bytes   | Sorts the results by total bucket size in bytes.      |
+                +--------------+-------------------------------------------------------+
+                | object_count | Sorts the results by total object count.              |
+                +--------------+-------------------------------------------------------+
         """
 
         def get_instance_from_response(resp: requests.Response) -> Any:
@@ -101,6 +122,7 @@ class GcpGcsBucketsV1Controller:
                 filter, gcp_gcs_buckets_types.ListGcpGcsBucketsV1FilterT
             ),
             'bucket_matcher': bucket_matcher,
+            'sort': sort,
         }
 
         resp_instance: list_gcs_buckets_response.ListGCSBucketsResponse
@@ -190,6 +212,7 @@ class GcpGcsBucketsV1ControllerPaginator:
             | None
         ) = None,
         bucket_matcher: str | None = None,
+        sort: str | None = None,
         **kwargs,
     ) -> Iterator[list_gcs_buckets_response.ListGCSBucketsResponse]:
         """Returns a list of GCS buckets.
@@ -233,11 +256,36 @@ class GcpGcsBucketsV1ControllerPaginator:
                 For example, bucket_matcher={"gcp_label":{"$eq":{"key":"env","value":"prod"}},
                 "gcp_project_id":{"$eq":"my-project"},"gcp_location":{"$in":["us-central1","us-
                 west1"]}}
+            sort:
+                Sorts the results using one or more sortable fields. Prefix a field with a minus
+                sign
+                (`-`) for descending order. Multiple fields may be provided as a comma-separated
+                list,
+                in which case sorting is applied in the order the fields are provided.
+
+                The following table lists the supported sort fields for this resource:
+
+                +--------------+-------------------------------------------------------+
+                |  Sort Field  |                      Description                      |
+                +==============+=======================================================+
+                | bucket_name  | Sorts the results by bucket name.                     |
+                +--------------+-------------------------------------------------------+
+                | location     | Sorts the results by GCP location (e.g. us-central1). |
+                +--------------+-------------------------------------------------------+
+                | size_bytes   | Sorts the results by total bucket size in bytes.      |
+                +--------------+-------------------------------------------------------+
+                | object_count | Sorts the results by total object count.              |
+                +--------------+-------------------------------------------------------+
         """
         controller = GcpGcsBucketsV1Controller(self.controller)
         while True:
             response = controller.list_gcp_gcs_buckets(
-                limit=limit, start=start, filter=filter, bucket_matcher=bucket_matcher, **kwargs
+                limit=limit,
+                start=start,
+                filter=filter,
+                bucket_matcher=bucket_matcher,
+                sort=sort,
+                **kwargs,
             )
             yield response
             next_link = response.Links.Next  # type: ignore

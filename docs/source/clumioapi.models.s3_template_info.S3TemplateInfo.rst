@@ -29,6 +29,7 @@ clumioapi.models.s3\_template\_info.S3TemplateInfo
 
    .. autosummary::
    
+      ~S3TemplateInfo.AvailableTemplateMinorVersion
       ~S3TemplateInfo.AvailableTemplateVersion
    
    

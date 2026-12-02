@@ -55,6 +55,7 @@ clumioapi.controllers.types.aws\_rds\_resources\_types.ListAwsRdsResourcesV1Filt
       ~ListAwsRdsResourcesV1FilterT.model_fields
       ~ListAwsRdsResourcesV1FilterT.model_fields_set
       ~ListAwsRdsResourcesV1FilterT.query_str
+      ~ListAwsRdsResourcesV1FilterT.AssetId
       ~ListAwsRdsResourcesV1FilterT.ResourceNativeId
       ~ListAwsRdsResourcesV1FilterT.Name
       ~ListAwsRdsResourcesV1FilterT.AccountNativeId

@@ -84,6 +84,15 @@ class AwsRdsResourcesV1Controller:
                 +---------------------------+------------------+-------------------------------+
                 |           Field           | Filter Condition |          Description          |
                 +===========================+==================+===============================+
+                | asset_id                  | $in              | The Clumio-assigned IDs of    |
+                |                           |                  | the RDS resources to return,  |
+                |                           |                  | with other filters still      |
+                |                           |                  | applied.                      |
+                |                           |                  | For example,                  |
+                |                           |                  | filter={"asset_id":{"$in":["c |
+                |                           |                  | 764b152-5819-11ea-            |
+                |                           |                  | bb9f-b2e1c9a040ad"]}}         |
+                +---------------------------+------------------+-------------------------------+
                 | resource_native_id        | $eq              | The AWS-assigned ID of this   |
                 |                           |                  | resource. For example,        |
                 |                           |                  | filter={"resource_native_id": |
@@ -115,8 +124,8 @@ class AwsRdsResourcesV1Controller:
                 |                           |                  | include postgres and          |
                 |                           |                  | mysql.                  For a |
                 |                           |                  | full list of possible values, |
-                |                           |                  | please refer to the AWS       |
-                |                           |                  | documentation.                |
+                |                           |                  | please refer to the           |
+                |                           |                  | AWS documentation.            |
                 +---------------------------+------------------+-------------------------------+
                 | tags.id                   | $all             | The Clumio-assigned ID(s) of  |
                 |                           |                  | AWS tag(s) applied to this    |
@@ -360,6 +369,15 @@ class AwsRdsResourcesV1ControllerPaginator:
                 +---------------------------+------------------+-------------------------------+
                 |           Field           | Filter Condition |          Description          |
                 +===========================+==================+===============================+
+                | asset_id                  | $in              | The Clumio-assigned IDs of    |
+                |                           |                  | the RDS resources to return,  |
+                |                           |                  | with other filters still      |
+                |                           |                  | applied.                      |
+                |                           |                  | For example,                  |
+                |                           |                  | filter={"asset_id":{"$in":["c |
+                |                           |                  | 764b152-5819-11ea-            |
+                |                           |                  | bb9f-b2e1c9a040ad"]}}         |
+                +---------------------------+------------------+-------------------------------+
                 | resource_native_id        | $eq              | The AWS-assigned ID of this   |
                 |                           |                  | resource. For example,        |
                 |                           |                  | filter={"resource_native_id": |
@@ -391,8 +409,8 @@ class AwsRdsResourcesV1ControllerPaginator:
                 |                           |                  | include postgres and          |
                 |                           |                  | mysql.                  For a |
                 |                           |                  | full list of possible values, |
-                |                           |                  | please refer to the AWS       |
-                |                           |                  | documentation.                |
+                |                           |                  | please refer to the           |
+                |                           |                  | AWS documentation.            |
                 +---------------------------+------------------+-------------------------------+
                 | tags.id                   | $all             | The Clumio-assigned ID(s) of  |
                 |                           |                  | AWS tag(s) applied to this    |

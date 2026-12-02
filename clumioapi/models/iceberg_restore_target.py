@@ -2,9 +2,10 @@
 # Copyright 2023. Clumio, A Commvault Company.
 #
 import dataclasses
-from typing import Any, Dict, Mapping, Optional, overload, TypeVar
+from typing import Any, Dict, Mapping, Optional, overload, Sequence, TypeVar
 
 from clumioapi import api_helper
+from clumioapi.models import aws_tag_common_model as aws_tag_common_model_
 from clumioapi.models import optimizer as optimizer_
 import requests
 
@@ -55,6 +56,12 @@ class IcebergRestoreTarget:
             The name of the iceberg table to restore.
             required when creating a new target table.
 
+        Tags:
+            The aws tags to apply to a newly created s3 table. when the field is omitted or
+            empty,
+            no tags are applied.
+            ignored for glue tables and when restoring into an existing table.
+
     """
 
     AssetId: str | None = None
@@ -65,6 +72,7 @@ class IcebergRestoreTarget:
     Optimizer: optimizer_.Optimizer | None = None
     TableLocation: str | None = None
     TableName: str | None = None
+    Tags: Sequence[aws_tag_common_model_.AwsTagCommonModel] | None = None
 
     def dict(self) -> Dict[str, Any]:
         """Returns the dictionary representation of the model."""
@@ -125,6 +133,13 @@ class IcebergRestoreTarget:
         val = dictionary.get('table_name', None)
         val_table_name = val
 
+        val = dictionary.get('tags', None)
+
+        val_tags = []
+        if val:
+            for value in val:
+                val_tags.append(aws_tag_common_model_.AwsTagCommonModel.from_dictionary(value))
+
         # Return an object of this model
         return cls(
             val_asset_id,
@@ -135,6 +150,7 @@ class IcebergRestoreTarget:
             val_optimizer,
             val_table_location,
             val_table_name,
+            val_tags,
         )
 
     @classmethod

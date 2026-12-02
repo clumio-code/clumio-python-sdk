@@ -169,7 +169,6 @@ class BackupAwsIcebergTablesV1Controller:
 
     def create_backup_aws_iceberg_table(
         self,
-        embed: str | None = None,
         body: (
             create_backup_aws_iceberg_table_v1_request.CreateBackupAwsIcebergTableV1Request | None
         ) = None,
@@ -178,21 +177,6 @@ class BackupAwsIcebergTablesV1Controller:
         """Performs an on-demand backup for the specified AWS Iceberg Table.
 
         Args:
-            embed:
-                Embeds the details of each associated resource. Set the parameter to one of the
-                following
-                embeddable links to include additional details associated with the resource.
-
-                +-----------------+----------------------------------------------------------+
-                | Embeddable Link |                       Description                        |
-                +=================+==========================================================+
-                | read-task       | Embeds the associated task in the response. For example, |
-                |                 | embed=read-task                                          |
-                |                 |                                                          |
-                +-----------------+----------------------------------------------------------+
-
-                For more information about embedded links, refer to the
-                Embedding Referenced Resources section of this guide.
             body:
 
         """
@@ -206,9 +190,6 @@ class BackupAwsIcebergTablesV1Controller:
         _url_path = '/backups/aws/iceberg-tables'
 
         _query_parameters: dict[str, Any] = {}
-        _query_parameters = {
-            'embed': embed,
-        }
 
         resp_instance: (
             on_demand_aws_iceberg_table_backup_response.OnDemandAWSIcebergTableBackupResponse

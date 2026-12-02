@@ -58,6 +58,7 @@ clumioapi.models.update\_aws\_connection\_response.UpdateAWSConnectionResponse
       ~UpdateAWSConnectionResponse.StackName
       ~UpdateAWSConnectionResponse.TargetSetupStatus
       ~UpdateAWSConnectionResponse.TemplatePermissionSet
+      ~UpdateAWSConnectionResponse.TemplateType
       ~UpdateAWSConnectionResponse.Token
       ~UpdateAWSConnectionResponse.raw_response
    

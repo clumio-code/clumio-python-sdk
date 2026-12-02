@@ -29,6 +29,15 @@ clumioapi.models.aws\_environment\_embedded.AWSEnvironmentEmbedded
 
    .. autosummary::
    
+      ~AWSEnvironmentEmbedded.ReadAwsEnvironmentDocumentdbProtectionStats
+      ~AWSEnvironmentEmbedded.ReadAwsEnvironmentDynamodbTablesProtectionStats
+      ~AWSEnvironmentEmbedded.ReadAwsEnvironmentEbsVolumesProtectionStats
+      ~AWSEnvironmentEmbedded.ReadAwsEnvironmentEc2InstancesProtectionStats
+      ~AWSEnvironmentEmbedded.ReadAwsEnvironmentEc2MssqlProtectionStats
+      ~AWSEnvironmentEmbedded.ReadAwsEnvironmentIcebergTablesProtectionStats
+      ~AWSEnvironmentEmbedded.ReadAwsEnvironmentNeptuneProtectionStats
+      ~AWSEnvironmentEmbedded.ReadAwsEnvironmentProtectionGroupsProtectionStats
+      ~AWSEnvironmentEmbedded.ReadAwsEnvironmentRdsResourcesProtectionStats
       ~AWSEnvironmentEmbedded.ReadAwsEnvironmentsBackupStatusStats
    
    

@@ -19,7 +19,9 @@ class S3TablesIcebergSnapshotManagement:
 
         MinSnapshotsToKeep
 
-        Status
+        Status:
+            Whether snapshot management is enabled. possible values include "enabled" and
+            "disabled".
 
     """
 

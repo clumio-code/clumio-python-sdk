@@ -19,6 +19,8 @@ clumioapi.controllers.types.aws\_dynamodb\_tables\_types
       :toctree:
       :template: custom-class-template.rst
    
+      ListAwsDynamodbTablePitrIntervalsV1FilterT
+      ListAwsDynamodbTablePitrIntervalsV1FilterTypeDef
       ListAwsDynamodbTablesProtectionInfoV1T
       ListAwsDynamodbTablesTagsV1T
       ListAwsDynamodbTablesV1FilterT

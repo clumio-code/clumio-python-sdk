@@ -29,10 +29,6 @@ clumioapi.models.permission\_list\_links.PermissionListLinks
 
    .. autosummary::
    
-      ~PermissionListLinks.First
-      ~PermissionListLinks.Last
-      ~PermissionListLinks.Next
-      ~PermissionListLinks.Prev
       ~PermissionListLinks.Self
    
    

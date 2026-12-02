@@ -18,9 +18,11 @@ class IcebergBackupAdvancedSetting:
     operations
 
     Attributes:
-        BackupCompactedSnapshotOnly
+        BackupCompactedSnapshotOnly:
+            False.
 
-        BackupLastSnapshotOnly
+        BackupLastSnapshotOnly:
+            False.
 
         BackupTier:
             `standard`.

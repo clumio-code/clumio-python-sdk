@@ -59,6 +59,7 @@ clumioapi.models.read\_aws\_connection\_response.ReadAWSConnectionResponse
       ~ReadAWSConnectionResponse.StackName
       ~ReadAWSConnectionResponse.TargetSetupStatus
       ~ReadAWSConnectionResponse.TemplatePermissionSet
+      ~ReadAWSConnectionResponse.TemplateType
       ~ReadAWSConnectionResponse.Token
       ~ReadAWSConnectionResponse.raw_response
    

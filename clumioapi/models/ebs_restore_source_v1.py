@@ -19,8 +19,8 @@ class EBSRestoreSourceV1:
     Attributes:
         BackupId:
             The clumio-assigned id of the ebs volume backup to be restored. use the [get
-            /backups/aws/ebs-volumes](#operation/list-aws-ebs-volumes) endpoint to fetch
-            valid values.
+            /backups/aws/ebs-volumes](#operation/list-backup-aws-ebs-volumes) endpoint to
+            fetch valid values.
 
     """
 

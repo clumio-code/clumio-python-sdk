@@ -29,6 +29,13 @@ clumioapi.models.policy\_embedded.PolicyEmbedded
 
    .. autosummary::
    
+      ~PolicyEmbedded.ReadPolicyAwsDocumentdbProtectionStats
+      ~PolicyEmbedded.ReadPolicyAwsDynamodbTablesProtectionStats
       ~PolicyEmbedded.ReadPolicyAwsEbsVolumesProtectionStats
+      ~PolicyEmbedded.ReadPolicyAwsEc2InstancesProtectionStats
+      ~PolicyEmbedded.ReadPolicyAwsIcebergTablesProtectionStats
+      ~PolicyEmbedded.ReadPolicyAwsNeptuneProtectionStats
+      ~PolicyEmbedded.ReadPolicyAwsRdsResourcesProtectionStats
+      ~PolicyEmbedded.ReadPolicyBackupStatusStats
    
    

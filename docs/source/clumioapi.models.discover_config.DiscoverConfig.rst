@@ -30,6 +30,7 @@ clumioapi.models.discover\_config.DiscoverConfig
    .. autosummary::
    
       ~DiscoverConfig.AssetTypesEnabled
+      ~DiscoverConfig.InstalledTemplateMinorVersion
       ~DiscoverConfig.InstalledTemplateVersion
    
    

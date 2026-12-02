@@ -2,13 +2,11 @@
 # Copyright 2023. Clumio, A Commvault Company.
 #
 import dataclasses
-from typing import Any, ClassVar, Dict, Mapping, Optional, overload, Sequence, TypeVar
+from typing import Any, Dict, Mapping, Optional, overload, Sequence, TypeVar
 
 from clumioapi import api_helper
 from clumioapi.models import aws_tag_model as aws_tag_model_
 from clumioapi.models import backup_status_info as backup_status_info_
-from clumioapi.models import iceberg_table_embedded as iceberg_table_embedded_
-from clumioapi.models import iceberg_table_links as iceberg_table_links_
 from clumioapi.models import protection_info_with_rule as protection_info_with_rule_
 import requests
 
@@ -20,12 +18,6 @@ class IcebergTable:
     """Implementation of the 'IcebergTable' model.
 
     Attributes:
-        Embedded:
-            Embedded responses related to the resource.
-
-        Links:
-            Urls to pages related to the resource.
-
         AccountNativeId:
             The aws-assigned id of the account associated with the iceberg table.
 
@@ -107,16 +99,6 @@ class IcebergTable:
 
     """
 
-    # Maps Python attribute names to API keys that cannot be recovered from the
-    # attribute name, so serialization round-trips correctly. E.g. attribute
-    # ``Eq`` <-> key ``$eq``, ``Links`` <-> ``_links``, ``Type`` <-> ``@type``.
-    _names: ClassVar[Dict[str, str]] = {
-        'Embedded': '_embedded',
-        'Links': '_links',
-    }
-
-    Embedded: iceberg_table_embedded_.IcebergTableEmbedded | None = None
-    Links: iceberg_table_links_.IcebergTableLinks | None = None
     AccountNativeId: str | None = None
     AwsRegion: str | None = None
     BackupStatusInfo: backup_status_info_.BackupStatusInfo | None = None
@@ -174,12 +156,6 @@ class IcebergTable:
         if not dictionary:
             return None
         # Extract variables from the dictionary
-        val = dictionary.get('_embedded', None)
-        val_embedded = iceberg_table_embedded_.IcebergTableEmbedded.from_dictionary(val)
-
-        val = dictionary.get('_links', None)
-        val_links = iceberg_table_links_.IcebergTableLinks.from_dictionary(val)
-
         val = dictionary.get('account_native_id', None)
         val_account_native_id = val
 
@@ -249,8 +225,6 @@ class IcebergTable:
 
         # Return an object of this model
         return cls(
-            val_embedded,
-            val_links,
             val_account_native_id,
             val_aws_region,
             val_backup_status_info,

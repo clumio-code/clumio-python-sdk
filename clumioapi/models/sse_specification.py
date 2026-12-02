@@ -25,8 +25,8 @@ class SSESpecification:
             if this field is `null`, server-side encryption is the default encryption (aws
             owned cmk).
             otherwise, an aws-managed or customer-managed cmk exists having these values.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), use
-            key id, amazon resource
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            use key id, amazon resource
             name (arn), alias name or alias arn to specify a key to be used for encrypting
             the restored table.
             in case of default encryption (aws owned cmk), specify this as `null`.

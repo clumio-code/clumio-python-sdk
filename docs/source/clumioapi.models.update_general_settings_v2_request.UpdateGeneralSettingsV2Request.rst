@@ -31,6 +31,7 @@ clumioapi.models.update\_general\_settings\_v2\_request.UpdateGeneralSettingsV2R
    
       ~UpdateGeneralSettingsV2Request.AutoLogoutDuration
       ~UpdateGeneralSettingsV2Request.IpAllowlist
+      ~UpdateGeneralSettingsV2Request.IsRemoteMcpEnabled
       ~UpdateGeneralSettingsV2Request.OrganizationalUnitDataGroups
       ~UpdateGeneralSettingsV2Request.PasswordExpirationDuration
    

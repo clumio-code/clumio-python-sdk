@@ -256,7 +256,9 @@ class Ec2MssqlDatabasesV1Controller:
             start:
                 Sets the page token used to browse the collection. Leave this parameter empty to
                 get the first page.
-                Other pages can be traversed using HATEOAS links.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria. The
                 following table lists
@@ -493,7 +495,9 @@ class Ec2MssqlDatabasesV1ControllerPaginator:
             start:
                 Sets the page token used to browse the collection. Leave this parameter empty to
                 get the first page.
-                Other pages can be traversed using HATEOAS links.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria. The
                 following table lists

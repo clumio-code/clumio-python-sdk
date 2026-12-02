@@ -17,6 +17,7 @@ clumioapi.controllers.policy\_definitions\_v1.PolicyDefinitionsV1ControllerPagin
    .. autosummary::
    
       ~PolicyDefinitionsV1ControllerPaginator.__init__
+      ~PolicyDefinitionsV1ControllerPaginator.list_policy_definitions
    
    
 

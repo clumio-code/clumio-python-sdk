@@ -36,6 +36,7 @@ clumioapi.models.consolidated\_config.ConsolidatedConfig
       ~ConsolidatedConfig.Ec2Mssql
       ~ConsolidatedConfig.IcebergOnGlue
       ~ConsolidatedConfig.IcebergOnS3Tables
+      ~ConsolidatedConfig.InstalledTemplateMinorVersion
       ~ConsolidatedConfig.InstalledTemplateVersion
       ~ConsolidatedConfig.Rds
       ~ConsolidatedConfig.S3

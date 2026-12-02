@@ -36,6 +36,7 @@ clumioapi.models.read\_ec2\_backup\_response.ReadEC2BackupResponse
       ~ReadEC2BackupResponse.AwsRegion
       ~ReadEC2BackupResponse.BackupAmi
       ~ReadEC2BackupResponse.BackupTier
+      ~ReadEC2BackupResponse.BootMode
       ~ReadEC2BackupResponse.BrowsingFailedReason
       ~ReadEC2BackupResponse.ExpirationTimestamp
       ~ReadEC2BackupResponse.IamInstanceProfile
@@ -55,6 +56,7 @@ clumioapi.models.read\_ec2\_backup\_response.ReadEC2BackupResponse
       ~ReadEC2BackupResponse.StartTimestamp
       ~ReadEC2BackupResponse.SubnetNativeId
       ~ReadEC2BackupResponse.Tags
+      ~ReadEC2BackupResponse.TpmSupport
       ~ReadEC2BackupResponse.Type
       ~ReadEC2BackupResponse.UtilizedSizeInBytes
       ~ReadEC2BackupResponse.VpcNativeId

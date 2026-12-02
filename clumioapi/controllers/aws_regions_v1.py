@@ -40,7 +40,9 @@ class AwsRegionsV1Controller:
             start:
                 Sets the page token used to browse the collection. Leave this parameter empty to
                 get the first page.
-                Other pages can be traversed using HATEOAS links.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
         """
 
         def get_instance_from_response(resp: requests.Response) -> Any:
@@ -104,7 +106,9 @@ class AwsRegionsV1ControllerPaginator:
             start:
                 Sets the page token used to browse the collection. Leave this parameter empty to
                 get the first page.
-                Other pages can be traversed using HATEOAS links.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
         """
         controller = AwsRegionsV1Controller(self.controller)
         while True:

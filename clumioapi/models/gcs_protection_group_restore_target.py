@@ -20,8 +20,8 @@ class GCSProtectionGroupRestoreTarget:
     Attributes:
         BucketId:
             The clumio-assigned id of the bucket to which the backup must be restored.
-            use the [get /datasources/gcp/cloud-storage-buckets](#operation/list-gcp-cloud-
-            storage-buckets) endpoint
+            use the [get /datasources/gcp/gcs-buckets](#operation/list-gcp-gcs-buckets)
+            endpoint
             to fetch valid values.
 
         DefaultObjectChecksumAlgorithm:
@@ -45,8 +45,8 @@ class GCSProtectionGroupRestoreTarget:
 
         ProjectId:
             The clumio-assigned id of the gcp project to be used as the restore destination.
-            use the [get /datasources/gcp/cloud-storage-
-            buckets/{bucket_id}](#operation/read-gcp-cloud-storage-bucket) endpoint
+            use the [get /datasources/gcp/gcs-buckets/{bucket_id}](#operation/read-gcp-gcs-
+            bucket) endpoint
             to fetch the project id for a bucket.
 
         RestoreOriginalStorageClass:

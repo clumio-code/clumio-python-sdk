@@ -9,13 +9,13 @@ clumioapi.exceptions.clumio\_exception module
 
 .. automodule:: clumioapi.exceptions.clumio_exception
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:
 
 Module contents
 ---------------
 
 .. automodule:: clumioapi.exceptions
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:

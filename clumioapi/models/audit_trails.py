@@ -134,6 +134,12 @@ class AuditTrails:
             | organizational_unit     | changes in the organizational unit/entity group    |
             |                         | such as creation, deletion, patch.                 |
             +-------------------------+----------------------------------------------------+
+            | threat_detect           | threatdetect operations such as resolving a        |
+            |                         | detected threat.                                   |
+            +-------------------------+----------------------------------------------------+
+            | billing                 | billing changes such as setting the active payment |
+            |                         | method.                                            |
+            +-------------------------+----------------------------------------------------+
 
         Details:
             Additional details about the activity provided in json format.

@@ -29,7 +29,6 @@ clumioapi.models.user\_embedded\_v1.UserEmbeddedV1
 
    .. autosummary::
    
-      ~UserEmbeddedV1.Description
-      ~UserEmbeddedV1.Name
+      ~UserEmbeddedV1.ReadRole
    
    

@@ -29,6 +29,7 @@ clumioapi.models.rds\_asset\_info.RdsAssetInfo
 
    .. autosummary::
    
+      ~RdsAssetInfo.InstalledTemplateMinorVersion
       ~RdsAssetInfo.InstalledTemplateVersion
    
    

@@ -35,10 +35,7 @@ class AwsEnvironmentTagsV1Controller:
     def list_aws_environment_tags(
         self,
         environment_id: str | None = None,
-        current_count: int | None = None,
         limit: int | None = None,
-        total_count: int | None = None,
-        total_pages_count: int | None = None,
         start: str | None = None,
         filter: (
             aws_environment_tags_types.ListAwsEnvironmentTagsV1FilterT
@@ -54,17 +51,11 @@ class AwsEnvironmentTagsV1Controller:
         Args:
             environment_id:
                 Performs the operation on the AWS environment with the specified ID.
-            current_count:
-                The number of items listed on the current page.
             limit:
                 Limits the size of the items returned in the response.
-            total_count:
-                The total number of items, summed across all pages.
-            total_pages_count:
-                The total number of pages of results.
             start:
-                The page number used to get this response.
-                Pages are indexed starting from 1 (i.e., `"start": "1"`).
+                Sets the page number used to browse the collection.
+                Pages are indexed starting from 1 (i.e., `start=1`).
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria. The
                 following table lists
@@ -129,11 +120,11 @@ class AwsEnvironmentTagsV1Controller:
                 |                                       | embed=read-aws-environment-tag-      |
                 |                                       | ec2-instances-protection-stats       |
                 +---------------------------------------+--------------------------------------+
-                | read-aws-environment-tag-rds-volumes- | Embeds protection stats about RDS    |
-                | protection-stats                      | Instance associated with this tag    |
+                | read-aws-environment-tag-rds-         | Embeds protection stats about RDS    |
+                | resources-protection-stats            | Instance associated with this tag    |
                 |                                       | into the response. For example,      |
                 |                                       | embed=read-aws-environment-tag-rds-  |
-                |                                       | volumes-protection-stats             |
+                |                                       | resources-protection-stats           |
                 +---------------------------------------+--------------------------------------+
                 | read-aws-environment-tag-neptune-     | Embeds protection stats about        |
                 | protection-stats                      | Neptune resources associated with    |
@@ -192,10 +183,7 @@ class AwsEnvironmentTagsV1Controller:
 
         _query_parameters: dict[str, Any] = {}
         _query_parameters = {
-            'current_count': current_count,
             'limit': limit,
-            'total_count': total_count,
-            'total_pages_count': total_pages_count,
             'start': start,
             'filter': api_helper.to_filter_query_str(
                 filter, aws_environment_tags_types.ListAwsEnvironmentTagsV1FilterT
@@ -263,11 +251,11 @@ class AwsEnvironmentTagsV1Controller:
                 |                                       | embed=read-aws-environment-tag-      |
                 |                                       | ec2-instances-protection-stats       |
                 +---------------------------------------+--------------------------------------+
-                | read-aws-environment-tag-rds-volumes- | Embeds protection stats about RDS    |
-                | protection-stats                      | Instance associated with this tag    |
+                | read-aws-environment-tag-rds-         | Embeds protection stats about RDS    |
+                | resources-protection-stats            | Instance associated with this tag    |
                 |                                       | into the response. For example,      |
                 |                                       | embed=read-aws-environment-tag-rds-  |
-                |                                       | volumes-protection-stats             |
+                |                                       | resources-protection-stats           |
                 +---------------------------------------+--------------------------------------+
                 | read-aws-environment-tag-neptune-     | Embeds protection stats about        |
                 | protection-stats                      | Neptune resources associated with    |
@@ -367,10 +355,7 @@ class AwsEnvironmentTagsV1ControllerPaginator:
     def list_aws_environment_tags(
         self,
         environment_id: str | None = None,
-        current_count: int | None = None,
         limit: int | None = None,
-        total_count: int | None = None,
-        total_pages_count: int | None = None,
         start: str | None = None,
         filter: (
             aws_environment_tags_types.ListAwsEnvironmentTagsV1FilterT
@@ -386,17 +371,11 @@ class AwsEnvironmentTagsV1ControllerPaginator:
         Args:
             environment_id:
                 Performs the operation on the AWS environment with the specified ID.
-            current_count:
-                The number of items listed on the current page.
             limit:
                 Limits the size of the items returned in the response.
-            total_count:
-                The total number of items, summed across all pages.
-            total_pages_count:
-                The total number of pages of results.
             start:
-                The page number used to get this response.
-                Pages are indexed starting from 1 (i.e., `"start": "1"`).
+                Sets the page number used to browse the collection.
+                Pages are indexed starting from 1 (i.e., `start=1`).
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria. The
                 following table lists
@@ -461,11 +440,11 @@ class AwsEnvironmentTagsV1ControllerPaginator:
                 |                                       | embed=read-aws-environment-tag-      |
                 |                                       | ec2-instances-protection-stats       |
                 +---------------------------------------+--------------------------------------+
-                | read-aws-environment-tag-rds-volumes- | Embeds protection stats about RDS    |
-                | protection-stats                      | Instance associated with this tag    |
+                | read-aws-environment-tag-rds-         | Embeds protection stats about RDS    |
+                | resources-protection-stats            | Instance associated with this tag    |
                 |                                       | into the response. For example,      |
                 |                                       | embed=read-aws-environment-tag-rds-  |
-                |                                       | volumes-protection-stats             |
+                |                                       | resources-protection-stats           |
                 +---------------------------------------+--------------------------------------+
                 | read-aws-environment-tag-neptune-     | Embeds protection stats about        |
                 | protection-stats                      | Neptune resources associated with    |
@@ -516,10 +495,7 @@ class AwsEnvironmentTagsV1ControllerPaginator:
         while True:
             response = controller.list_aws_environment_tags(
                 environment_id=environment_id,
-                current_count=current_count,
                 limit=limit,
-                total_count=total_count,
-                total_pages_count=total_pages_count,
                 start=start,
                 filter=filter,
                 embed=embed,

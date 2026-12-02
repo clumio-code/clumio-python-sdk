@@ -28,6 +28,9 @@ class ProtectConfig:
             Ebsassetinfo
             the installed information for the ebs feature.
 
+        InstalledTemplateMinorVersion:
+            The current minor version of the feature.
+
         InstalledTemplateVersion:
             The current version of the feature.
 
@@ -39,6 +42,7 @@ class ProtectConfig:
 
     AssetTypesEnabled: Sequence[str] | None = None
     Ebs: ebs_asset_info_.EbsAssetInfo | None = None
+    InstalledTemplateMinorVersion: str | None = None
     InstalledTemplateVersion: str | None = None
     Rds: rds_asset_info_.RdsAssetInfo | None = None
 
@@ -83,6 +87,9 @@ class ProtectConfig:
         val = dictionary.get('ebs', None)
         val_ebs = ebs_asset_info_.EbsAssetInfo.from_dictionary(val)
 
+        val = dictionary.get('installed_template_minor_version', None)
+        val_installed_template_minor_version = val
+
         val = dictionary.get('installed_template_version', None)
         val_installed_template_version = val
 
@@ -93,6 +100,7 @@ class ProtectConfig:
         return cls(
             val_asset_types_enabled,
             val_ebs,
+            val_installed_template_minor_version,
             val_installed_template_version,
             val_rds,
         )

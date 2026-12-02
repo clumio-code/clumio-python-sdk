@@ -29,6 +29,7 @@ class ListAwsIcebergTablesV1FilterT(base_controller_filter_types.BaseControllerF
     ``filter={'field_name': {'$eq': 'value'}}``.
     """
 
+    AssetId: Optional[dict[Literal['in'], list]] = None
     EnvironmentId: Optional[dict[Literal['eq'], str]] = None
     Deactivated: Optional[dict[Literal['eq'], str]] = None
     ProtectionInfo: Optional[ListAwsIcebergTablesProtectionInfoV1T] = None
@@ -46,6 +47,7 @@ class ListAwsIcebergTablesV1FilterT(base_controller_filter_types.BaseControllerF
 ListAwsIcebergTablesV1FilterTypeDef = TypedDict(
     'ListAwsIcebergTablesV1FilterTypeDef',
     {
+        'asset_id': Mapping[Literal['$in'], list],
         'environment_id': Mapping[Literal['$eq'], str],
         'deactivated': Mapping[Literal['$eq'], str],
         'protection_info.policy_id': Mapping[Literal['$eq'], str],

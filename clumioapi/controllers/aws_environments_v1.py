@@ -53,7 +53,9 @@ class AwsEnvironmentsV1Controller:
             start:
                 Sets the page token used to browse the collection. Leave this parameter empty to
                 get the first page.
-                Other pages can be traversed using HATEOAS links.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria. The
                 following table lists
@@ -120,6 +122,24 @@ class AwsEnvironmentsV1Controller:
                 |                                       | into the response. For example,      |
                 |                                       | embed=read-aws-environment-rds-      |
                 |                                       | resources-protection-stats           |
+                +---------------------------------------+--------------------------------------+
+                | read-aws-environment-iceberg-tables-  | Embeds protection stats about        |
+                | protection-stats                      | Iceberg tables for each AWS          |
+                |                                       | environment into the response. For   |
+                |                                       | example, embed=read-aws-environment- |
+                |                                       | iceberg-tables-protection-stats      |
+                +---------------------------------------+--------------------------------------+
+                | read-aws-environment-documentdb-      | Embeds protection stats about        |
+                | protection-stats                      | DocumentDB clusters for each AWS     |
+                |                                       | environment into the response. For   |
+                |                                       | example, embed=read-aws-environment- |
+                |                                       | documentdb-protection-stats          |
+                +---------------------------------------+--------------------------------------+
+                | read-aws-environment-neptune-         | Embeds protection stats about        |
+                | protection-stats                      | Neptune clusters for each AWS        |
+                |                                       | environment into the response. For   |
+                |                                       | example, embed=read-aws-environment- |
+                |                                       | neptune-protection-stats             |
                 +---------------------------------------+--------------------------------------+
                 | read-aws-environment-dynamodb-tables- | Embeds protection stats about        |
                 | protection-stats                      | DynamoDB tables for each AWS         |
@@ -228,6 +248,24 @@ class AwsEnvironmentsV1Controller:
                 |                                       | embed=read-aws-environment-rds-      |
                 |                                       | resources-protection-stats           |
                 +---------------------------------------+--------------------------------------+
+                | read-aws-environment-iceberg-tables-  | Embeds protection stats about        |
+                | protection-stats                      | Iceberg tables for each AWS          |
+                |                                       | environment into the response. For   |
+                |                                       | example, embed=read-aws-environment- |
+                |                                       | iceberg-tables-protection-stats      |
+                +---------------------------------------+--------------------------------------+
+                | read-aws-environment-documentdb-      | Embeds protection stats about        |
+                | protection-stats                      | DocumentDB clusters for each AWS     |
+                |                                       | environment into the response. For   |
+                |                                       | example, embed=read-aws-environment- |
+                |                                       | documentdb-protection-stats          |
+                +---------------------------------------+--------------------------------------+
+                | read-aws-environment-neptune-         | Embeds protection stats about        |
+                | protection-stats                      | Neptune clusters for each AWS        |
+                |                                       | environment into the response. For   |
+                |                                       | example, embed=read-aws-environment- |
+                |                                       | neptune-protection-stats             |
+                +---------------------------------------+--------------------------------------+
                 | read-aws-environment-dynamodb-tables- | Embeds protection stats about        |
                 | protection-stats                      | DynamoDB tables for each AWS         |
                 |                                       | environment into the response. For   |
@@ -320,7 +358,9 @@ class AwsEnvironmentsV1ControllerPaginator:
             start:
                 Sets the page token used to browse the collection. Leave this parameter empty to
                 get the first page.
-                Other pages can be traversed using HATEOAS links.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria. The
                 following table lists
@@ -387,6 +427,24 @@ class AwsEnvironmentsV1ControllerPaginator:
                 |                                       | into the response. For example,      |
                 |                                       | embed=read-aws-environment-rds-      |
                 |                                       | resources-protection-stats           |
+                +---------------------------------------+--------------------------------------+
+                | read-aws-environment-iceberg-tables-  | Embeds protection stats about        |
+                | protection-stats                      | Iceberg tables for each AWS          |
+                |                                       | environment into the response. For   |
+                |                                       | example, embed=read-aws-environment- |
+                |                                       | iceberg-tables-protection-stats      |
+                +---------------------------------------+--------------------------------------+
+                | read-aws-environment-documentdb-      | Embeds protection stats about        |
+                | protection-stats                      | DocumentDB clusters for each AWS     |
+                |                                       | environment into the response. For   |
+                |                                       | example, embed=read-aws-environment- |
+                |                                       | documentdb-protection-stats          |
+                +---------------------------------------+--------------------------------------+
+                | read-aws-environment-neptune-         | Embeds protection stats about        |
+                | protection-stats                      | Neptune clusters for each AWS        |
+                |                                       | environment into the response. For   |
+                |                                       | example, embed=read-aws-environment- |
+                |                                       | neptune-protection-stats             |
                 +---------------------------------------+--------------------------------------+
                 | read-aws-environment-dynamodb-tables- | Embeds protection stats about        |
                 | protection-stats                      | DynamoDB tables for each AWS         |

@@ -43,6 +43,7 @@ clumioapi.models.update\_gcp\_connection\_response.UpdateGCPConnectionResponse
       ~UpdateGCPConnectionResponse.ProjectId
       ~UpdateGCPConnectionResponse.ProjectName
       ~UpdateGCPConnectionResponse.ProjectNumber
+      ~UpdateGCPConnectionResponse.RegionConfiguration
       ~UpdateGCPConnectionResponse.Regions
       ~UpdateGCPConnectionResponse.TemplatePermissionSet
       ~UpdateGCPConnectionResponse.Token

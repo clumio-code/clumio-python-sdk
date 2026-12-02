@@ -30,5 +30,6 @@ clumioapi.models.rule\_priority.RulePriority
    .. autosummary::
    
       ~RulePriority.BeforeRuleId
+      ~RulePriority.KeepCurrent
    
    

@@ -25,6 +25,9 @@ class GCPConnectionLinks:
         DeleteGcpConnection:
             A resource-specific hateoas link.
 
+        ReadOrganizationalUnit:
+            A resource-specific hateoas link.
+
         UpdateGcpConnection:
             A resource-specific hateoas link.
 
@@ -36,11 +39,13 @@ class GCPConnectionLinks:
     _names: ClassVar[Dict[str, str]] = {
         'Self': '_self',
         'DeleteGcpConnection': 'delete-gcp-connection',
+        'ReadOrganizationalUnit': 'read-organizational-unit',
         'UpdateGcpConnection': 'update-gcp-connection',
     }
 
     Self: hateoas_self_link_.HateoasSelfLink | None = None
     DeleteGcpConnection: hateoas_link_.HateoasLink | None = None
+    ReadOrganizationalUnit: hateoas_link_.HateoasLink | None = None
     UpdateGcpConnection: hateoas_link_.HateoasLink | None = None
 
     def dict(self) -> Dict[str, Any]:
@@ -84,6 +89,9 @@ class GCPConnectionLinks:
         val = dictionary.get('delete-gcp-connection', None)
         val_delete_gcp_connection = hateoas_link_.HateoasLink.from_dictionary(val)
 
+        val = dictionary.get('read-organizational-unit', None)
+        val_read_organizational_unit = hateoas_link_.HateoasLink.from_dictionary(val)
+
         val = dictionary.get('update-gcp-connection', None)
         val_update_gcp_connection = hateoas_link_.HateoasLink.from_dictionary(val)
 
@@ -91,6 +99,7 @@ class GCPConnectionLinks:
         return cls(
             val_self,
             val_delete_gcp_connection,
+            val_read_organizational_unit,
             val_update_gcp_connection,
         )
 

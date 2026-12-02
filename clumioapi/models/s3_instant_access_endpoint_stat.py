@@ -15,7 +15,7 @@ class S3InstantAccessEndpointStat:
     """Implementation of the 'S3InstantAccessEndpointStat' model.
 
     S3InstantAccessEndpointStatStatistical metric related to the instant access
-    endpoint.S3InstantAccessEndpointStat swagger: model S3InstantAccessEndpointStat
+    endpoint.
 
     Attributes:
         Count:

@@ -30,7 +30,6 @@ clumioapi.models.restore\_aws\_iceberg\_table\_response.RestoreAWSIcebergTableRe
    .. autosummary::
    
       ~RestoreAWSIcebergTableResponse.Embedded
-      ~RestoreAWSIcebergTableResponse.Links
       ~RestoreAWSIcebergTableResponse.TaskId
       ~RestoreAWSIcebergTableResponse.raw_response
    

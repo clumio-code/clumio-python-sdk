@@ -40,6 +40,7 @@ class GcpProjectsV1Controller:
             | gcp_projects_types.ListGcpProjectsV1FilterTypeDef
             | None
         ) = None,
+        sort: str | None = None,
         **kwargs,
     ) -> list_gcp_projects_response.ListGCPProjectsResponse:
         """Returns a list of GCP projects. By default only active projects are
@@ -63,6 +64,24 @@ class GcpProjectsV1Controller:
                 | is_deleted | $eq       | Boolean flag indicating whether to return deleted   |
                 |            |           | (true) or active (false) projects.                  |
                 +------------+-----------+-----------------------------------------------------+
+            sort:
+                Sorts the results using one or more sortable fields. Prefix a field with a minus
+                sign
+                (`-`) for descending order. Multiple fields may be provided as a comma-separated
+                list,
+                in which case sorting is applied in the order the fields are provided.
+
+                The following table lists the supported sort fields for this resource:
+
+                +-------------------+---------------------------------------------+
+                |    Sort Field     |                 Description                 |
+                +===================+=============================================+
+                | project_id        | Sorts the results by GCP project ID.        |
+                +-------------------+---------------------------------------------+
+                | created_timestamp | Sorts the results by creation timestamp.    |
+                +-------------------+---------------------------------------------+
+                | updated_timestamp | Sorts the results by last update timestamp. |
+                +-------------------+---------------------------------------------+
         """
 
         def get_instance_from_response(resp: requests.Response) -> Any:
@@ -78,6 +97,7 @@ class GcpProjectsV1Controller:
             'filter': api_helper.to_filter_query_str(
                 filter, gcp_projects_types.ListGcpProjectsV1FilterT
             ),
+            'sort': sort,
         }
 
         resp_instance: list_gcp_projects_response.ListGCPProjectsResponse
@@ -123,6 +143,7 @@ class GcpProjectsV1ControllerPaginator:
             | gcp_projects_types.ListGcpProjectsV1FilterTypeDef
             | None
         ) = None,
+        sort: str | None = None,
         **kwargs,
     ) -> Iterator[list_gcp_projects_response.ListGCPProjectsResponse]:
         """Returns a list of GCP projects. By default only active projects are
@@ -146,11 +167,29 @@ class GcpProjectsV1ControllerPaginator:
                 | is_deleted | $eq       | Boolean flag indicating whether to return deleted   |
                 |            |           | (true) or active (false) projects.                  |
                 +------------+-----------+-----------------------------------------------------+
+            sort:
+                Sorts the results using one or more sortable fields. Prefix a field with a minus
+                sign
+                (`-`) for descending order. Multiple fields may be provided as a comma-separated
+                list,
+                in which case sorting is applied in the order the fields are provided.
+
+                The following table lists the supported sort fields for this resource:
+
+                +-------------------+---------------------------------------------+
+                |    Sort Field     |                 Description                 |
+                +===================+=============================================+
+                | project_id        | Sorts the results by GCP project ID.        |
+                +-------------------+---------------------------------------------+
+                | created_timestamp | Sorts the results by creation timestamp.    |
+                +-------------------+---------------------------------------------+
+                | updated_timestamp | Sorts the results by last update timestamp. |
+                +-------------------+---------------------------------------------+
         """
         controller = GcpProjectsV1Controller(self.controller)
         while True:
             response = controller.list_gcp_projects(
-                limit=limit, start=start, filter=filter, **kwargs
+                limit=limit, start=start, filter=filter, sort=sort, **kwargs
             )
             yield response
             next_link = response.Links.Next  # type: ignore

@@ -30,11 +30,13 @@ clumioapi.models.policy\_operation\_input.PolicyOperationInput
    .. autosummary::
    
       ~PolicyOperationInput.ActionSetting
+      ~PolicyOperationInput.ActivationStatus
       ~PolicyOperationInput.AdvancedSettings
       ~PolicyOperationInput.BackupAwsRegion
       ~PolicyOperationInput.BackupWindow
       ~PolicyOperationInput.BackupWindowTz
       ~PolicyOperationInput.Slas
+      ~PolicyOperationInput.ThreatDetect
       ~PolicyOperationInput.Timezone
       ~PolicyOperationInput.Type
    
