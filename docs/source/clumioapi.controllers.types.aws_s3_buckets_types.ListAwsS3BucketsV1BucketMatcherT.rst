@@ -1,7 +1,7 @@
-clumioapi.controllers.types.aws\_s3\_buckets\_v1\_bucket\_matcher\_types.ListAwsS3BucketsV1BucketMatcherT
-=========================================================================================================
+clumioapi.controllers.types.aws\_s3\_buckets\_types.ListAwsS3BucketsV1BucketMatcherT
+====================================================================================
 
-.. currentmodule:: clumioapi.controllers.types.aws_s3_buckets_v1_bucket_matcher_types
+.. currentmodule:: clumioapi.controllers.types.aws_s3_buckets_types
 
 .. autoclass:: ListAwsS3BucketsV1BucketMatcherT
    :members:

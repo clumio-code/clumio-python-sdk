@@ -45,7 +45,6 @@ clumioapi.controllers.types
    clumioapi.controllers.types.aws_rds_resources_types
    clumioapi.controllers.types.aws_regions_types
    clumioapi.controllers.types.aws_s3_buckets_types
-   clumioapi.controllers.types.aws_s3_buckets_v1_bucket_matcher_types
    clumioapi.controllers.types.aws_templates_types
    clumioapi.controllers.types.backup_aws_documentdb_types
    clumioapi.controllers.types.backup_aws_dynamodb_tables_types

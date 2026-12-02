@@ -10,7 +10,6 @@ from clumioapi import api_helper
 from clumioapi import sdk_version
 from clumioapi.controllers import base_controller
 from clumioapi.controllers.types import aws_s3_buckets_types
-from clumioapi.controllers.types import aws_s3_buckets_v1_bucket_matcher_types
 from clumioapi.exceptions import clumio_exception
 from clumioapi.models import list_buckets_response
 from clumioapi.models import read_bucket_response
@@ -45,7 +44,9 @@ class AwsS3BucketsV1Controller:
         ) = None,
         lookback_days: int | None = None,
         bucket_matcher: (
-            aws_s3_buckets_v1_bucket_matcher_types.ListAwsS3BucketsV1BucketMatcherT | None
+            aws_s3_buckets_types.ListAwsS3BucketsV1BucketMatcherT
+            | aws_s3_buckets_types.ListAwsS3BucketsV1BucketMatcherTypeDef
+            | None
         ) = None,
         **kwargs,
     ) -> list_buckets_response.ListBucketsResponse:
@@ -433,7 +434,9 @@ class AwsS3BucketsV1Controller:
                 filter, aws_s3_buckets_types.ListAwsS3BucketsV1FilterT
             ),
             'lookback_days': lookback_days,
-            'bucket_matcher': bucket_matcher.query_str if bucket_matcher else None,
+            'bucket_matcher': api_helper.to_filter_query_str(
+                bucket_matcher, aws_s3_buckets_types.ListAwsS3BucketsV1BucketMatcherT
+            ),
         }
 
         resp_instance: list_buckets_response.ListBucketsResponse
@@ -525,7 +528,9 @@ class AwsS3BucketsV1ControllerPaginator:
         ) = None,
         lookback_days: int | None = None,
         bucket_matcher: (
-            aws_s3_buckets_v1_bucket_matcher_types.ListAwsS3BucketsV1BucketMatcherT | None
+            aws_s3_buckets_types.ListAwsS3BucketsV1BucketMatcherT
+            | aws_s3_buckets_types.ListAwsS3BucketsV1BucketMatcherTypeDef
+            | None
         ) = None,
         **kwargs,
     ) -> Iterator[list_buckets_response.ListBucketsResponse]:

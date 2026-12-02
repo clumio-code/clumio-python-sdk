@@ -86,16 +86,18 @@ def camel_to_snake(name: str) -> str:
 def to_filter_query_str(filter: Any, filter_cls: Any = None) -> str | None:
     """Serialize a controller ``filter`` argument into the API query string.
 
-    Accepts three forms:
+    Accepts four forms:
 
-    * a ``...FilterT`` pydantic object (exposes a ``query_str`` property);
-    * a plain dict copied straight from the API reference, matching the API JSON
-      1:1 (snake_case / dotted keys, ``$``-prefixed operators), serialized as-is;
-    * a legacy dict keyed by ``filter_cls``'s PascalCase field names, coerced
-      through ``filter_cls`` for backward compatibility.
+    * the query string itself, passed through;
+    * a ``...FilterT`` pydantic object;
+    * a dict keyed as the API reference writes it (snake_case or dotted names,
+      ``$``-prefixed operators);
+    * a legacy dict keyed by ``filter_cls``'s PascalCase field names.
     """
     if not filter:
         return None
+    if isinstance(filter, str):
+        return filter
     if hasattr(filter, 'query_str'):
         return filter.query_str
     if filter_cls is not None and _is_legacy_filter_dict(filter, filter_cls):
@@ -106,10 +108,8 @@ def to_filter_query_str(filter: Any, filter_cls: Any = None) -> str | None:
 def _is_legacy_filter_dict(filter: dict, filter_cls: Any) -> bool:
     """Whether ``filter`` is keyed by ``filter_cls``'s pydantic field names.
 
-    Legacy callers passed dicts keyed by the model's PascalCase field names; the
-    plain-dict surface uses the snake_case / dotted API field names. The two key
-    sets never overlap, so membership in ``model_fields`` cleanly identifies the
-    old form (and coerces it through the model to preserve its serialization).
+    Those names never collide with the API's own field names, so membership in
+    ``model_fields`` tells the two dict forms apart.
     """
     fields = filter_cls.model_fields
     return all(key in fields for key in filter)

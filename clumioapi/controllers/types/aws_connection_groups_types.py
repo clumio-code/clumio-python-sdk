@@ -24,11 +24,11 @@ class ListAwsConnectionGroupsV1FilterT(base_controller_filter_types.BaseControll
     AccountNativeId: Optional[dict[Literal['in'], list]] = None
     OrganizationalUnitId: Optional[dict[Literal['in'], list]] = None
     AccountAlias: Optional[dict[Literal['contains'], str]] = None
-    ServicesEnabled: Optional[dict[Literal['contains', 'eq'], list]] = None
+    ServicesEnabled: Optional[dict[Literal['contains', 'eq'], list[str]]] = None
 
 
 class ListAwsConnectionGroupsV1FilterTypeDef(TypedDict, total=False):
     account_native_id: Mapping[Literal['$in'], list]
     organizational_unit_id: Mapping[Literal['$in'], list]
     account_alias: Mapping[Literal['$contains'], str]
-    services_enabled: Mapping[Literal['$contains', '$eq'], list]
+    services_enabled: Mapping[Literal['$contains', '$eq'], list[str]]
