@@ -52,6 +52,10 @@ class RdsResourceRestoreTarget:
             The aws-assigned ids of the security groups to be associated with the restored
             rds resource.
 
+        ShouldRestoreAsSnapshot:
+            Determines whether the airgap restore delivers the snapshot to the destination
+            account instead of restoring a live database. defaults to false.
+
         SubnetGroupName:
             The aws-assigned name of the subnet group to be associated with the restored rds
             resource.
@@ -69,6 +73,7 @@ class RdsResourceRestoreTarget:
     OptionGroupName: str | None = None
     ParameterGroupName: str | None = None
     SecurityGroupNativeIds: Sequence[str] | None = None
+    ShouldRestoreAsSnapshot: bool | None = None
     SubnetGroupName: str | None = None
     Tags: Sequence[aws_tag_common_model_.AwsTagCommonModel] | None = None
 
@@ -131,6 +136,9 @@ class RdsResourceRestoreTarget:
         val = dictionary.get('security_group_native_ids', None)
         val_security_group_native_ids = val
 
+        val = dictionary.get('should_restore_as_snapshot', None)
+        val_should_restore_as_snapshot = val
+
         val = dictionary.get('subnet_group_name', None)
         val_subnet_group_name = val
 
@@ -151,6 +159,7 @@ class RdsResourceRestoreTarget:
             val_option_group_name,
             val_parameter_group_name,
             val_security_group_native_ids,
+            val_should_restore_as_snapshot,
             val_subnet_group_name,
             val_tags,
         )

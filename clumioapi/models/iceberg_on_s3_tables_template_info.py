@@ -18,11 +18,15 @@ class IcebergOnS3TablesTemplateInfo:
     IcebergOnS3Tables feature.
 
     Attributes:
+        AvailableTemplateMinorVersion:
+            The latest available feature minor version for the asset.
+
         AvailableTemplateVersion:
             The latest available feature version for the asset.
 
     """
 
+    AvailableTemplateMinorVersion: str | None = None
     AvailableTemplateVersion: str | None = None
 
     def dict(self) -> Dict[str, Any]:
@@ -60,11 +64,15 @@ class IcebergOnS3TablesTemplateInfo:
         if not dictionary:
             return None
         # Extract variables from the dictionary
+        val = dictionary.get('available_template_minor_version', None)
+        val_available_template_minor_version = val
+
         val = dictionary.get('available_template_version', None)
         val_available_template_version = val
 
         # Return an object of this model
         return cls(
+            val_available_template_minor_version,
             val_available_template_version,
         )
 

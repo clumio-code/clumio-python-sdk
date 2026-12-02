@@ -5,7 +5,7 @@ import dataclasses
 from typing import Any, ClassVar, Dict, Mapping, Optional, overload, TypeVar
 
 from clumioapi import api_helper
-from clumioapi.models import file_version_hateoas as file_version_hateoas_
+from clumioapi.models import file_version_links as file_version_links_
 import requests
 
 T = TypeVar('T', bound='FileVersion')
@@ -52,7 +52,7 @@ class FileVersion:
         'Links': '_links',
     }
 
-    Links: file_version_hateoas_.FileVersionHateoas | None = None
+    Links: file_version_links_.FileVersionLinks | None = None
     BackupId: str | None = None
     FilesystemId: str | None = None
     ModifiedTimestamp: str | None = None
@@ -96,7 +96,7 @@ class FileVersion:
             return None
         # Extract variables from the dictionary
         val = dictionary.get('_links', None)
-        val_links = file_version_hateoas_.FileVersionHateoas.from_dictionary(val)
+        val_links = file_version_links_.FileVersionLinks.from_dictionary(val)
 
         val = dictionary.get('backup_id', None)
         val_backup_id = val

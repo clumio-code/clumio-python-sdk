@@ -29,6 +29,7 @@ clumioapi.models.s3\_asset\_info.S3AssetInfo
 
    .. autosummary::
    
+      ~S3AssetInfo.InstalledTemplateMinorVersion
       ~S3AssetInfo.InstalledTemplateVersion
    
    

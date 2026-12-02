@@ -15,9 +15,12 @@ class S3TablesIcebergCompaction:
     """Implementation of the 'S3TablesIcebergCompaction' model.
 
     Attributes:
-        Status
+        Status:
+            Whether compaction is enabled. possible values include "enabled" and "disabled".
 
-        Strategy
+        Strategy:
+            The compaction strategy. possible values include "auto", "binpack", "sort", and
+            "z-order".
 
         TargetFileSizeMb
 

@@ -29,6 +29,7 @@ clumioapi.models.rds\_template\_info.RdsTemplateInfo
 
    .. autosummary::
    
+      ~RdsTemplateInfo.AvailableTemplateMinorVersion
       ~RdsTemplateInfo.AvailableTemplateVersion
    
    

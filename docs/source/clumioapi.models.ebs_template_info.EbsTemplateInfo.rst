@@ -29,6 +29,7 @@ clumioapi.models.ebs\_template\_info.EbsTemplateInfo
 
    .. autosummary::
    
+      ~EbsTemplateInfo.AvailableTemplateMinorVersion
       ~EbsTemplateInfo.AvailableTemplateVersion
    
    

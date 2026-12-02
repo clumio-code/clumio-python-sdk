@@ -32,7 +32,10 @@ class UpdatePolicyDefinitionV1Request:
             The clumio-assigned id of the organizational unit associated with the policy.
 
         Timezone:
-            True.
+            The policy-level timezone is deprecated, as the operation-level timezone should
+            be used instead.
+            the timezone must be a valid location name from the iana time zone database.
+            for instance, "america/new_york", "us/central", "utc".
 
     """
 

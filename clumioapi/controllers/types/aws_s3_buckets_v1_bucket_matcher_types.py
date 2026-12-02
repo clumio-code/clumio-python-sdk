@@ -14,6 +14,8 @@ class ListAwsS3BucketsV1BucketMatcherT(base_controller_filter_types.BaseControll
             dict | list,
         ]
     ] = None
-    AwsAccountNativeId: Optional[dict[Literal['eq', 'in'], str | list]] = None
-    AccountNativeIddeprecated: Optional[dict[Literal['eq', 'in'], str | list]] = None
-    AwsRegion: Optional[dict[Literal['eq', 'in'], str | list]] = None
+    AwsAccountNativeId: Optional[dict[Literal['eq', 'in', 'not_eq', 'not_in'], str | list]] = None
+    AccountNativeIddeprecated: Optional[
+        dict[Literal['eq', 'in', 'not_eq', 'not_in'], str | list]
+    ] = None
+    AwsRegion: Optional[dict[Literal['eq', 'in', 'not_eq', 'not_in'], str | list]] = None

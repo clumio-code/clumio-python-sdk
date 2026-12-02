@@ -30,6 +30,7 @@ clumioapi.models.policy\_operation.PolicyOperation
    .. autosummary::
    
       ~PolicyOperation.ActionSetting
+      ~PolicyOperation.ActivationStatus
       ~PolicyOperation.AdvancedSettings
       ~PolicyOperation.BackupAwsRegion
       ~PolicyOperation.BackupWindow
@@ -37,6 +38,8 @@ clumioapi.models.policy\_operation.PolicyOperation
       ~PolicyOperation.NextStartTime
       ~PolicyOperation.PreviousStartTime
       ~PolicyOperation.Slas
+      ~PolicyOperation.ThreatDetect
+      ~PolicyOperation.ThreatDetectDisabledTime
       ~PolicyOperation.Timezone
       ~PolicyOperation.Type
    

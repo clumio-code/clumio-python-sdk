@@ -29,12 +29,8 @@ clumioapi.models.s3\_destination.S3Destination
 
    .. autosummary::
    
-      ~S3Destination.AccessControlTranslation
       ~S3Destination.Account
       ~S3Destination.Bucket
-      ~S3Destination.EncryptionConfiguration
-      ~S3Destination.Metrics
       ~S3Destination.ReplicationTime
-      ~S3Destination.StorageClass
    
    

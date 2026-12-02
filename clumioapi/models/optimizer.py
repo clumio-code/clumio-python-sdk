@@ -19,7 +19,9 @@ class Optimizer:
     Attributes:
         Glue
 
-        Mode
+        Mode:
+            The optimizer mode. set to "custom" to configure the optimizers explicitly,
+            or "disabled" to turn optimization off.
 
         S3tables
 

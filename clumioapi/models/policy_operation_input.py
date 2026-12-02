@@ -27,14 +27,29 @@ class PolicyOperationInput:
             if set to `window` and `operation in ("aws_rds_resource_aws_snapshot",
             "mssql_log_backup", "ec2_mssql_log_backup")`,
             the backup window will not be determined by clumio's backup window.
+            for `aws_rds_resource_aws_snapshot` with
+            `advanced_settings.aws_rds_config_sync`, set this to `immediate`.
+            the `apply` value of that setting decides when aws applies the change.
+
+        ActivationStatus:
+            The activation status of this individual operation. the operation runs only if
+            both this and the policy-level `activation_status` are `"activated"`.
+            if the policy-level `activation_status` is `"deactivated"`, every operation is
+            set to `"deactivated"`, even if this field is `"activated"`.
+            if the request activates a deactivated policy, where an omitted policy-level
+            `activation_status` counts as `"activated"`, every operation is set to
+            `"activated"`, even if this field is `"deactivated"`.
+            otherwise, an omitted value leaves the stored status unchanged.
+            refer to the policy activation status table for a complete list of policy
+            activation statuses.
 
         AdvancedSettings:
             Additional operation-specific policy settings. for operation types which do not
             support additional settings, this field is `null`.
 
         BackupAwsRegion:
-            The region in which this backup is stored. this might be used for cross-region
-            backup.
+            `us-east-1`, `us-west-2`, ...
+            if no value is provided, it defaults to in-region (the asset's source region).
 
         BackupWindow:
             The start and end times of the customized backup window. use of `backup_window`
@@ -49,6 +64,14 @@ class PolicyOperationInput:
             more slas. for example, a policy can retain daily backups for a month each, and
             monthly backups for a year each.
 
+        ThreatDetect:
+            Determines whether threat detection is performed for each backup taken by this
+            operation. threat detection is supported for a subset of policy operations only.
+            refer to the threat detection operation table
+            for a complete list of policy operations that support threat detection.
+            responses omit the field when threat detection is not available for the
+            operation or is not enabled for the organization.
+
         Timezone:
             The timezone for the operation. the timezone must be a valid location name from
             the iana time zone database.
@@ -62,11 +85,13 @@ class PolicyOperationInput:
     """
 
     ActionSetting: str | None = None
+    ActivationStatus: str | None = None
     AdvancedSettings: policy_advanced_settings_.PolicyAdvancedSettings | None = None
     BackupAwsRegion: str | None = None
     BackupWindow: backup_window_.BackupWindow | None = None
     BackupWindowTz: backup_window_.BackupWindow | None = None
     Slas: Sequence[backup_sla_.BackupSLA] | None = None
+    ThreatDetect: bool | None = None
     Timezone: str | None = None
     Type: str | None = None
 
@@ -108,6 +133,9 @@ class PolicyOperationInput:
         val = dictionary.get('action_setting', None)
         val_action_setting = val
 
+        val = dictionary.get('activation_status', None)
+        val_activation_status = val
+
         val = dictionary.get('advanced_settings', None)
         val_advanced_settings = policy_advanced_settings_.PolicyAdvancedSettings.from_dictionary(
             val
@@ -129,6 +157,9 @@ class PolicyOperationInput:
             for value in val:
                 val_slas.append(backup_sla_.BackupSLA.from_dictionary(value))
 
+        val = dictionary.get('threat_detect', None)
+        val_threat_detect = val
+
         val = dictionary.get('timezone', None)
         val_timezone = val
 
@@ -138,11 +169,13 @@ class PolicyOperationInput:
         # Return an object of this model
         return cls(
             val_action_setting,
+            val_activation_status,
             val_advanced_settings,
             val_backup_aws_region,
             val_backup_window,
             val_backup_window_tz,
             val_slas,
+            val_threat_detect,
             val_timezone,
             val_type,
         )

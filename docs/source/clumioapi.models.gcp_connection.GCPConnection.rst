@@ -40,6 +40,7 @@ clumioapi.models.gcp\_connection.GCPConnection
       ~GCPConnection.ProjectId
       ~GCPConnection.ProjectName
       ~GCPConnection.ProjectNumber
+      ~GCPConnection.RegionConfiguration
       ~GCPConnection.Regions
       ~GCPConnection.TemplatePermissionSet
       ~GCPConnection.Token

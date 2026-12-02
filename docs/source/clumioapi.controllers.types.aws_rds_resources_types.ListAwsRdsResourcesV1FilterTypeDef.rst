@@ -37,6 +37,7 @@ clumioapi.controllers.types.aws\_rds\_resources\_types.ListAwsRdsResourcesV1Filt
 
    .. autosummary::
    
+      ~ListAwsRdsResourcesV1FilterTypeDef.asset_id
       ~ListAwsRdsResourcesV1FilterTypeDef.resource_native_id
       ~ListAwsRdsResourcesV1FilterTypeDef.name
       ~ListAwsRdsResourcesV1FilterTypeDef.account_native_id

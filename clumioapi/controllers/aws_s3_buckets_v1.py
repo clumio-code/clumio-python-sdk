@@ -69,6 +69,11 @@ class AwsS3BucketsV1Controller:
                 +---------------------------+--------------------------------------------------+
                 |        Sort Field         |                   Description                    |
                 +===========================+==================================================+
+                | name                      | Sorts the results by bucket name.                |
+                +---------------------------+--------------------------------------------------+
+                | aws_region                | Sorts the results by AWS region name (for        |
+                |                           | example, us-east-1).                             |
+                +---------------------------+--------------------------------------------------+
                 | size_bytes                | Sorts the results by total bucket size in bytes. |
                 +---------------------------+--------------------------------------------------+
                 | object_count              | Sorts the results by the number of objects in    |
@@ -277,21 +282,21 @@ class AwsS3BucketsV1Controller:
 
                 For more information about filtering, refer to the Filtering section
                 of this guide.
-                in: query
 
-                The Bucket matcher query parameter receives an expression to query the bucket.
-                This field is an expression to match s3 buckets. Search for buckets that match
-                the conditions
-                in the expression. For example, bucket_matcher={"aws_tag":{"$eq":{"key":"key1",
-                "value":"val1"}},"aws_account_native_id":{"$eq":"account"},"aws_region":{"$eq":"
-                us-west-2"}}
-                The following formulas are supported.
-                Denotes the properties to conditionalize on. For `$eq`, `$not_eq`, `$contains`
-                and
-                `$not_contains` a single element is provided: `{'$eq':{'key':'Environment',
-                'value':'Prod'}}`. For all other operations, a list is provided:
-                `{'$in':[{'key':'Environment','value':'Prod'}, {'key':'Hello',
-                'value':'World'}]}`.
+                The bucket_matcher query parameter is a JSON-encoded expression selecting S3
+                buckets.
+                Conditions on different fields are combined with AND. Each account or region
+                condition accepts
+                at most one inclusion operator (`$eq` or `$in`) and one exclusion operator
+                (`$not_eq` or `$not_in`),
+                also combined with AND. `$eq` and `$not_eq` take a string; `$in` and `$not_in`
+                take a list of strings.
+                For AWS tags, `$eq`, `$not_eq`, `$contains`, and `$not_contains` take a
+                key/value object;
+                the other operators take a list of key/value objects.
+                For example, this expression excludes one account and one region:
+                bucket_matcher={"aws_account_native_id":{"$not_eq":"111111111111"},
+                "aws_region":{"$not_in":["us-west-2"]}}
 
                 +--------------------------+-------------------------+-------------------------+
                 |          Field           |     Rule Condition      |       Description       |
@@ -307,39 +312,38 @@ class AwsS3BucketsV1Controller:
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+
-                | aws_account_native_id    | $eq, $in                | Supports filtering by   |
-                |                          |                         | AWS account(s) using    |
-                |                          |                         | the following           |
-                |                          |                         | operators. For example, |
+                | aws_account_native_id    | $eq, $in, $not_eq,      | Matches or excludes AWS |
+                |                          | $not_in                 | accounts by native      |
+                |                          |                         | account ID. For         |
+                |                          |                         | example,                |
                 |                          |                         |                         |
                 |                          |                         | {"aws_account_native_id |
-                |                          |                         | ":{"$eq":"111111111111" |
-                |                          |                         | }}                      |
+                |                          |                         | ":{"$not_eq":"111111111 |
+                |                          |                         | 111"}}                  |
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+
-                | account_native_idDepreca | $eq, $in                |                         |
-                | ted                      |                         | This will be deprecated |
-                |                          |                         | and use                 |
-                |                          |                         | aws_account_native_id   |
-                |                          |                         | instead.                |
-                |                          |                         | Supports filtering by   |
-                |                          |                         | AWS account(s) using    |
-                |                          |                         | the following           |
-                |                          |                         | operators. For example, |
+                | account_native_idDepreca | $eq, $in, $not_eq,      | Legacy alias for        |
+                | ted                      | $not_in                 | aws_account_native_id   |
+                |                          |                         | with identical          |
+                |                          |                         | behavior.               |
+                |                          |                         | Specify only one        |
+                |                          |                         | account field name in a |
+                |                          |                         | rule. For example,      |
                 |                          |                         |                         |
                 |                          |                         | {"account_native_id":{" |
-                |                          |                         | $in":["111111111111"]}} |
+                |                          |                         | $not_in":["111111111111 |
+                |                          |                         | "]}}                    |
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+
-                | aws_region               | $eq, $in                | Supports filtering by   |
-                |                          |                         | AWS region(s) using the |
-                |                          |                         | following operators.    |
-                |                          |                         | For example,            |
+                | aws_region               | $eq, $in, $not_eq,      | Matches or excludes AWS |
+                |                          | $not_in                 | regions. For example,   |
                 |                          |                         |                         |
-                |                          |                         | {"aws_region":{"$eq":"u |
-                |                          |                         | s-west-2"}}             |
+                |                          |                         | {"aws_region":{"$in":[" |
+                |                          |                         | us-west-2","us-         |
+                |                          |                         | east-1"],"$not_eq":"us- |
+                |                          |                         | west-2"}}               |
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+
@@ -348,19 +352,20 @@ class AwsS3BucketsV1Controller:
                 the
                 backup_status filter is set. Must be greater than 0 and at most 60.
             bucket_matcher:
-                The Bucket matcher query parameter receives an expression to query the bucket.
-                This field is an expression to match s3 buckets. Search for buckets that match
-                the conditions
-                in the expression. For example, bucket_matcher={"aws_tag":{"$eq":{"key":"key1",
-                "value":"val1"}},"aws_account_native_id":{"$eq":"account"},"aws_region":{"$eq":"
-                us-west-2"}}
-                The following formulas are supported.
-                Denotes the properties to conditionalize on. For `$eq`, `$not_eq`, `$contains`
-                and
-                `$not_contains` a single element is provided: `{'$eq':{'key':'Environment',
-                'value':'Prod'}}`. For all other operations, a list is provided:
-                `{'$in':[{'key':'Environment','value':'Prod'}, {'key':'Hello',
-                'value':'World'}]}`.
+                The bucket_matcher query parameter is a JSON-encoded expression selecting S3
+                buckets.
+                Conditions on different fields are combined with AND. Each account or region
+                condition accepts
+                at most one inclusion operator (`$eq` or `$in`) and one exclusion operator
+                (`$not_eq` or `$not_in`),
+                also combined with AND. `$eq` and `$not_eq` take a string; `$in` and `$not_in`
+                take a list of strings.
+                For AWS tags, `$eq`, `$not_eq`, `$contains`, and `$not_contains` take a
+                key/value object;
+                the other operators take a list of key/value objects.
+                For example, this expression excludes one account and one region:
+                bucket_matcher={"aws_account_native_id":{"$not_eq":"111111111111"},
+                "aws_region":{"$not_in":["us-west-2"]}}
 
                 +--------------------------+-------------------------+-------------------------+
                 |          Field           |     Rule Condition      |       Description       |
@@ -376,39 +381,38 @@ class AwsS3BucketsV1Controller:
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+
-                | aws_account_native_id    | $eq, $in                | Supports filtering by   |
-                |                          |                         | AWS account(s) using    |
-                |                          |                         | the following           |
-                |                          |                         | operators. For example, |
+                | aws_account_native_id    | $eq, $in, $not_eq,      | Matches or excludes AWS |
+                |                          | $not_in                 | accounts by native      |
+                |                          |                         | account ID. For         |
+                |                          |                         | example,                |
                 |                          |                         |                         |
                 |                          |                         | {"aws_account_native_id |
-                |                          |                         | ":{"$eq":"111111111111" |
-                |                          |                         | }}                      |
+                |                          |                         | ":{"$not_eq":"111111111 |
+                |                          |                         | 111"}}                  |
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+
-                | account_native_idDepreca | $eq, $in                |                         |
-                | ted                      |                         | This will be deprecated |
-                |                          |                         | and use                 |
-                |                          |                         | aws_account_native_id   |
-                |                          |                         | instead.                |
-                |                          |                         | Supports filtering by   |
-                |                          |                         | AWS account(s) using    |
-                |                          |                         | the following           |
-                |                          |                         | operators. For example, |
+                | account_native_idDepreca | $eq, $in, $not_eq,      | Legacy alias for        |
+                | ted                      | $not_in                 | aws_account_native_id   |
+                |                          |                         | with identical          |
+                |                          |                         | behavior.               |
+                |                          |                         | Specify only one        |
+                |                          |                         | account field name in a |
+                |                          |                         | rule. For example,      |
                 |                          |                         |                         |
                 |                          |                         | {"account_native_id":{" |
-                |                          |                         | $in":["111111111111"]}} |
+                |                          |                         | $not_in":["111111111111 |
+                |                          |                         | "]}}                    |
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+
-                | aws_region               | $eq, $in                | Supports filtering by   |
-                |                          |                         | AWS region(s) using the |
-                |                          |                         | following operators.    |
-                |                          |                         | For example,            |
+                | aws_region               | $eq, $in, $not_eq,      | Matches or excludes AWS |
+                |                          | $not_in                 | regions. For example,   |
                 |                          |                         |                         |
-                |                          |                         | {"aws_region":{"$eq":"u |
-                |                          |                         | s-west-2"}}             |
+                |                          |                         | {"aws_region":{"$in":[" |
+                |                          |                         | us-west-2","us-         |
+                |                          |                         | east-1"],"$not_eq":"us- |
+                |                          |                         | west-2"}}               |
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+
@@ -545,6 +549,11 @@ class AwsS3BucketsV1ControllerPaginator:
                 +---------------------------+--------------------------------------------------+
                 |        Sort Field         |                   Description                    |
                 +===========================+==================================================+
+                | name                      | Sorts the results by bucket name.                |
+                +---------------------------+--------------------------------------------------+
+                | aws_region                | Sorts the results by AWS region name (for        |
+                |                           | example, us-east-1).                             |
+                +---------------------------+--------------------------------------------------+
                 | size_bytes                | Sorts the results by total bucket size in bytes. |
                 +---------------------------+--------------------------------------------------+
                 | object_count              | Sorts the results by the number of objects in    |
@@ -753,21 +762,21 @@ class AwsS3BucketsV1ControllerPaginator:
 
                 For more information about filtering, refer to the Filtering section
                 of this guide.
-                in: query
 
-                The Bucket matcher query parameter receives an expression to query the bucket.
-                This field is an expression to match s3 buckets. Search for buckets that match
-                the conditions
-                in the expression. For example, bucket_matcher={"aws_tag":{"$eq":{"key":"key1",
-                "value":"val1"}},"aws_account_native_id":{"$eq":"account"},"aws_region":{"$eq":"
-                us-west-2"}}
-                The following formulas are supported.
-                Denotes the properties to conditionalize on. For `$eq`, `$not_eq`, `$contains`
-                and
-                `$not_contains` a single element is provided: `{'$eq':{'key':'Environment',
-                'value':'Prod'}}`. For all other operations, a list is provided:
-                `{'$in':[{'key':'Environment','value':'Prod'}, {'key':'Hello',
-                'value':'World'}]}`.
+                The bucket_matcher query parameter is a JSON-encoded expression selecting S3
+                buckets.
+                Conditions on different fields are combined with AND. Each account or region
+                condition accepts
+                at most one inclusion operator (`$eq` or `$in`) and one exclusion operator
+                (`$not_eq` or `$not_in`),
+                also combined with AND. `$eq` and `$not_eq` take a string; `$in` and `$not_in`
+                take a list of strings.
+                For AWS tags, `$eq`, `$not_eq`, `$contains`, and `$not_contains` take a
+                key/value object;
+                the other operators take a list of key/value objects.
+                For example, this expression excludes one account and one region:
+                bucket_matcher={"aws_account_native_id":{"$not_eq":"111111111111"},
+                "aws_region":{"$not_in":["us-west-2"]}}
 
                 +--------------------------+-------------------------+-------------------------+
                 |          Field           |     Rule Condition      |       Description       |
@@ -783,39 +792,38 @@ class AwsS3BucketsV1ControllerPaginator:
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+
-                | aws_account_native_id    | $eq, $in                | Supports filtering by   |
-                |                          |                         | AWS account(s) using    |
-                |                          |                         | the following           |
-                |                          |                         | operators. For example, |
+                | aws_account_native_id    | $eq, $in, $not_eq,      | Matches or excludes AWS |
+                |                          | $not_in                 | accounts by native      |
+                |                          |                         | account ID. For         |
+                |                          |                         | example,                |
                 |                          |                         |                         |
                 |                          |                         | {"aws_account_native_id |
-                |                          |                         | ":{"$eq":"111111111111" |
-                |                          |                         | }}                      |
+                |                          |                         | ":{"$not_eq":"111111111 |
+                |                          |                         | 111"}}                  |
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+
-                | account_native_idDepreca | $eq, $in                |                         |
-                | ted                      |                         | This will be deprecated |
-                |                          |                         | and use                 |
-                |                          |                         | aws_account_native_id   |
-                |                          |                         | instead.                |
-                |                          |                         | Supports filtering by   |
-                |                          |                         | AWS account(s) using    |
-                |                          |                         | the following           |
-                |                          |                         | operators. For example, |
+                | account_native_idDepreca | $eq, $in, $not_eq,      | Legacy alias for        |
+                | ted                      | $not_in                 | aws_account_native_id   |
+                |                          |                         | with identical          |
+                |                          |                         | behavior.               |
+                |                          |                         | Specify only one        |
+                |                          |                         | account field name in a |
+                |                          |                         | rule. For example,      |
                 |                          |                         |                         |
                 |                          |                         | {"account_native_id":{" |
-                |                          |                         | $in":["111111111111"]}} |
+                |                          |                         | $not_in":["111111111111 |
+                |                          |                         | "]}}                    |
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+
-                | aws_region               | $eq, $in                | Supports filtering by   |
-                |                          |                         | AWS region(s) using the |
-                |                          |                         | following operators.    |
-                |                          |                         | For example,            |
+                | aws_region               | $eq, $in, $not_eq,      | Matches or excludes AWS |
+                |                          | $not_in                 | regions. For example,   |
                 |                          |                         |                         |
-                |                          |                         | {"aws_region":{"$eq":"u |
-                |                          |                         | s-west-2"}}             |
+                |                          |                         | {"aws_region":{"$in":[" |
+                |                          |                         | us-west-2","us-         |
+                |                          |                         | east-1"],"$not_eq":"us- |
+                |                          |                         | west-2"}}               |
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+
@@ -824,19 +832,20 @@ class AwsS3BucketsV1ControllerPaginator:
                 the
                 backup_status filter is set. Must be greater than 0 and at most 60.
             bucket_matcher:
-                The Bucket matcher query parameter receives an expression to query the bucket.
-                This field is an expression to match s3 buckets. Search for buckets that match
-                the conditions
-                in the expression. For example, bucket_matcher={"aws_tag":{"$eq":{"key":"key1",
-                "value":"val1"}},"aws_account_native_id":{"$eq":"account"},"aws_region":{"$eq":"
-                us-west-2"}}
-                The following formulas are supported.
-                Denotes the properties to conditionalize on. For `$eq`, `$not_eq`, `$contains`
-                and
-                `$not_contains` a single element is provided: `{'$eq':{'key':'Environment',
-                'value':'Prod'}}`. For all other operations, a list is provided:
-                `{'$in':[{'key':'Environment','value':'Prod'}, {'key':'Hello',
-                'value':'World'}]}`.
+                The bucket_matcher query parameter is a JSON-encoded expression selecting S3
+                buckets.
+                Conditions on different fields are combined with AND. Each account or region
+                condition accepts
+                at most one inclusion operator (`$eq` or `$in`) and one exclusion operator
+                (`$not_eq` or `$not_in`),
+                also combined with AND. `$eq` and `$not_eq` take a string; `$in` and `$not_in`
+                take a list of strings.
+                For AWS tags, `$eq`, `$not_eq`, `$contains`, and `$not_contains` take a
+                key/value object;
+                the other operators take a list of key/value objects.
+                For example, this expression excludes one account and one region:
+                bucket_matcher={"aws_account_native_id":{"$not_eq":"111111111111"},
+                "aws_region":{"$not_in":["us-west-2"]}}
 
                 +--------------------------+-------------------------+-------------------------+
                 |          Field           |     Rule Condition      |       Description       |
@@ -852,39 +861,38 @@ class AwsS3BucketsV1ControllerPaginator:
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+
-                | aws_account_native_id    | $eq, $in                | Supports filtering by   |
-                |                          |                         | AWS account(s) using    |
-                |                          |                         | the following           |
-                |                          |                         | operators. For example, |
+                | aws_account_native_id    | $eq, $in, $not_eq,      | Matches or excludes AWS |
+                |                          | $not_in                 | accounts by native      |
+                |                          |                         | account ID. For         |
+                |                          |                         | example,                |
                 |                          |                         |                         |
                 |                          |                         | {"aws_account_native_id |
-                |                          |                         | ":{"$eq":"111111111111" |
-                |                          |                         | }}                      |
+                |                          |                         | ":{"$not_eq":"111111111 |
+                |                          |                         | 111"}}                  |
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+
-                | account_native_idDepreca | $eq, $in                |                         |
-                | ted                      |                         | This will be deprecated |
-                |                          |                         | and use                 |
-                |                          |                         | aws_account_native_id   |
-                |                          |                         | instead.                |
-                |                          |                         | Supports filtering by   |
-                |                          |                         | AWS account(s) using    |
-                |                          |                         | the following           |
-                |                          |                         | operators. For example, |
+                | account_native_idDepreca | $eq, $in, $not_eq,      | Legacy alias for        |
+                | ted                      | $not_in                 | aws_account_native_id   |
+                |                          |                         | with identical          |
+                |                          |                         | behavior.               |
+                |                          |                         | Specify only one        |
+                |                          |                         | account field name in a |
+                |                          |                         | rule. For example,      |
                 |                          |                         |                         |
                 |                          |                         | {"account_native_id":{" |
-                |                          |                         | $in":["111111111111"]}} |
+                |                          |                         | $not_in":["111111111111 |
+                |                          |                         | "]}}                    |
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+
-                | aws_region               | $eq, $in                | Supports filtering by   |
-                |                          |                         | AWS region(s) using the |
-                |                          |                         | following operators.    |
-                |                          |                         | For example,            |
+                | aws_region               | $eq, $in, $not_eq,      | Matches or excludes AWS |
+                |                          | $not_in                 | regions. For example,   |
                 |                          |                         |                         |
-                |                          |                         | {"aws_region":{"$eq":"u |
-                |                          |                         | s-west-2"}}             |
+                |                          |                         | {"aws_region":{"$in":[" |
+                |                          |                         | us-west-2","us-         |
+                |                          |                         | east-1"],"$not_eq":"us- |
+                |                          |                         | west-2"}}               |
                 |                          |                         |                         |
                 |                          |                         |                         |
                 +--------------------------+-------------------------+-------------------------+

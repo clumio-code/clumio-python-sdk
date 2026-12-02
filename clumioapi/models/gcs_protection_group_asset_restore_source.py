@@ -25,8 +25,8 @@ class GCSProtectionGroupAssetRestoreSource:
         BackupId:
             The clumio-assigned id of the protection group gcs asset backup to be restored.
             use the
-            [get /backups/gcp/protection-groups/assets](#operation/list-backup-gcs-
-            protection-group-assets)
+            [get /backups/gcp/protection-groups/assets](#operation/list-backup-gcp-
+            protection-group-gcs-assets)
             endpoint to fetch valid values.
             note that only one of `backup_id` or `pitr` must be given.
 

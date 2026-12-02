@@ -19,29 +19,29 @@ clumioapi.api\_helper module
 
 .. automodule:: clumioapi.api_helper
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:
 
 clumioapi.clumioapi\_client module
 ----------------------------------
 
 .. automodule:: clumioapi.clumioapi_client
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:
 
 clumioapi.configuration module
 ------------------------------
 
 .. automodule:: clumioapi.configuration
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:
 
 Module contents
 ---------------
 
 .. automodule:: clumioapi
    :members:
-   :show-inheritance:
    :undoc-members:
+   :show-inheritance:

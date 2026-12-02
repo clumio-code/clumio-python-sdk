@@ -37,14 +37,12 @@ clumioapi.models.read\_iceberg\_table\_response.ReadIcebergTableResponse
       ~ReadIcebergTableResponse.CreationTimestamp
       ~ReadIcebergTableResponse.DeletionTimestamp
       ~ReadIcebergTableResponse.DirectAssignmentPolicyId
-      ~ReadIcebergTableResponse.Embedded
       ~ReadIcebergTableResponse.EnvironmentId
       ~ReadIcebergTableResponse.HasDirectAssignment
       ~ReadIcebergTableResponse.Id
       ~ReadIcebergTableResponse.IsDeleted
       ~ReadIcebergTableResponse.IsSupported
       ~ReadIcebergTableResponse.LastBackupTimestamp
-      ~ReadIcebergTableResponse.Links
       ~ReadIcebergTableResponse.Name
       ~ReadIcebergTableResponse.Namespace
       ~ReadIcebergTableResponse.OrganizationalUnitId

@@ -32,6 +32,7 @@ clumioapi.models.read\_rule\_response.ReadRuleResponse
       ~ReadRuleResponse.Action
       ~ReadRuleResponse.Condition
       ~ReadRuleResponse.Embedded
+      ~ReadRuleResponse.Etag
       ~ReadRuleResponse.Id
       ~ReadRuleResponse.Links
       ~ReadRuleResponse.Name

@@ -17,6 +17,7 @@ clumioapi.controllers.backup\_aws\_rds\_resources\_v1.BackupAwsRdsResourcesV1Con
    .. autosummary::
    
       ~BackupAwsRdsResourcesV1Controller.__init__
+      ~BackupAwsRdsResourcesV1Controller.create_backup_aws_rds_resource
       ~BackupAwsRdsResourcesV1Controller.list_aws_rds_resources_option_groups
       ~BackupAwsRdsResourcesV1Controller.list_backup_aws_rds_resources
       ~BackupAwsRdsResourcesV1Controller.read_backup_aws_rds_resource

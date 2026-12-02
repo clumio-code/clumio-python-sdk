@@ -30,6 +30,7 @@ clumioapi.models.warm\_tier\_protect\_config.WarmTierProtectConfig
    .. autosummary::
    
       ~WarmTierProtectConfig.Dynamodb
+      ~WarmTierProtectConfig.InstalledTemplateMinorVersion
       ~WarmTierProtectConfig.InstalledTemplateVersion
    
    

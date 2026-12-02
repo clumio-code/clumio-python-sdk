@@ -29,7 +29,7 @@ class ProtectionGroupBackupListLinks:
             The hateoas link to the last page of results.
 
         Next:
-            The hateoas link to the next page of results.
+            The link to the next page of results.
 
         Prev:
             The hateoas link to the previous page of results.

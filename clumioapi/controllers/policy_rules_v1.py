@@ -58,7 +58,9 @@ class PolicyRulesV1Controller:
             start:
                 Sets the page token used to browse the collection. Leave this parameter empty to
                 get the first page.
-                Other pages can be traversed using HATEOAS links.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
             organizational_unit_id:
                 The Clumio-assigned ID of the organizational unit (OU) for which to retrieve
                 rules.
@@ -234,7 +236,11 @@ class PolicyRulesV1Controller:
         body: update_policy_rule_v1_request.UpdatePolicyRuleV1Request | None = None,
         **kwargs,
     ) -> update_rule_response.UpdateRuleResponse:
-        """Updates an existing policy rule.
+        """Updates an existing policy rule. To make the update fail when the rule changed
+        after
+        it was read, send the `_etag` value of the read in the If-Match header. To keep
+        the
+        rule at its current priority, set `priority.keep_current` to true.
 
         Args:
             rule_id:
@@ -278,7 +284,9 @@ class PolicyRulesV1Controller:
     def delete_policy_rule(
         self, rule_id: str | None = None, **kwargs
     ) -> delete_rule_response.DeleteRuleResponse:
-        """Deletes the specified policy rule.
+        """Deletes the specified policy rule. To make the delete fail when the rule changed
+        after
+        it was read, send the `_etag` value of the read in the If-Match header.
 
         Args:
             rule_id:
@@ -349,7 +357,9 @@ class PolicyRulesV1ControllerPaginator:
             start:
                 Sets the page token used to browse the collection. Leave this parameter empty to
                 get the first page.
-                Other pages can be traversed using HATEOAS links.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
             organizational_unit_id:
                 The Clumio-assigned ID of the organizational unit (OU) for which to retrieve
                 rules.

@@ -29,6 +29,7 @@ clumioapi.models.ec2\_mssql\_protect\_config.EC2MSSQLProtectConfig
 
    .. autosummary::
    
+      ~EC2MSSQLProtectConfig.InstalledTemplateMinorVersion
       ~EC2MSSQLProtectConfig.InstalledTemplateVersion
    
    

@@ -34,7 +34,6 @@ clumioapi.models.iceberg\_table\_backup.IcebergTableBackup
       ~IcebergTableBackup.BackupAwsRegion
       ~IcebergTableBackup.ExpirationTimestamp
       ~IcebergTableBackup.Id
-      ~IcebergTableBackup.Links
       ~IcebergTableBackup.NewlyAddedSnapshots
       ~IcebergTableBackup.Schema
       ~IcebergTableBackup.SnapshotCreatedAt
@@ -43,6 +42,7 @@ clumioapi.models.iceberg\_table\_backup.IcebergTableBackup
       ~IcebergTableBackup.Summary
       ~IcebergTableBackup.TableId
       ~IcebergTableBackup.TableName
+      ~IcebergTableBackup.Tags
       ~IcebergTableBackup.Type
    
    

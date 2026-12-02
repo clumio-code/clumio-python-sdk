@@ -2,9 +2,10 @@
 # Copyright 2023. Clumio, A Commvault Company.
 #
 import dataclasses
-from typing import Any, Dict, Mapping, Optional, overload, TypeVar
+from typing import Any, ClassVar, Dict, Mapping, Optional, overload, TypeVar
 
 from clumioapi import api_helper
+from clumioapi.models import role_model_common as role_model_common_
 import requests
 
 T = TypeVar('T', bound='UserEmbeddedV1')
@@ -17,16 +18,18 @@ class UserEmbeddedV1:
     Embedded responses related to the resource.
 
     Attributes:
-        Description:
-            A description of the role.
-
-        Name:
-            Unique name assigned to the role.
+        ReadRole
 
     """
 
-    Description: str | None = None
-    Name: str | None = None
+    # Maps Python attribute names to API keys that cannot be recovered from the
+    # attribute name, so serialization round-trips correctly. E.g. attribute
+    # ``Eq`` <-> key ``$eq``, ``Links`` <-> ``_links``, ``Type`` <-> ``@type``.
+    _names: ClassVar[Dict[str, str]] = {
+        'ReadRole': 'read-role',
+    }
+
+    ReadRole: role_model_common_.RoleModelCommon | None = None
 
     def dict(self) -> Dict[str, Any]:
         """Returns the dictionary representation of the model."""
@@ -63,16 +66,12 @@ class UserEmbeddedV1:
         if not dictionary:
             return None
         # Extract variables from the dictionary
-        val = dictionary.get('description', None)
-        val_description = val
-
-        val = dictionary.get('name', None)
-        val_name = val
+        val = dictionary.get('read-role', None)
+        val_read_role = role_model_common_.RoleModelCommon.from_dictionary(val)
 
         # Return an object of this model
         return cls(
-            val_description,
-            val_name,
+            val_read_role,
         )
 
     @classmethod

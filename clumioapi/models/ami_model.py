@@ -25,6 +25,11 @@ class AmiModel:
             The architecture of the ami. possible values include 'i386', 'x86_64', and
             'arm64'.
 
+        BootMode:
+            The boot mode declared by the ami. empty when the ami declares none, in which
+            case
+            instances launched from it boot with the instance type's default.
+
         HasEnaSupport:
             Specifies whether enhanced networking with ena is enabled.
 
@@ -65,6 +70,10 @@ class AmiModel:
         State:
             The current state of the ami.
 
+        TpmSupport:
+            The nitrotpm version the ami enables, for example "v2.0". empty when the ami has
+            none.
+
         VirtualizationType:
             The type of virtualization of the ami. possible values include 'hvm' and
             'paravirtual.'.
@@ -73,6 +82,7 @@ class AmiModel:
 
     AmiNativeId: str | None = None
     Architecture: str | None = None
+    BootMode: str | None = None
     HasEnaSupport: bool | None = None
     HypervisorType: str | None = None
     ImageType: str | None = None
@@ -86,6 +96,7 @@ class AmiModel:
     RootDeviceType: str | None = None
     SriovNetSupport: str | None = None
     State: str | None = None
+    TpmSupport: str | None = None
     VirtualizationType: str | None = None
 
     def dict(self) -> Dict[str, Any]:
@@ -129,6 +140,9 @@ class AmiModel:
         val = dictionary.get('architecture', None)
         val_architecture = val
 
+        val = dictionary.get('boot_mode', None)
+        val_boot_mode = val
+
         val = dictionary.get('has_ena_support', None)
         val_has_ena_support = val
 
@@ -168,6 +182,9 @@ class AmiModel:
         val = dictionary.get('state', None)
         val_state = val
 
+        val = dictionary.get('tpm_support', None)
+        val_tpm_support = val
+
         val = dictionary.get('virtualization_type', None)
         val_virtualization_type = val
 
@@ -175,6 +192,7 @@ class AmiModel:
         return cls(
             val_ami_native_id,
             val_architecture,
+            val_boot_mode,
             val_has_ena_support,
             val_hypervisor_type,
             val_image_type,
@@ -188,6 +206,7 @@ class AmiModel:
             val_root_device_type,
             val_sriov_net_support,
             val_state,
+            val_tpm_support,
             val_virtualization_type,
         )
 

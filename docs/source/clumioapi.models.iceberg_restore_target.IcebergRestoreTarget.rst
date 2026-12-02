@@ -37,5 +37,6 @@ clumioapi.models.iceberg\_restore\_target.IcebergRestoreTarget
       ~IcebergRestoreTarget.Optimizer
       ~IcebergRestoreTarget.TableLocation
       ~IcebergRestoreTarget.TableName
+      ~IcebergRestoreTarget.Tags
    
    

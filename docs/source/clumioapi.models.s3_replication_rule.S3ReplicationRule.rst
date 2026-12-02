@@ -29,13 +29,9 @@ clumioapi.models.s3\_replication\_rule.S3ReplicationRule
 
    .. autosummary::
    
-      ~S3ReplicationRule.DeleteMarkerReplication
       ~S3ReplicationRule.Destination
-      ~S3ReplicationRule.ExistingObjectReplication
       ~S3ReplicationRule.Filter
       ~S3ReplicationRule.Id
-      ~S3ReplicationRule.Priority
-      ~S3ReplicationRule.SourceSelectionCriteria
       ~S3ReplicationRule.Status
    
    

@@ -24,8 +24,8 @@ class GlobalSecondaryIndex:
             Indicates whether dynamodb contributor insights is enabled (true) or disabled
             (false)
             on the index.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), this
-            is defaulted to the
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            this is defaulted to the
             value set in backup if `null`.
 
         IndexName:

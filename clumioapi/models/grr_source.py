@@ -25,8 +25,8 @@ class GrrSource:
 
         DatabaseName:
             Performs the operation on the database with the specified name.
-            use the [get /backups/aws/rds-resources](#operation/list-backup-aws-rds-
-            resource-databases)
+            use the [get /backups/aws/rds-resources/{backup_id}/databases](#operation/list-
+            backup-aws-rds-resource-databases)
             endpoint to fetch valid values.
 
     """

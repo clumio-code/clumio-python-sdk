@@ -23,12 +23,16 @@ class WarmTierProtectConfig:
             Dynamodbassetinfo
             the installed information for the dynamodb feature.
 
+        InstalledTemplateMinorVersion:
+            The current minor version of the feature.
+
         InstalledTemplateVersion:
             The current version of the feature.
 
     """
 
     Dynamodb: dynamodb_asset_info_.DynamodbAssetInfo | None = None
+    InstalledTemplateMinorVersion: str | None = None
     InstalledTemplateVersion: str | None = None
 
     def dict(self) -> Dict[str, Any]:
@@ -69,12 +73,16 @@ class WarmTierProtectConfig:
         val = dictionary.get('dynamodb', None)
         val_dynamodb = dynamodb_asset_info_.DynamodbAssetInfo.from_dictionary(val)
 
+        val = dictionary.get('installed_template_minor_version', None)
+        val_installed_template_minor_version = val
+
         val = dictionary.get('installed_template_version', None)
         val_installed_template_version = val
 
         # Return an object of this model
         return cls(
             val_dynamodb,
+            val_installed_template_minor_version,
             val_installed_template_version,
         )
 

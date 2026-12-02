@@ -23,7 +23,9 @@ class GlueRetentionConfiguration:
 
         SnapshotRetentionPeriodInDays
 
-        Status
+        Status:
+            Whether snapshot retention is enabled. possible values include "enabled" and
+            "disabled".
 
     """
 

@@ -5,6 +5,7 @@ import dataclasses
 from typing import Any, ClassVar, Dict, Mapping, Optional, overload, TypeVar
 
 from clumioapi import api_helper
+from clumioapi.models import hateoas_link as hateoas_link_
 from clumioapi.models import hateoas_self_link as hateoas_self_link_
 import requests
 
@@ -19,6 +20,9 @@ class GCSProtectionGroupAssetBackupLinks:
         Self:
             The hateoas link to this resource.
 
+        RestoreGcsProtectionGroupAsset:
+            A resource-specific hateoas link.
+
     """
 
     # Maps Python attribute names to API keys that cannot be recovered from the
@@ -26,9 +30,11 @@ class GCSProtectionGroupAssetBackupLinks:
     # ``Eq`` <-> key ``$eq``, ``Links`` <-> ``_links``, ``Type`` <-> ``@type``.
     _names: ClassVar[Dict[str, str]] = {
         'Self': '_self',
+        'RestoreGcsProtectionGroupAsset': 'restore-gcs-protection-group-asset',
     }
 
     Self: hateoas_self_link_.HateoasSelfLink | None = None
+    RestoreGcsProtectionGroupAsset: hateoas_link_.HateoasLink | None = None
 
     def dict(self) -> Dict[str, Any]:
         """Returns the dictionary representation of the model."""
@@ -68,9 +74,13 @@ class GCSProtectionGroupAssetBackupLinks:
         val = dictionary.get('_self', None)
         val_self = hateoas_self_link_.HateoasSelfLink.from_dictionary(val)
 
+        val = dictionary.get('restore-gcs-protection-group-asset', None)
+        val_restore_gcs_protection_group_asset = hateoas_link_.HateoasLink.from_dictionary(val)
+
         # Return an object of this model
         return cls(
             val_self,
+            val_restore_gcs_protection_group_asset,
         )
 
     @classmethod

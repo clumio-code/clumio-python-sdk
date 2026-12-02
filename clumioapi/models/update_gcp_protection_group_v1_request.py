@@ -10,13 +10,6 @@ import requests
 
 T = TypeVar('T', bound='UpdateGcpProtectionGroupV1Request')
 
-StorageClassesValues = [
-    'STANDARD',
-    'NEARLINE',
-    'COLDLINE',
-    'ARCHIVE',
-]
-
 
 @dataclasses.dataclass
 class UpdateGcpProtectionGroupV1Request:
@@ -81,7 +74,6 @@ class UpdateGcpProtectionGroupV1Request:
     LatestVersionOnly: bool | None = None
     Name: str | None = None
     RemoveBucketUuids: Sequence[str] | None = None
-
     StorageClasses: Sequence[str] | None = None
     UpdatedAfter: str | None = None
 

@@ -33,12 +33,15 @@ clumioapi.models.dynamo\_db\_table\_backup\_with\_e\_tag.DynamoDBTableBackupWith
       ~DynamoDBTableBackupWithETag.AwsRegion
       ~DynamoDBTableBackupWithETag.BillingMode
       ~DynamoDBTableBackupWithETag.ContributorInsightsStatus
+      ~DynamoDBTableBackupWithETag.CreatedItemsCount
+      ~DynamoDBTableBackupWithETag.DeletedItemsCount
       ~DynamoDBTableBackupWithETag.DeletionProtectionEnabled
       ~DynamoDBTableBackupWithETag.Etag
       ~DynamoDBTableBackupWithETag.ExpirationTimestamp
       ~DynamoDBTableBackupWithETag.GlobalSecondaryIndexes
       ~DynamoDBTableBackupWithETag.GlobalTableVersion
       ~DynamoDBTableBackupWithETag.Id
+      ~DynamoDBTableBackupWithETag.IsSeedBackup
       ~DynamoDBTableBackupWithETag.ItemCount
       ~DynamoDBTableBackupWithETag.Links
       ~DynamoDBTableBackupWithETag.LocalSecondaryIndexes
@@ -54,5 +57,6 @@ clumioapi.models.dynamo\_db\_table\_backup\_with\_e\_tag.DynamoDBTableBackupWith
       ~DynamoDBTableBackupWithETag.TableName
       ~DynamoDBTableBackupWithETag.Tags
       ~DynamoDBTableBackupWithETag.Type
+      ~DynamoDBTableBackupWithETag.UpdatedItemsCount
    
    

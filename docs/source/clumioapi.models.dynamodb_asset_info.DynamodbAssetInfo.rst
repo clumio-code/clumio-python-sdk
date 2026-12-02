@@ -29,6 +29,7 @@ clumioapi.models.dynamodb\_asset\_info.DynamodbAssetInfo
 
    .. autosummary::
    
+      ~DynamodbAssetInfo.InstalledTemplateMinorVersion
       ~DynamodbAssetInfo.InstalledTemplateVersion
    
    

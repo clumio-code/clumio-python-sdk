@@ -55,6 +55,7 @@ clumioapi.controllers.types.aws\_iceberg\_tables\_types.ListAwsIcebergTablesV1Fi
       ~ListAwsIcebergTablesV1FilterT.model_fields
       ~ListAwsIcebergTablesV1FilterT.model_fields_set
       ~ListAwsIcebergTablesV1FilterT.query_str
+      ~ListAwsIcebergTablesV1FilterT.AssetId
       ~ListAwsIcebergTablesV1FilterT.EnvironmentId
       ~ListAwsIcebergTablesV1FilterT.Deactivated
       ~ListAwsIcebergTablesV1FilterT.ProtectionInfo

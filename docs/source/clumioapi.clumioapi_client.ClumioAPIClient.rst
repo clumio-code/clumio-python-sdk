@@ -36,6 +36,8 @@ clumioapi.clumioapi\_client.ClumioAPIClient
       ~ClumioAPIClient.aws_connection_groups_v1_paginator
       ~ClumioAPIClient.aws_connections_v1
       ~ClumioAPIClient.aws_connections_v1_paginator
+      ~ClumioAPIClient.aws_documentdb_v1
+      ~ClumioAPIClient.aws_documentdb_v1_paginator
       ~ClumioAPIClient.aws_dynamodb_tables_v1
       ~ClumioAPIClient.aws_dynamodb_tables_v1_paginator
       ~ClumioAPIClient.aws_ebs_volumes_v1
@@ -48,6 +50,8 @@ clumioapi.clumioapi\_client.ClumioAPIClient
       ~ClumioAPIClient.aws_environments_v1_paginator
       ~ClumioAPIClient.aws_iceberg_tables_v1
       ~ClumioAPIClient.aws_iceberg_tables_v1_paginator
+      ~ClumioAPIClient.aws_neptune_v1
+      ~ClumioAPIClient.aws_neptune_v1_paginator
       ~ClumioAPIClient.aws_rds_resource_restored_records_v1
       ~ClumioAPIClient.aws_rds_resource_restored_records_v1_paginator
       ~ClumioAPIClient.aws_rds_resources_v1
@@ -58,6 +62,8 @@ clumioapi.clumioapi\_client.ClumioAPIClient
       ~ClumioAPIClient.aws_s3_buckets_v1_paginator
       ~ClumioAPIClient.aws_templates_v1
       ~ClumioAPIClient.aws_templates_v1_paginator
+      ~ClumioAPIClient.backup_aws_documentdb_v1
+      ~ClumioAPIClient.backup_aws_documentdb_v1_paginator
       ~ClumioAPIClient.backup_aws_dynamodb_tables_v1
       ~ClumioAPIClient.backup_aws_dynamodb_tables_v1_paginator
       ~ClumioAPIClient.backup_aws_ebs_volumes_v1
@@ -68,12 +74,16 @@ clumioapi.clumioapi\_client.ClumioAPIClient
       ~ClumioAPIClient.backup_aws_ec2_instances_v1_paginator
       ~ClumioAPIClient.backup_aws_iceberg_tables_v1
       ~ClumioAPIClient.backup_aws_iceberg_tables_v1_paginator
+      ~ClumioAPIClient.backup_aws_neptune_v1
+      ~ClumioAPIClient.backup_aws_neptune_v1_paginator
       ~ClumioAPIClient.backup_aws_rds_resource_database_tables_v1
       ~ClumioAPIClient.backup_aws_rds_resource_database_tables_v1_paginator
       ~ClumioAPIClient.backup_aws_rds_resource_databases_v1
       ~ClumioAPIClient.backup_aws_rds_resource_databases_v1_paginator
       ~ClumioAPIClient.backup_aws_rds_resources_v1
       ~ClumioAPIClient.backup_aws_rds_resources_v1_paginator
+      ~ClumioAPIClient.backup_deletion_v1
+      ~ClumioAPIClient.backup_deletion_v1_paginator
       ~ClumioAPIClient.backup_ec2_mssql_databases_v1
       ~ClumioAPIClient.backup_ec2_mssql_databases_v1_paginator
       ~ClumioAPIClient.backup_filesystem_directories_v1
@@ -120,8 +130,6 @@ clumioapi.clumioapi\_client.ClumioAPIClient
       ~ClumioAPIClient.general_settings_v2_paginator
       ~ClumioAPIClient.individual_alerts_v1
       ~ClumioAPIClient.individual_alerts_v1_paginator
-      ~ClumioAPIClient.management_groups_v1
-      ~ClumioAPIClient.management_groups_v1_paginator
       ~ClumioAPIClient.organizational_units_v1
       ~ClumioAPIClient.organizational_units_v1_paginator
       ~ClumioAPIClient.organizational_units_v2
@@ -148,6 +156,8 @@ clumioapi.clumioapi\_client.ClumioAPIClient
       ~ClumioAPIClient.report_downloads_v1_paginator
       ~ClumioAPIClient.restore_ec2_mssql_database_v1
       ~ClumioAPIClient.restore_ec2_mssql_database_v1_paginator
+      ~ClumioAPIClient.restored_aws_documentdb_v1
+      ~ClumioAPIClient.restored_aws_documentdb_v1_paginator
       ~ClumioAPIClient.restored_aws_dynamodb_tables_v1
       ~ClumioAPIClient.restored_aws_dynamodb_tables_v1_paginator
       ~ClumioAPIClient.restored_aws_ebs_volumes_v1
@@ -158,6 +168,8 @@ clumioapi.clumioapi\_client.ClumioAPIClient
       ~ClumioAPIClient.restored_aws_ec2_instances_v1_paginator
       ~ClumioAPIClient.restored_aws_iceberg_tables_v1
       ~ClumioAPIClient.restored_aws_iceberg_tables_v1_paginator
+      ~ClumioAPIClient.restored_aws_neptune_v1
+      ~ClumioAPIClient.restored_aws_neptune_v1_paginator
       ~ClumioAPIClient.restored_aws_rds_resources_v1
       ~ClumioAPIClient.restored_aws_rds_resources_v1_paginator
       ~ClumioAPIClient.restored_aws_s3_buckets_v1

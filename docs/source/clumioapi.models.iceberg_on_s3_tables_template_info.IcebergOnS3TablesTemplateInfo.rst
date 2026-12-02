@@ -29,6 +29,7 @@ clumioapi.models.iceberg\_on\_s3\_tables\_template\_info.IcebergOnS3TablesTempla
 
    .. autosummary::
    
+      ~IcebergOnS3TablesTemplateInfo.AvailableTemplateMinorVersion
       ~IcebergOnS3TablesTemplateInfo.AvailableTemplateVersion
    
    

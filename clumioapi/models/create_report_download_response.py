@@ -22,7 +22,7 @@ class CreateReportDownloadResponse:
         TaskId:
             The clumio-assigned id of the task created by the request.
             the progress of the task can be monitored using the
-            [`get /tasks/{task_id}`](#operation/list-tasks) endpoint.
+            [`get /tasks/{task_id}`](#operation/read-task) endpoint.
 
     """
 

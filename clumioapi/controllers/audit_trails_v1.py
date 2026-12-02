@@ -92,7 +92,10 @@ class AuditTrailsV1Controller:
                 |                        |                  | cloud_connector,                 |
                 |                        |                  | cloudformation_template,         |
                 |                        |                  | bandwidth_config,                |
-                |                        |                  | partner_ecosystem.               |
+                |                        |                  | partner_ecosystem,               |
+                |                        |                  | organizational_unit,             |
+                |                        |                  | backup_deletion, roles,          |
+                |                        |                  | threat_detect, billing.          |
                 |                        |                  | For example,                     |
                 |                        |                  |                                  |
                 |                        |                  | filter={"category":{"$in":["poli |
@@ -349,7 +352,10 @@ class AuditTrailsV1ControllerPaginator:
                 |                        |                  | cloud_connector,                 |
                 |                        |                  | cloudformation_template,         |
                 |                        |                  | bandwidth_config,                |
-                |                        |                  | partner_ecosystem.               |
+                |                        |                  | partner_ecosystem,               |
+                |                        |                  | organizational_unit,             |
+                |                        |                  | backup_deletion, roles,          |
+                |                        |                  | threat_detect, billing.          |
                 |                        |                  | For example,                     |
                 |                        |                  |                                  |
                 |                        |                  | filter={"category":{"$in":["poli |

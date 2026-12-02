@@ -50,6 +50,8 @@ class AWSConnection:
 
         ConnectionManagementStatus:
             Management status of connection.
+            "managed_by_group" if the connection is managed by a connection group or
+            "not_managed" otherwise.
 
         ConnectionStatus:
             The status of the connection considering all the deployments made for it.
@@ -136,6 +138,9 @@ class AWSConnection:
 
         TemplatePermissionSet
 
+        TemplateType:
+            The type of template with which connection was established.
+
         Token:
             The 36-character clumio aws integration id token used to identify the
             installation of the cloudformation template on the account. this value
@@ -180,6 +185,7 @@ class AWSConnection:
     StackName: str | None = None
     TargetSetupStatus: str | None = None
     TemplatePermissionSet: str | None = None
+    TemplateType: str | None = None
     Token: str | None = None
 
     def dict(self) -> Dict[str, Any]:
@@ -304,6 +310,9 @@ class AWSConnection:
         val = dictionary.get('template_permission_set', None)
         val_template_permission_set = val
 
+        val = dictionary.get('template_type', None)
+        val_template_type = val
+
         val = dictionary.get('token', None)
         val_token = val
 
@@ -338,6 +347,7 @@ class AWSConnection:
             val_stack_name,
             val_target_setup_status,
             val_template_permission_set,
+            val_template_type,
             val_token,
         )
 

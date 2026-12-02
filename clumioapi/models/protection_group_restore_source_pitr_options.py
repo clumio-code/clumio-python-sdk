@@ -21,7 +21,7 @@ class ProtectionGroupRestoreSourcePitrOptions:
         ProtectionGroupId:
             Clumio-assigned id of protection group, representing the
             protection group to restore from. use the
-            [get /datasources/protection-groups](#operation/list-protection-group)
+            [get /datasources/protection-groups](#operation/list-protection-groups)
             endpoint to fetch valid values.
 
         RestoreEndTimestamp:

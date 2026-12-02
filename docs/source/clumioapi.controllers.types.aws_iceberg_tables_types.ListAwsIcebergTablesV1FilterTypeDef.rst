@@ -37,6 +37,7 @@ clumioapi.controllers.types.aws\_iceberg\_tables\_types.ListAwsIcebergTablesV1Fi
 
    .. autosummary::
    
+      ~ListAwsIcebergTablesV1FilterTypeDef.asset_id
       ~ListAwsIcebergTablesV1FilterTypeDef.environment_id
       ~ListAwsIcebergTablesV1FilterTypeDef.deactivated
       ~ListAwsIcebergTablesV1FilterTypeDef.protection_info.policy_id

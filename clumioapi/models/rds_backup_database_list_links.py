@@ -24,7 +24,7 @@ class RDSBackupDatabaseListLinks:
             The hateoas link to the first page of results.
 
         Next:
-            The hateoas link to the next page of results.
+            The link to the next page of results.
 
         Self:
             The hateoas link to this resource.

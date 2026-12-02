@@ -31,6 +31,7 @@ clumioapi.models.create\_report\_download\_v1\_request.CreateReportDownloadV1Req
    
       ~CreateReportDownloadV1Request.FileName
       ~CreateReportDownloadV1Request.Filter
+      ~CreateReportDownloadV1Request.SpecVersion
       ~CreateReportDownloadV1Request.Type
    
    

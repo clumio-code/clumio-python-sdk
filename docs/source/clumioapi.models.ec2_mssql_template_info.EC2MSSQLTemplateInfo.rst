@@ -29,6 +29,7 @@ clumioapi.models.ec2\_mssql\_template\_info.EC2MSSQLTemplateInfo
 
    .. autosummary::
    
+      ~EC2MSSQLTemplateInfo.AvailableTemplateMinorVersion
       ~EC2MSSQLTemplateInfo.AvailableTemplateVersion
    
    

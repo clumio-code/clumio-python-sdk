@@ -45,9 +45,11 @@ class ListAwsS3BucketsV1FilterT(base_controller_filter_types.BaseControllerFilte
             dict | list,
         ]
     ] = None
-    AwsAccountNativeId: Optional[dict[Literal['eq', 'in'], str | list]] = None
-    AccountNativeIddeprecated: Optional[dict[Literal['eq', 'in'], str | list]] = None
-    AwsRegion: Optional[dict[Literal['eq', 'in'], str | list]] = None
+    AwsAccountNativeId: Optional[dict[Literal['eq', 'in', 'not_eq', 'not_in'], str | list]] = None
+    AccountNativeIddeprecated: Optional[
+        dict[Literal['eq', 'in', 'not_eq', 'not_in'], str | list]
+    ] = None
+    AwsRegion: Optional[dict[Literal['eq', 'in', 'not_eq', 'not_in'], str | list]] = None
 
 
 ListAwsS3BucketsV1FilterTypeDef = TypedDict(
@@ -73,9 +75,11 @@ ListAwsS3BucketsV1FilterTypeDef = TypedDict(
             ],
             dict | list,
         ],
-        'aws_account_native_id': Mapping[Literal['$eq', '$in'], str | list],
-        'account_native_idDeprecated': Mapping[Literal['$eq', '$in'], str | list],
-        'aws_region': Mapping[Literal['$eq', '$in'], str | list],
+        'aws_account_native_id': Mapping[Literal['$eq', '$not_eq', '$in', '$not_in'], str | list],
+        'account_native_idDeprecated': Mapping[
+            Literal['$eq', '$not_eq', '$in', '$not_in'], str | list
+        ],
+        'aws_region': Mapping[Literal['$eq', '$not_eq', '$in', '$not_in'], str | list],
     },
     total=False,
 )

@@ -29,6 +29,7 @@ clumioapi.models.ec2\_template\_info.Ec2TemplateInfo
 
    .. autosummary::
    
+      ~Ec2TemplateInfo.AvailableTemplateMinorVersion
       ~Ec2TemplateInfo.AvailableTemplateVersion
    
    

@@ -26,25 +26,31 @@ class AssignmentEntity:
             the type of an entity being associated or disassociated with a policy.
             valid primary entity types include the following:
 
-            +------------------------+-------------------------+
-            |  primary entity type   |         details         |
-            +========================+=========================+
-            | aws_ebs_volume         | aws ebs volume.         |
-            +------------------------+-------------------------+
-            | aws_ec2_instance       | aws ec2 instance.       |
-            +------------------------+-------------------------+
-            | aws_rds_cluster        | aws rds cluster.        |
-            +------------------------+-------------------------+
-            | aws_rds_instance       | aws rds instance.       |
-            +------------------------+-------------------------+
-            | aws_dynamodb_table     | aws dynamodb table.     |
-            +------------------------+-------------------------+
-            | protection_group       | protection group.       |
-            +------------------------+-------------------------+
-            | aws_iceberg_glue_table | aws iceberg glue table. |
-            +------------------------+-------------------------+
-            | aws_iceberg_s3_table   | aws iceberg s3 table.   |
-            +------------------------+-------------------------+
+            +------------------------+---------------------------+
+            |  primary entity type   |          details          |
+            +========================+===========================+
+            | aws_ebs_volume         | aws ebs volume.           |
+            +------------------------+---------------------------+
+            | aws_ec2_instance       | aws ec2 instance.         |
+            +------------------------+---------------------------+
+            | aws_rds_cluster        | aws rds cluster.          |
+            +------------------------+---------------------------+
+            | aws_rds_instance       | aws rds instance.         |
+            +------------------------+---------------------------+
+            | aws_dynamodb_table     | aws dynamodb table.       |
+            +------------------------+---------------------------+
+            | aws_documentdb         | aws documentdb cluster.   |
+            +------------------------+---------------------------+
+            | aws_neptune            | aws neptune cluster.      |
+            +------------------------+---------------------------+
+            | protection_group       | protection group.         |
+            +------------------------+---------------------------+
+            | gcp_protection_group   | gcp gcs protection group. |
+            +------------------------+---------------------------+
+            | aws_iceberg_glue_table | aws iceberg glue table.   |
+            +------------------------+---------------------------+
+            | aws_iceberg_s3_table   | aws iceberg s3 table.     |
+            +------------------------+---------------------------+
 
     """
 

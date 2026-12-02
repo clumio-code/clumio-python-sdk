@@ -55,6 +55,9 @@ class ConsolidatedConfig:
             Icebergons3tablesassetinfo
             the installed information for the iceberg on s3 tables feature.
 
+        InstalledTemplateMinorVersion:
+            The current minor version of the feature.
+
         InstalledTemplateVersion:
             The current version of the feature.
 
@@ -79,6 +82,7 @@ class ConsolidatedConfig:
     Ec2Mssql: ec2_mssql_protect_config_.EC2MSSQLProtectConfig | None = None
     IcebergOnGlue: iceberg_on_glue_asset_info_.IcebergOnGlueAssetInfo | None = None
     IcebergOnS3Tables: iceberg_on_s3_tables_asset_info_.IcebergOnS3TablesAssetInfo | None = None
+    InstalledTemplateMinorVersion: str | None = None
     InstalledTemplateVersion: str | None = None
     Rds: rds_asset_info_.RdsAssetInfo | None = None
     S3: s3_asset_info_.S3AssetInfo | None = None
@@ -144,6 +148,9 @@ class ConsolidatedConfig:
             iceberg_on_s3_tables_asset_info_.IcebergOnS3TablesAssetInfo.from_dictionary(val)
         )
 
+        val = dictionary.get('installed_template_minor_version', None)
+        val_installed_template_minor_version = val
+
         val = dictionary.get('installed_template_version', None)
         val_installed_template_version = val
 
@@ -165,6 +172,7 @@ class ConsolidatedConfig:
             val_ec2_mssql,
             val_iceberg_on_glue,
             val_iceberg_on_s3_tables,
+            val_installed_template_minor_version,
             val_installed_template_version,
             val_rds,
             val_s3,

@@ -46,6 +46,7 @@ class GcpConnectionsV1Controller:
             | gcp_connections_types.ListGcpConnectionsV1FilterTypeDef
             | None
         ) = None,
+        embed: str | None = None,
         **kwargs,
     ) -> list_gcp_connections_response.ListGCPConnectionsResponse:
         """Lists GCP Connections for a particular org
@@ -56,36 +57,60 @@ class GcpConnectionsV1Controller:
             start:
                 Sets the page token used to browse the collection. Leave this parameter empty to
                 get the first page.
-                Other pages can be traversed using HATEOAS links.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria.
                 The following table lists the supported filter fields for this resource and the
                 operations
                 that can be performed on the field:
 
-                +-------------------+------------------+---------------------------------------+
-                |       Field       | Filter Condition |              Description              |
-                +===================+==================+=======================================+
-                | project_id        | $contains        | A substring within the project id to  |
-                |                   |                  | search for.                           |
-                |                   |                  | {"project_id":{"$contains":"project_i |
-                |                   |                  | d1"}}                                 |
-                |                   |                  |                                       |
-                +-------------------+------------------+---------------------------------------+
-                | project_name      | $contains        | A substring within the project name   |
-                |                   |                  | to search for.                        |
-                |                   |                  | {"project_name":{"$contains":"product |
-                |                   |                  | ion"}}                                |
-                |                   |                  |                                       |
-                +-------------------+------------------+---------------------------------------+
-                | connection_status | $in              | The status of the connection.         |
-                |                   |                  | Possible values: "pending",           |
-                |                   |                  | "connected", "disconnected" and       |
-                |                   |                  | "retired".                            |
-                |                   |                  | filter={"connection_status":{"$in":[" |
-                |                   |                  | installed","new"]}}                   |
-                |                   |                  |                                       |
-                +-------------------+------------------+---------------------------------------+
+                +------------------------+------------------+----------------------------------+
+                |         Field          | Filter Condition |           Description            |
+                +========================+==================+==================================+
+                | project_id             | $contains        | A substring within the project   |
+                |                        |                  | id to search for.                |
+                |                        |                  | {"project_id":{"$contains":"proj |
+                |                        |                  | ect_id1"}}                       |
+                |                        |                  |                                  |
+                +------------------------+------------------+----------------------------------+
+                | project_name           | $contains        | A substring within the project   |
+                |                        |                  | name to search for.              |
+                |                        |                  | {"project_name":{"$contains":"pr |
+                |                        |                  | oduction"}}                      |
+                |                        |                  |                                  |
+                +------------------------+------------------+----------------------------------+
+                | connection_status      | $in              | The status of the connection.    |
+                |                        |                  | Possible values: "pending",      |
+                |                        |                  | "connected", "disconnected" and  |
+                |                        |                  | "retired".                       |
+                |                        |                  | filter={"connection_status":{"$i |
+                |                        |                  | n":["connected","pending"]}}     |
+                |                        |                  |                                  |
+                +------------------------+------------------+----------------------------------+
+                | organizational_unit_id | $in, $not_in     | The Clumio-assigned UUIDs of the |
+                |                        |                  | organizational units (entity     |
+                |                        |                  | groups) that own the             |
+                |                        |                  | connections. Use $in to return   |
+                |                        |                  | only connections belonging to    |
+                |                        |                  | the given                        |
+                |                        |                  | organizational units, or $not_in |
+                |                        |                  | to exclude them.                 |
+                |                        |                  | filter={"organizational_unit_id" |
+                |                        |                  | :{"$in":["c764b152-5819-11ea-    |
+                |                        |                  | bb9f-b2e1c9a040ad"]}}            |
+                |                        |                  | filter={"organizational_unit_id" |
+                |                        |                  | :{"$not_in":["c764b152-5819-     |
+                |                        |                  | 11ea-bb9f-b2e1c9a040ad"]}}       |
+                |                        |                  |                                  |
+                +------------------------+------------------+----------------------------------+
+            embed:
+                Embeds the organizational unit associated with each connection when set to
+                read-organizational-unit. For example,
+                embed=read-organizational-unit.
+                For more information about embedded links, refer to the
+                Embedding Referenced Resources section of this guide.
         """
 
         def get_instance_from_response(resp: requests.Response) -> Any:
@@ -103,6 +128,7 @@ class GcpConnectionsV1Controller:
             'filter': api_helper.to_filter_query_str(
                 filter, gcp_connections_types.ListGcpConnectionsV1FilterT
             ),
+            'embed': embed,
         }
 
         resp_instance: list_gcp_connections_response.ListGCPConnectionsResponse
@@ -221,13 +247,19 @@ class GcpConnectionsV1Controller:
         return resp_instance
 
     def read_gcp_connection(
-        self, project_id: str | None = None, **kwargs
+        self, project_id: str | None = None, embed: str | None = None, **kwargs
     ) -> read_gcp_connection_response.ReadGCPConnectionResponse:
         """Reads a GCP Connection from the given project id
 
         Args:
             project_id:
                 Performs the operation on the GCP connection with the specified project ID.
+            embed:
+                Embeds the organizational unit associated with the connection when set to
+                read-organizational-unit. For example,
+                embed=read-organizational-unit.
+                For more information about embedded links, refer to the
+                Embedding Referenced Resources section of this guide.
         """
 
         def get_instance_from_response(resp: requests.Response) -> Any:
@@ -240,6 +272,9 @@ class GcpConnectionsV1Controller:
         )
 
         _query_parameters: dict[str, Any] = {}
+        _query_parameters = {
+            'embed': embed,
+        }
 
         resp_instance: read_gcp_connection_response.ReadGCPConnectionResponse
         # Execute request
@@ -375,6 +410,7 @@ class GcpConnectionsV1ControllerPaginator:
             | gcp_connections_types.ListGcpConnectionsV1FilterTypeDef
             | None
         ) = None,
+        embed: str | None = None,
         **kwargs,
     ) -> Iterator[list_gcp_connections_response.ListGCPConnectionsResponse]:
         """Lists GCP Connections for a particular org
@@ -385,41 +421,65 @@ class GcpConnectionsV1ControllerPaginator:
             start:
                 Sets the page token used to browse the collection. Leave this parameter empty to
                 get the first page.
-                Other pages can be traversed using HATEOAS links.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria.
                 The following table lists the supported filter fields for this resource and the
                 operations
                 that can be performed on the field:
 
-                +-------------------+------------------+---------------------------------------+
-                |       Field       | Filter Condition |              Description              |
-                +===================+==================+=======================================+
-                | project_id        | $contains        | A substring within the project id to  |
-                |                   |                  | search for.                           |
-                |                   |                  | {"project_id":{"$contains":"project_i |
-                |                   |                  | d1"}}                                 |
-                |                   |                  |                                       |
-                +-------------------+------------------+---------------------------------------+
-                | project_name      | $contains        | A substring within the project name   |
-                |                   |                  | to search for.                        |
-                |                   |                  | {"project_name":{"$contains":"product |
-                |                   |                  | ion"}}                                |
-                |                   |                  |                                       |
-                +-------------------+------------------+---------------------------------------+
-                | connection_status | $in              | The status of the connection.         |
-                |                   |                  | Possible values: "pending",           |
-                |                   |                  | "connected", "disconnected" and       |
-                |                   |                  | "retired".                            |
-                |                   |                  | filter={"connection_status":{"$in":[" |
-                |                   |                  | installed","new"]}}                   |
-                |                   |                  |                                       |
-                +-------------------+------------------+---------------------------------------+
+                +------------------------+------------------+----------------------------------+
+                |         Field          | Filter Condition |           Description            |
+                +========================+==================+==================================+
+                | project_id             | $contains        | A substring within the project   |
+                |                        |                  | id to search for.                |
+                |                        |                  | {"project_id":{"$contains":"proj |
+                |                        |                  | ect_id1"}}                       |
+                |                        |                  |                                  |
+                +------------------------+------------------+----------------------------------+
+                | project_name           | $contains        | A substring within the project   |
+                |                        |                  | name to search for.              |
+                |                        |                  | {"project_name":{"$contains":"pr |
+                |                        |                  | oduction"}}                      |
+                |                        |                  |                                  |
+                +------------------------+------------------+----------------------------------+
+                | connection_status      | $in              | The status of the connection.    |
+                |                        |                  | Possible values: "pending",      |
+                |                        |                  | "connected", "disconnected" and  |
+                |                        |                  | "retired".                       |
+                |                        |                  | filter={"connection_status":{"$i |
+                |                        |                  | n":["connected","pending"]}}     |
+                |                        |                  |                                  |
+                +------------------------+------------------+----------------------------------+
+                | organizational_unit_id | $in, $not_in     | The Clumio-assigned UUIDs of the |
+                |                        |                  | organizational units (entity     |
+                |                        |                  | groups) that own the             |
+                |                        |                  | connections. Use $in to return   |
+                |                        |                  | only connections belonging to    |
+                |                        |                  | the given                        |
+                |                        |                  | organizational units, or $not_in |
+                |                        |                  | to exclude them.                 |
+                |                        |                  | filter={"organizational_unit_id" |
+                |                        |                  | :{"$in":["c764b152-5819-11ea-    |
+                |                        |                  | bb9f-b2e1c9a040ad"]}}            |
+                |                        |                  | filter={"organizational_unit_id" |
+                |                        |                  | :{"$not_in":["c764b152-5819-     |
+                |                        |                  | 11ea-bb9f-b2e1c9a040ad"]}}       |
+                |                        |                  |                                  |
+                +------------------------+------------------+----------------------------------+
+            embed:
+                Embeds the organizational unit associated with each connection when set to
+                read-organizational-unit. For example,
+                embed=read-organizational-unit.
+                For more information about embedded links, refer to the
+                Embedding Referenced Resources section of this guide.
         """
         controller = GcpConnectionsV1Controller(self.controller)
         while True:
             response = controller.list_gcp_connections(
-                limit=limit, start=start, filter=filter, **kwargs
+                limit=limit, start=start, filter=filter, embed=embed, **kwargs
             )
             yield response
             next_link = response.Links.Next  # type: ignore

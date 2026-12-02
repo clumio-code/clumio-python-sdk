@@ -29,6 +29,7 @@ class ListAwsRdsResourcesV1FilterT(base_controller_filter_types.BaseControllerFi
     ``filter={'field_name': {'$eq': 'value'}}``.
     """
 
+    AssetId: Optional[dict[Literal['in'], list]] = None
     ResourceNativeId: Optional[dict[Literal['eq'], str]] = None
     Name: Optional[dict[Literal['contains'], str]] = None
     AccountNativeId: Optional[dict[Literal['eq'], str]] = None
@@ -46,6 +47,7 @@ class ListAwsRdsResourcesV1FilterT(base_controller_filter_types.BaseControllerFi
 ListAwsRdsResourcesV1FilterTypeDef = TypedDict(
     'ListAwsRdsResourcesV1FilterTypeDef',
     {
+        'asset_id': Mapping[Literal['$in'], list],
         'resource_native_id': Mapping[Literal['$eq'], str],
         'name': Mapping[Literal['$contains'], str],
         'account_native_id': Mapping[Literal['$eq'], str],

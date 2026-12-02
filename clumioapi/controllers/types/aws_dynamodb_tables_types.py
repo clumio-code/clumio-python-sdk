@@ -44,6 +44,23 @@ class ListAwsDynamodbTablesV1FilterT(base_controller_filter_types.BaseController
     IsDeleted: Optional[dict[Literal['eq', 'in'], bool | list]] = None
 
 
+@deprecated(
+    'Use the ListAwsDynamodbTablePitrIntervalsV1FilterTypeDef dict instead. Retained for '
+    'backward compatibility; scheduled for removal in a future major release.'
+)
+class ListAwsDynamodbTablePitrIntervalsV1FilterT(
+    base_controller_filter_types.BaseControllerFilterTypes
+):
+    """Deprecated: pass a dict typed as ``ListAwsDynamodbTablePitrIntervalsV1FilterTypeDef`` instead.
+
+    Retained for backward compatibility and scheduled for removal in a future
+    major release. The TypedDict mirrors the API reference 1:1, for example
+    ``filter={'field_name': {'$eq': 'value'}}``.
+    """
+
+    Timestamp: Optional[dict[Literal['lte', 'gt'], str | int]] = None
+
+
 ListAwsDynamodbTablesV1FilterTypeDef = TypedDict(
     'ListAwsDynamodbTablesV1FilterTypeDef',
     {
@@ -61,3 +78,7 @@ ListAwsDynamodbTablesV1FilterTypeDef = TypedDict(
     },
     total=False,
 )
+
+
+class ListAwsDynamodbTablePitrIntervalsV1FilterTypeDef(TypedDict, total=False):
+    timestamp: Mapping[Literal['$lte', '$gt'], str | int]

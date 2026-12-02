@@ -9,6 +9,9 @@ import requests
 
 T = TypeVar('T', bound='CreateReportDownloadV1Request')
 
+SpecVersionValues = [
+    '1.2',
+]
 TypeValues = [
     'activity',
     'audit',
@@ -25,116 +28,20 @@ class CreateReportDownloadV1Request:
             The name of the report. field cannot be empty.
 
         Filter:
-            "{"status" |
-            |                      |                  |             | :{"$in":["success"]} |
-            |                      |                  |             | }"                   |
-            |                      |                  |             |                      |
-            |                      |                  |             |                      |
-            +----------------------+------------------+-------------+----------------------+
-            | primary_entity.id    | $in              | any         | the system-generated |
-            |                      |                  |             | ids of the primary   |
-            |                      |                  |             | entities affected by |
-            |                      |                  |             | the activity.        |
-            |                      |                  |             | for example,         |
-            |                      |                  |             |                      |
-            |                      |                  |             | filter={"primary_ent |
-            |                      |                  |             | ity.id":{"$in":["9c2 |
-            |                      |                  |             | 934fc-ff4d-11e9-     |
-            |                      |                  |             | 8e11-                |
-            |                      |                  |             | 76706df7fe01"]}}     |
-            |                      |                  |             |                      |
-            |                      |                  |             |                      |
-            +----------------------+------------------+-------------+----------------------+
-            | primary_entity.type  | $in              | any         | the type of primary  |
-            |                      |                  |             | entities affected by |
-            |                      |                  |             | the activity.        |
-            |                      |                  |             | examples of primary  |
-            |                      |                  |             | entity types include |
-            |                      |                  |             | "aws_ebs_volume",    |
-            |                      |                  |             | "aws_ec2_instance",  |
-            |                      |                  |             | "microsoft365_mailbo |
-            |                      |                  |             | x". for example,     |
-            |                      |                  |             |                      |
-            |                      |                  |             | filter={"primary_ent |
-            |                      |                  |             | ity.type":{"$in":["a |
-            |                      |                  |             | ws_ebs_volume"]}}    |
-            |                      |                  |             |                      |
-            |                      |                  |             |                      |
-            +----------------------+------------------+-------------+----------------------+
-            | primary_entity.value | $in              | any         | the value or name    |
-            |                      |                  |             | associated with the  |
-            |                      |                  |             | primary entities     |
-            |                      |                  |             | affected by          |
-            |                      |                  |             | the compliance       |
-            |                      |                  |             | event. for example,  |
-            |                      |                  |             | the primary entity   |
-            |                      |                  |             | value associated     |
-            |                      |                  |             | with                 |
-            |                      |                  |             | primary entity type  |
-            |                      |                  |             | "aws_ebs_volume" is  |
-            |                      |                  |             | "vol-                |
-            |                      |                  |             | 0a5f2e52d6decd664"   |
-            |                      |                  |             | representing         |
-            |                      |                  |             | the name of the ebs  |
-            |                      |                  |             | volume. the filter   |
-            |                      |                  |             | supports substring   |
-            |                      |                  |             | search for all       |
-            |                      |                  |             | elements in the      |
-            |                      |                  |             | array for example,   |
-            |                      |                  |             |                      |
-            |                      |                  |             | filter={"primary_ent |
-            |                      |                  |             | ity.value":{"$in":[" |
-            |                      |                  |             | vol-0a"]}}           |
-            |                      |                  |             |                      |
-            |                      |                  |             |                      |
-            +----------------------+------------------+-------------+----------------------+
-            | parent_entity.type   | $in              | any         |  the types of the    |
-            |                      |                  |             | parent entities      |
-            |                      |                  |             | which are associated |
-            |                      |                  |             | with the primary     |
-            |                      |                  |             | entity affected by   |
-            |                      |                  |             | the activity.        |
-            |                      |                  |             | examples of the      |
-            |                      |                  |             | parent entity types  |
-            |                      |                  |             | include              |
-            |                      |                  |             | "aws_environment",   |
-            |                      |                  |             | "microsoft365_domain |
-            |                      |                  |             | ". for example,      |
-            |                      |                  |             |                      |
-            |                      |                  |             | filter={"parent_enti |
-            |                      |                  |             | ty.type":{"$in":["aw |
-            |                      |                  |             | s_environment"]}}    |
-            |                      |                  |             |                      |
-            |                      |                  |             |                      |
-            +----------------------+------------------+-------------+----------------------+
-            | parent_entity.id     | $in              | any         |                      |
-            |                      |                  |             | the value or name    |
-            |                      |                  |             | associated with the  |
-            |                      |                  |             | parent entities      |
-            |                      |                  |             | affected by          |
-            |                      |                  |             | the compliance       |
-            |                      |                  |             | event. for example,  |
-            |                      |                  |             | the parent entity    |
-            |                      |                  |             | value associated     |
-            |                      |                  |             | with                 |
-            |                      |                  |             | primary entity type  |
-            |                      |                  |             | "aws_ebs_volume" is  |
-            |                      |                  |             | "891106093485/us-    |
-            |                      |                  |             | west-2" representing |
-            |                      |                  |             | the name of the aws  |
-            |                      |                  |             | account region. for  |
-            |                      |                  |             | example,             |
-            |                      |                  |             |                      |
-            |                      |                  |             | filter={"parent_enti |
-            |                      |                  |             | ty.id":{"$in":["9c29 |
-            |                      |                  |             | 34fc-ff4d-11e9-8e11- |
-            |                      |                  |             | 76706df7fe01"]}}     |
-            |                      |                  |             |                      |
-            |                      |                  |             |                      |
-            +----------------------+------------------+-------------+----------------------+
+            |
+            |                   |                  |                   | ["9c2934fc-ff4d-  |
+            |                   |                  |                   | 11e9-8e11-        |
+            |                   |                  |                   | 76706df7fe01"]}}  |
+            |                   |                  |                   |                   |
+            |                   |                  |                   |                   |
+            +-------------------+------------------+-------------------+-------------------+
 
             for more information about filtering, refer to the
             filtering section of this guide.
+
+        SpecVersion:
+            The focus spec version of the report.
+            only the `focus` type takes it, and it defaults to 1.2.
 
         Type:
             The report type. examples of report types include, "activity", "audit", and
@@ -144,6 +51,8 @@ class CreateReportDownloadV1Request:
 
     FileName: str | None = None
     Filter: str | None = None
+
+    SpecVersion: str | None = None
 
     Type: str | None = None
 
@@ -188,6 +97,9 @@ class CreateReportDownloadV1Request:
         val = dictionary.get('filter', None)
         val_filter = val
 
+        val = dictionary.get('spec_version', None)
+        val_spec_version = val
+
         val = dictionary.get('type', None)
         val_type = val
 
@@ -195,6 +107,7 @@ class CreateReportDownloadV1Request:
         return cls(
             val_file_name,
             val_filter,
+            val_spec_version,
             val_type,
         )
 

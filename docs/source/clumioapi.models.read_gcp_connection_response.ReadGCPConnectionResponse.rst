@@ -43,6 +43,7 @@ clumioapi.models.read\_gcp\_connection\_response.ReadGCPConnectionResponse
       ~ReadGCPConnectionResponse.ProjectId
       ~ReadGCPConnectionResponse.ProjectName
       ~ReadGCPConnectionResponse.ProjectNumber
+      ~ReadGCPConnectionResponse.RegionConfiguration
       ~ReadGCPConnectionResponse.Regions
       ~ReadGCPConnectionResponse.TemplatePermissionSet
       ~ReadGCPConnectionResponse.Token

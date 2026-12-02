@@ -69,7 +69,6 @@ class AwsTemplatesV1Controller:
 
     def create_connection_template(
         self,
-        return_group_token: bool | None = None,
         body: create_connection_template_v1_request.CreateConnectionTemplateV1Request | None = None,
         **kwargs,
     ) -> create_aws_template_v2_response.CreateAWSTemplateV2Response:
@@ -77,8 +76,6 @@ class AwsTemplatesV1Controller:
         to a given configuration of asset types.
 
         Args:
-            return_group_token:
-                If passed as true, then the API will return grouping token for the template.
             body:
 
         """
@@ -90,9 +87,6 @@ class AwsTemplatesV1Controller:
         _url_path = '/connections/aws/templates'
 
         _query_parameters: dict[str, Any] = {}
-        _query_parameters = {
-            'return_group_token': return_group_token,
-        }
 
         resp_instance: create_aws_template_v2_response.CreateAWSTemplateV2Response
         # Execute request

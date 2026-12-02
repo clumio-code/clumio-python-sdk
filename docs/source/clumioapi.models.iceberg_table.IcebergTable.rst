@@ -37,14 +37,12 @@ clumioapi.models.iceberg\_table.IcebergTable
       ~IcebergTable.CreationTimestamp
       ~IcebergTable.DeletionTimestamp
       ~IcebergTable.DirectAssignmentPolicyId
-      ~IcebergTable.Embedded
       ~IcebergTable.EnvironmentId
       ~IcebergTable.HasDirectAssignment
       ~IcebergTable.Id
       ~IcebergTable.IsDeleted
       ~IcebergTable.IsSupported
       ~IcebergTable.LastBackupTimestamp
-      ~IcebergTable.Links
       ~IcebergTable.Name
       ~IcebergTable.Namespace
       ~IcebergTable.OrganizationalUnitId

@@ -56,8 +56,8 @@ class PolicyAdvancedSettings:
             Advanced settings for rds pitr configuration sync.
 
         AwsRdsResourceGranularBackup:
-            Settings for determining if a rds policy is created with standard or archive
-            tier.
+            Additional policy configuration settings for the
+            `aws_rds_resource_granular_backup` operation.
 
         Ec2MssqlDatabaseBackup:
             Additional policy configuration settings for the `ec2_mssql_database_backup`

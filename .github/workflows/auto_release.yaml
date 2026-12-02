@@ -15,7 +15,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4.3.1
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
   
       # 1. Extract the version number from setup.py using shell commands and add a 'v' prefix.
       - name: Extract Version from setup.py
@@ -28,7 +28,7 @@ jobs:
         # )
         run: |
           VERSION=$(sed -n "s/.*version *= *['\"]\(.*\)['\"].*/\1/p" setup.py)
-          
+
           TAG_NAME="v$VERSION"
           
           if [ -z "$VERSION" ]; then

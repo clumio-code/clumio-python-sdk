@@ -19,9 +19,12 @@ class GlueCompactionConfiguration:
 
         MinInputFiles
 
-        Status
+        Status:
+            Whether compaction is enabled. possible values include "enabled" and "disabled".
 
-        Strategy
+        Strategy:
+            The compaction strategy. possible values include "binpack", "sort", and
+            "z-order".
 
     """
 

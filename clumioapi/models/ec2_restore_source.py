@@ -19,7 +19,7 @@ class EC2RestoreSource:
     Attributes:
         BackupId:
             The clumio-assigned id of the ec2 instance backup to be restored. use the
-            [get /backups/aws/ec2-instances](#operation/list-aws-ec2-instances)
+            [get /backups/aws/ec2-instances](#operation/list-backup-aws-ec2-instances)
             endpoint to fetch valid values.
 
     """

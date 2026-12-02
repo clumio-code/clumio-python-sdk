@@ -94,9 +94,7 @@ class GcpProtectionGroupsV1Controller:
                 Controls which bucket UUID arrays are included in each protection group item.
                 When omitted, both `bucket_uuids` and `bucket_rule_matched_bucket_uuids` are
                 excluded
-                to reduce payload size. Counts (`bucket_count`, `manual_added_bucket_count`,
-                `bucket_rule_matched_bucket_count`) are always returned regardless of this
-                parameter.
+                to reduce payload size.
                 Valid values: `all`, `manual`, `bucket_rule`.
             lookback_days:
                 Calculate backup status stats for the last `lookback_days` days. When
@@ -429,9 +427,7 @@ class GcpProtectionGroupsV1ControllerPaginator:
                 Controls which bucket UUID arrays are included in each protection group item.
                 When omitted, both `bucket_uuids` and `bucket_rule_matched_bucket_uuids` are
                 excluded
-                to reduce payload size. Counts (`bucket_count`, `manual_added_bucket_count`,
-                `bucket_rule_matched_bucket_count`) are always returned regardless of this
-                parameter.
+                to reduce payload size.
                 Valid values: `all`, `manual`, `bucket_rule`.
             lookback_days:
                 Calculate backup status stats for the last `lookback_days` days. When

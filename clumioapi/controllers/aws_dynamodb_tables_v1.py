@@ -11,6 +11,7 @@ from clumioapi import sdk_version
 from clumioapi.controllers import base_controller
 from clumioapi.controllers.types import aws_dynamodb_tables_types
 from clumioapi.exceptions import clumio_exception
+from clumioapi.models import list_dynamo_db_table_pitr_intervals_response
 from clumioapi.models import list_dynamo_db_table_response
 from clumioapi.models import read_dynamo_db_table_response
 import requests
@@ -294,6 +295,110 @@ class AwsDynamodbTablesV1Controller:
 
         return resp_instance
 
+    def list_aws_dynamodb_table_pitr_intervals(
+        self,
+        table_id: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+        filter: (
+            aws_dynamodb_tables_types.ListAwsDynamodbTablePitrIntervalsV1FilterT
+            | aws_dynamodb_tables_types.ListAwsDynamodbTablePitrIntervalsV1FilterTypeDef
+            | None
+        ) = None,
+        **kwargs,
+    ) -> list_dynamo_db_table_pitr_intervals_response.ListDynamoDBTablePitrIntervalsResponse:
+        """Returns a list of time intervals (start timestamp and end timestamp) in which
+        the DynamoDB table
+        can be restored to a point in time from its SecureVault backups. Use these
+        intervals to choose
+        a valid `timestamp` for the
+        [POST /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table)
+        endpoint,
+        and set `continuous_backup.type` to `clumio_pitr` in that request.
+
+        Args:
+            table_id:
+                Performs the operation on the DynamoDB table with the specified ID.
+                Use the [GET /datasources/aws/dynamodb-tables](#operation/list-aws-dynamodb-
+                tables)
+                endpoint to fetch valid values.
+            limit:
+                Limits the size of the items returned in the response.
+            start:
+                Sets the page token used to browse the collection. Leave this parameter empty to
+                get the first page.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
+            filter:
+                Narrows down the results to only the items that satisfy the filter criteria. The
+                following table lists
+                the supported filter fields for this resource and the filter conditions that can
+                be applied on those fields:
+
+                +-----------+------------------+-----------------------------------------------+
+                |   Field   | Filter Condition |                  Description                  |
+                +===========+==================+===============================================+
+                | timestamp | $lte, $gt        | Filter PITR intervals whose range is "less    |
+                |           |                  | than or equal to" or                          |
+                |           |                  | "greater than" a given timestamp, in RFC-3339 |
+                |           |                  | format. The $gt                               |
+                |           |                  | condition is required. The window from $gt to |
+                |           |                  | $lte                                          |
+                |           |                  | (or to now, if $lte is not set) can be at     |
+                |           |                  | most 99 days.                                 |
+                |           |                  | For example, {"timestamp":{"$gt":"2024-01-    |
+                |           |                  | 01T00:00:00Z","$lte":"2024-01-02T00:00:00Z"}} |
+                +-----------+------------------+-----------------------------------------------+
+
+        """
+
+        def get_instance_from_response(resp: requests.Response) -> Any:
+            return list_dynamo_db_table_pitr_intervals_response.ListDynamoDBTablePitrIntervalsResponse.from_response(
+                resp
+            )
+
+        # Prepare query URL
+        _url_path = '/datasources/aws/dynamodb-tables/{table_id}/pitr-intervals'
+        _url_path = api_helper.append_url_with_template_parameters(
+            _url_path, {'table_id': table_id}
+        )
+
+        if start:
+            _url_path = f'{_url_path}?start={start}'
+
+        _query_parameters: dict[str, Any] = {}
+        _query_parameters = {
+            'limit': limit,
+            'filter': api_helper.to_filter_query_str(
+                filter, aws_dynamodb_tables_types.ListAwsDynamodbTablePitrIntervalsV1FilterT
+            ),
+        }
+
+        resp_instance: (
+            list_dynamo_db_table_pitr_intervals_response.ListDynamoDBTablePitrIntervalsResponse
+        )
+        # Execute request
+        resp: requests.Response
+        try:
+            resp = self.client.get(
+                _url_path,
+                headers=self.headers,
+                params=_query_parameters,
+                raw_response=True,
+                **kwargs,
+            )
+        except requests.exceptions.HTTPError as e:
+            resp = e.response
+
+        if not resp.ok:
+            error_str = f'list_aws_dynamodb_table_pitr_intervals for url {urllib.parse.unquote(resp.url)} failed.'
+            raise clumio_exception.ClumioException(error_str, resp=resp)
+
+        resp_instance = get_instance_from_response(resp)
+
+        return resp_instance
+
 
 class AwsDynamodbTablesV1ControllerPaginator:
     """A Controller to access Endpoints for aws-dynamodb-tables resource with pagination."""
@@ -471,6 +576,87 @@ class AwsDynamodbTablesV1ControllerPaginator:
                 embed=embed,
                 lookback_days=lookback_days,
                 **kwargs,
+            )
+            yield response
+            next_link = response.Links.Next  # type: ignore
+            if not next_link:
+                break
+            next_link = next_link.Href
+            if match := re.search(r'start=([^&]+)', next_link):  # type: ignore
+                start = match.group(1)
+            else:
+                raise clumio_exception.ClumioException(
+                    'Next link is malformed. Please contact clumio support.'
+                )
+
+    @retrying.retry(
+        retry_on_exception=requests.exceptions.ConnectionError,
+        wait_exponential_multiplier=2000,
+        stop_max_attempt_number=5,
+    )
+    def list_aws_dynamodb_table_pitr_intervals(
+        self,
+        table_id: str | None = None,
+        limit: int | None = None,
+        start: str | None = None,
+        filter: (
+            aws_dynamodb_tables_types.ListAwsDynamodbTablePitrIntervalsV1FilterT
+            | aws_dynamodb_tables_types.ListAwsDynamodbTablePitrIntervalsV1FilterTypeDef
+            | None
+        ) = None,
+        **kwargs,
+    ) -> Iterator[
+        list_dynamo_db_table_pitr_intervals_response.ListDynamoDBTablePitrIntervalsResponse
+    ]:
+        """Returns a list of time intervals (start timestamp and end timestamp) in which
+        the DynamoDB table
+        can be restored to a point in time from its SecureVault backups. Use these
+        intervals to choose
+        a valid `timestamp` for the
+        [POST /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table)
+        endpoint,
+        and set `continuous_backup.type` to `clumio_pitr` in that request.
+
+        Args:
+            table_id:
+                Performs the operation on the DynamoDB table with the specified ID.
+                Use the [GET /datasources/aws/dynamodb-tables](#operation/list-aws-dynamodb-
+                tables)
+                endpoint to fetch valid values.
+            limit:
+                Limits the size of the items returned in the response.
+            start:
+                Sets the page token used to browse the collection. Leave this parameter empty to
+                get the first page.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
+            filter:
+                Narrows down the results to only the items that satisfy the filter criteria. The
+                following table lists
+                the supported filter fields for this resource and the filter conditions that can
+                be applied on those fields:
+
+                +-----------+------------------+-----------------------------------------------+
+                |   Field   | Filter Condition |                  Description                  |
+                +===========+==================+===============================================+
+                | timestamp | $lte, $gt        | Filter PITR intervals whose range is "less    |
+                |           |                  | than or equal to" or                          |
+                |           |                  | "greater than" a given timestamp, in RFC-3339 |
+                |           |                  | format. The $gt                               |
+                |           |                  | condition is required. The window from $gt to |
+                |           |                  | $lte                                          |
+                |           |                  | (or to now, if $lte is not set) can be at     |
+                |           |                  | most 99 days.                                 |
+                |           |                  | For example, {"timestamp":{"$gt":"2024-01-    |
+                |           |                  | 01T00:00:00Z","$lte":"2024-01-02T00:00:00Z"}} |
+                +-----------+------------------+-----------------------------------------------+
+
+        """
+        controller = AwsDynamodbTablesV1Controller(self.controller)
+        while True:
+            response = controller.list_aws_dynamodb_table_pitr_intervals(
+                table_id=table_id, limit=limit, start=start, filter=filter, **kwargs
             )
             yield response
             next_link = response.Links.Next  # type: ignore

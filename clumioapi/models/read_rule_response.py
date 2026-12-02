@@ -22,6 +22,10 @@ class ReadRuleResponse:
         Embedded:
             Embedded responses related to the resource.
 
+        Etag:
+            The version of the rule. send it in the if-match header of an update to make the
+            update fail with http 412 if the rule changed after this read.
+
         Links:
             Urls to pages related to the resource.
 
@@ -73,7 +77,18 @@ class ReadRuleResponse:
             |                       |                           | sensitive key);          |
             |                       |                           | resources without a      |
             |                       |                           | name tag will have an    |
-            |                       |                           | empty asset name.        |
+            |                       |                           | empty asset name. match  |
+            |                       |                           | an empty asset name via  |
+            |                       |                           | $eq with an empty        |
+            |                       |                           | string, which is also    |
+            |                       |                           | accepted in              |
+            |                       |                           | $in/$not_in alongside    |
+            |                       |                           | another distinct name.   |
+            |                       |                           | $in/$not_in require at   |
+            |                       |                           | least two distinct       |
+            |                       |                           | values;                  |
+            |                       |                           | $contains/$not_contains  |
+            |                       |                           | reject an empty value.   |
             |                       |                           |                          |
             |                       |                           | {"asset_name":{"$eq":"my |
             |                       |                           | -asset"}}                |
@@ -142,10 +157,12 @@ class ReadRuleResponse:
     # ``Eq`` <-> key ``$eq``, ``Links`` <-> ``_links``, ``Type`` <-> ``@type``.
     _names: ClassVar[Dict[str, str]] = {
         'Embedded': '_embedded',
+        'Etag': '_etag',
         'Links': '_links',
     }
 
     Embedded: rule_embedded_.RuleEmbedded | None = None
+    Etag: str | None = None
     Links: rule_links_.RuleLinks | None = None
     Action: rule_action_.RuleAction | None = None
     Condition: str | None = None
@@ -193,6 +210,9 @@ class ReadRuleResponse:
         val = dictionary.get('_embedded', None)
         val_embedded = rule_embedded_.RuleEmbedded.from_dictionary(val)
 
+        val = dictionary.get('_etag', None)
+        val_etag = val
+
         val = dictionary.get('_links', None)
         val_links = rule_links_.RuleLinks.from_dictionary(val)
 
@@ -217,6 +237,7 @@ class ReadRuleResponse:
         # Return an object of this model
         return cls(
             val_embedded,
+            val_etag,
             val_links,
             val_action,
             val_condition,

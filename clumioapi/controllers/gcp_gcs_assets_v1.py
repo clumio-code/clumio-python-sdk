@@ -44,6 +44,7 @@ class GcpGcsAssetsV1Controller:
             | None
         ) = None,
         embed: str | None = None,
+        sort: str | None = None,
         **kwargs,
     ) -> list_gcpgcs_assets_response.ListGCPGCSAssetsResponse:
         """Returns a list of GCP GCS assets.
@@ -98,6 +99,24 @@ class GcpGcsAssetsV1Controller:
 
                 For more information about embedded links, refer to the Embedding
                 Referenced Resources section of this guide.
+            sort:
+                Sorts the results using one or more sortable fields. Prefix a field with a minus
+                sign
+                (`-`) for descending order. Multiple fields may be provided as a comma-separated
+                list,
+                in which case sorting is applied in the order the fields are provided.
+
+                The following table lists the supported sort fields for this resource:
+
+                +-------------------+---------------------------------------------+
+                |    Sort Field     |                 Description                 |
+                +===================+=============================================+
+                | name              | Sorts the results by GCS asset name.        |
+                +-------------------+---------------------------------------------+
+                | created_timestamp | Sorts the results by creation timestamp.    |
+                +-------------------+---------------------------------------------+
+                | updated_timestamp | Sorts the results by last update timestamp. |
+                +-------------------+---------------------------------------------+
         """
 
         def get_instance_from_response(resp: requests.Response) -> Any:
@@ -114,6 +133,7 @@ class GcpGcsAssetsV1Controller:
                 filter, gcp_gcs_assets_types.ListGcpGcsAssetsV1FilterT
             ),
             'embed': embed,
+            'sort': sort,
         }
 
         resp_instance: list_gcpgcs_assets_response.ListGCPGCSAssetsResponse
@@ -293,7 +313,9 @@ class GcpGcsAssetsV1Controller:
             start:
                 Sets the page token used to browse the collection. Leave this parameter empty to
                 get the first page.
-                Other pages can be traversed using HATEOAS links.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria. The
                 following table lists
@@ -378,6 +400,7 @@ class GcpGcsAssetsV1ControllerPaginator:
             | None
         ) = None,
         embed: str | None = None,
+        sort: str | None = None,
         **kwargs,
     ) -> Iterator[list_gcpgcs_assets_response.ListGCPGCSAssetsResponse]:
         """Returns a list of GCP GCS assets.
@@ -432,11 +455,29 @@ class GcpGcsAssetsV1ControllerPaginator:
 
                 For more information about embedded links, refer to the Embedding
                 Referenced Resources section of this guide.
+            sort:
+                Sorts the results using one or more sortable fields. Prefix a field with a minus
+                sign
+                (`-`) for descending order. Multiple fields may be provided as a comma-separated
+                list,
+                in which case sorting is applied in the order the fields are provided.
+
+                The following table lists the supported sort fields for this resource:
+
+                +-------------------+---------------------------------------------+
+                |    Sort Field     |                 Description                 |
+                +===================+=============================================+
+                | name              | Sorts the results by GCS asset name.        |
+                +-------------------+---------------------------------------------+
+                | created_timestamp | Sorts the results by creation timestamp.    |
+                +-------------------+---------------------------------------------+
+                | updated_timestamp | Sorts the results by last update timestamp. |
+                +-------------------+---------------------------------------------+
         """
         controller = GcpGcsAssetsV1Controller(self.controller)
         while True:
             response = controller.list_gcp_gcs_assets(
-                limit=limit, start=start, filter=filter, embed=embed, **kwargs
+                limit=limit, start=start, filter=filter, embed=embed, sort=sort, **kwargs
             )
             yield response
             next_link = response.Links.Next  # type: ignore
@@ -478,7 +519,9 @@ class GcpGcsAssetsV1ControllerPaginator:
             start:
                 Sets the page token used to browse the collection. Leave this parameter empty to
                 get the first page.
-                Other pages can be traversed using HATEOAS links.
+                The response carries the token for the next page in its `_links._next.href`
+                link; when that link
+                is absent, there are no more pages.
             filter:
                 Narrows down the results to only the items that satisfy the filter criteria. The
                 following table lists

@@ -20,6 +20,8 @@ class RDSConfigSyncAdvancedSetting:
         Apply:
             `immediate`, and `maintenance_window`.
             note that applying the setting "immediately" may cause unexpected downtime.
+            when this setting is given, the operation's `action_setting` must be
+            `immediate`.
 
     """
 

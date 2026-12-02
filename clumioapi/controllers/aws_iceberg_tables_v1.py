@@ -63,6 +63,15 @@ class AwsIcebergTablesV1Controller:
                 +---------------------------+------------------+-------------------------------+
                 |           Field           | Filter Condition |          Description          |
                 +===========================+==================+===============================+
+                | asset_id                  | $in              | The Clumio-assigned IDs of    |
+                |                           |                  | the Iceberg tables to return, |
+                |                           |                  | with other filters still      |
+                |                           |                  | applied.                      |
+                |                           |                  | For example,                  |
+                |                           |                  | filter={"asset_id":{"$in":["c |
+                |                           |                  | 764b152-5819-11ea-            |
+                |                           |                  | bb9f-b2e1c9a040ad"]}}         |
+                +---------------------------+------------------+-------------------------------+
                 | environment_id            | $eq              | The Clumio-assigned ID of the |
                 |                           |                  | AWS environment.              |
                 +---------------------------+------------------+-------------------------------+
@@ -325,6 +334,15 @@ class AwsIcebergTablesV1ControllerPaginator:
                 +---------------------------+------------------+-------------------------------+
                 |           Field           | Filter Condition |          Description          |
                 +===========================+==================+===============================+
+                | asset_id                  | $in              | The Clumio-assigned IDs of    |
+                |                           |                  | the Iceberg tables to return, |
+                |                           |                  | with other filters still      |
+                |                           |                  | applied.                      |
+                |                           |                  | For example,                  |
+                |                           |                  | filter={"asset_id":{"$in":["c |
+                |                           |                  | 764b152-5819-11ea-            |
+                |                           |                  | bb9f-b2e1c9a040ad"]}}         |
+                +---------------------------+------------------+-------------------------------+
                 | environment_id            | $eq              | The Clumio-assigned ID of the |
                 |                           |                  | AWS environment.              |
                 +---------------------------+------------------+-------------------------------+

@@ -36,6 +36,7 @@ clumioapi.models.ec2\_backup.EC2Backup
       ~EC2Backup.AwsRegion
       ~EC2Backup.BackupAmi
       ~EC2Backup.BackupTier
+      ~EC2Backup.BootMode
       ~EC2Backup.BrowsingFailedReason
       ~EC2Backup.ExpirationTimestamp
       ~EC2Backup.IamInstanceProfile
@@ -55,6 +56,7 @@ clumioapi.models.ec2\_backup.EC2Backup
       ~EC2Backup.StartTimestamp
       ~EC2Backup.SubnetNativeId
       ~EC2Backup.Tags
+      ~EC2Backup.TpmSupport
       ~EC2Backup.Type
       ~EC2Backup.UtilizedSizeInBytes
       ~EC2Backup.VpcNativeId

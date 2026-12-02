@@ -33,8 +33,8 @@ class DynamoDBTableRestoreTarget:
         BillingMode:
             The billing mode of the dynamodb table. possible values are provisioned or
             pay_per_request.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), this
-            is defaulted to the
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            this is defaulted to the
             configuration of source table if both 'billing_mode' and
             'provisioned_throughput' are empty or `null`.
 
@@ -42,16 +42,16 @@ class DynamoDBTableRestoreTarget:
             Indicates whether dynamodb contributor insights is enabled (true) or disabled
             (false)
             on the table.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), this
-            is defaulted to the
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            this is defaulted to the
             value set in backup if `null`.
 
         DeletionProtectionEnabled:
             Indicates whether dynamodb deletion protection is enabled (true) or disabled
             (false)
             on the table.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), this
-            is defaulted to the
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            this is defaulted to the
             value set in backup if `null`.
 
         EnvironmentId:
@@ -63,8 +63,8 @@ class DynamoDBTableRestoreTarget:
 
         GlobalSecondaryIndexes:
             Describes the global secondary indexes of the dynamodb table.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), a
-            subset of the source tables'
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            a subset of the source tables'
             global_secondary_indexes can be specified.
             the restored table will not have any global secondary indexes if this is
             specified empty or `null`.
@@ -74,13 +74,13 @@ class DynamoDBTableRestoreTarget:
             aws regions. if the table
             is not a global table, then this field has a value of `null`. possible values
             are 2017.11.29 or 2019.11.21.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), the
-            version is defaulted to 2019.11.21.
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            the version is defaulted to 2019.11.21.
 
         LocalSecondaryIndexes:
             Describes the local secondary indexes of the dynamodb table.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), a
-            subset of the source tables'
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            a subset of the source tables'
             local_secondary_indexes can be specified.
             the restored table will not have any local secondary indexes if this is
             specified empty or `null`.
@@ -89,8 +89,8 @@ class DynamoDBTableRestoreTarget:
             Indicates whether dynamodb continuous backup (pitr) is enabled (true) or
             disabled (false)
             on the table.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), this
-            is defaulted to the
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            this is defaulted to the
             value set in backup if `null`.
 
         ProvisionedThroughput:
@@ -99,7 +99,7 @@ class DynamoDBTableRestoreTarget:
         Replicas:
             Describes the replicas of the table, if the table is replicated across aws
             regions.
-            not applicable for [post /restores/aws/dynamodb](#operation/restore-aws-
+            not applicable for [post /restores/aws/dynamodb-tables](#operation/restore-aws-
             dynamodb-table) currently,
             but will be used to specify the replication group information in a future
             release.
@@ -118,8 +118,8 @@ class DynamoDBTableRestoreTarget:
         TableClass:
             The table class of the dynamodb table. possible values are standard or
             standard_infrequent_access.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), this
-            is defaulted to the
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            this is defaulted to the
             standard storage class if empty.
 
         TableName:

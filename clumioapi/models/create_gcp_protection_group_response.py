@@ -34,11 +34,13 @@ class CreateGCPProtectionGroupResponse:
         BucketCount:
             The total number of unique buckets in this protection group
             (manual + rule-matched, deduplicated).
+            omitted when the count is unavailable.
 
         BucketRule
 
         BucketRuleMatchedBucketCount:
             The number of buckets auto-included by the bucket rule.
+            omitted when the count is unavailable.
 
         BucketRuleMatchedBucketUuids:
             A bucket that is both directly assigned and rule-matched will appear
@@ -81,6 +83,7 @@ class CreateGCPProtectionGroupResponse:
             The number of buckets directly assigned to this protection group
             (via manual membership). does not include buckets auto-included by a
             bucket rule; see bucket_rule_matched_bucket_count for those.
+            omitted when the count is unavailable.
 
         ModifiedTimestamp:
             Modified time of the protection group in rfc-3339 format.
@@ -102,11 +105,13 @@ class CreateGCPProtectionGroupResponse:
             Cumulative count of all unexpired objects in each backup (any new or updated
             since
             the last backup) that have been backed up as part of this protection group.
+            omitted when statistics are unavailable.
 
         TotalBackedUpSizeBytes:
             Cumulative size of all unexpired objects in each backup (any new or updated
             since
             the last backup) that have been backed up as part of this protection group.
+            omitted when statistics are unavailable.
 
         Version:
             Version of the protection group. the version number is incremented every time

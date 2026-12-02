@@ -27,16 +27,16 @@ class StreamSpecification:
             is written to the stream for this table. valid values for viewtype
             are:
 
-            keys_only - only the key attributes of the modified item are written
+            - keys_only - only the key attributes of the modified item are written
             to the stream.
 
-            new_image - the entire item, as it appears after it was modified, is
+            - new_image - the entire item, as it appears after it was modified, is
             written to the stream.
 
-            old_image - the entire item, as it appeared before it was modified,
+            - old_image - the entire item, as it appeared before it was modified,
             is written to the stream.
 
-            new_and_old_images - both the new and the old item images of the item
+            - new_and_old_images - both the new and the old item images of the item
             are written to the stream.
 
     """

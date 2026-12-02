@@ -31,6 +31,7 @@ clumioapi.models.ami\_model.AmiModel
    
       ~AmiModel.AmiNativeId
       ~AmiModel.Architecture
+      ~AmiModel.BootMode
       ~AmiModel.HasEnaSupport
       ~AmiModel.HypervisorType
       ~AmiModel.ImageType
@@ -44,6 +45,7 @@ clumioapi.models.ami\_model.AmiModel
       ~AmiModel.RootDeviceType
       ~AmiModel.SriovNetSupport
       ~AmiModel.State
+      ~AmiModel.TpmSupport
       ~AmiModel.VirtualizationType
    
    

@@ -2,10 +2,10 @@
 # Copyright 2023. Clumio, A Commvault Company.
 #
 import dataclasses
-from typing import Any, ClassVar, Dict, Mapping, Optional, overload, TypeVar
+from typing import Any, Dict, Mapping, Optional, overload, Sequence, TypeVar
 
 from clumioapi import api_helper
-from clumioapi.models import iceberg_table_backup_links as iceberg_table_backup_links_
+from clumioapi.models import aws_tag_common_model as aws_tag_common_model_
 from clumioapi.models import model_summary as model_summary_
 import requests
 
@@ -17,8 +17,6 @@ class IcebergTableBackup:
     """Implementation of the 'IcebergTableBackup' model.
 
     Attributes:
-        Links
-
         AccountNativeId:
             The aws-assigned id of the account associated with this database at the time of
             backup.
@@ -41,11 +39,15 @@ class IcebergTableBackup:
         NewlyAddedSnapshots:
             The total count of the newly added snapshots in this backup.
 
-        Schema
+        Schema:
+            The schema of the iceberg table captured in this backup.
 
-        SnapshotCreatedAt
+        SnapshotCreatedAt:
+            The timestamp of when the iceberg snapshot was created. represented in rfc-3339
+            format.
 
-        SnapshotId
+        SnapshotId:
+            The id of the iceberg snapshot associated with this backup.
 
         StartTimestamp:
             The timestamp of when this backup started. represented in rfc-3339 format.
@@ -58,20 +60,15 @@ class IcebergTableBackup:
         TableName:
             The name of the iceberg table.
 
+        Tags:
+            The aws tags applied to the source s3 table at the time of backup.
+
         Type:
-            The type of catalog.
+            The record type of this backup.
             this field is always set to "iceberg_snapshot" or "iceberg_metadata".
 
     """
 
-    # Maps Python attribute names to API keys that cannot be recovered from the
-    # attribute name, so serialization round-trips correctly. E.g. attribute
-    # ``Eq`` <-> key ``$eq``, ``Links`` <-> ``_links``, ``Type`` <-> ``@type``.
-    _names: ClassVar[Dict[str, str]] = {
-        'Links': '_links',
-    }
-
-    Links: iceberg_table_backup_links_.IcebergTableBackupLinks | None = None
     AccountNativeId: str | None = None
     AwsRegion: str | None = None
     BackupAwsRegion: str | None = None
@@ -85,6 +82,7 @@ class IcebergTableBackup:
     Summary: model_summary_.ModelSummary | None = None
     TableId: str | None = None
     TableName: str | None = None
+    Tags: Sequence[aws_tag_common_model_.AwsTagCommonModel] | None = None
     Type: str | None = None
 
     def dict(self) -> Dict[str, Any]:
@@ -122,9 +120,6 @@ class IcebergTableBackup:
         if not dictionary:
             return None
         # Extract variables from the dictionary
-        val = dictionary.get('_links', None)
-        val_links = iceberg_table_backup_links_.IcebergTableBackupLinks.from_dictionary(val)
-
         val = dictionary.get('account_native_id', None)
         val_account_native_id = val
 
@@ -164,12 +159,18 @@ class IcebergTableBackup:
         val = dictionary.get('table_name', None)
         val_table_name = val
 
+        val = dictionary.get('tags', None)
+
+        val_tags = []
+        if val:
+            for value in val:
+                val_tags.append(aws_tag_common_model_.AwsTagCommonModel.from_dictionary(value))
+
         val = dictionary.get('type', None)
         val_type = val
 
         # Return an object of this model
         return cls(
-            val_links,
             val_account_native_id,
             val_aws_region,
             val_backup_aws_region,
@@ -183,6 +184,7 @@ class IcebergTableBackup:
             val_summary,
             val_table_id,
             val_table_name,
+            val_tags,
             val_type,
         )
 

@@ -29,10 +29,6 @@ clumioapi.models.role\_list\_links.RoleListLinks
 
    .. autosummary::
    
-      ~RoleListLinks.First
-      ~RoleListLinks.Last
-      ~RoleListLinks.Next
-      ~RoleListLinks.Prev
       ~RoleListLinks.Self
    
    

@@ -30,9 +30,6 @@ class CreateAWSTemplateV2Response:
         DeployableCloudformationUrl:
             The latest available url for the deployable template.
 
-        GroupToken:
-            Ignore.
-
         Resources:
             Categorised resources, based on the generated template, to be created manually
             by the user.
@@ -53,7 +50,6 @@ class CreateAWSTemplateV2Response:
     CloudformationUrl: str | None = None
     Config: template_configuration_v2_.TemplateConfigurationV2 | None = None
     DeployableCloudformationUrl: str | None = None
-    GroupToken: str | None = None
     Resources: categorised_resources_.CategorisedResources | None = None
     TerraformUrl: str | None = None
     raw_response: Optional[requests.Response] = None
@@ -105,9 +101,6 @@ class CreateAWSTemplateV2Response:
         val = dictionary.get('deployable_cloudformation_url', None)
         val_deployable_cloudformation_url = val
 
-        val = dictionary.get('group_token', None)
-        val_group_token = val
-
         val = dictionary.get('resources', None)
         val_resources = categorised_resources_.CategorisedResources.from_dictionary(val)
 
@@ -120,7 +113,6 @@ class CreateAWSTemplateV2Response:
             val_cloudformation_url,
             val_config,
             val_deployable_cloudformation_url,
-            val_group_token,
             val_resources,
             val_terraform_url,
         )

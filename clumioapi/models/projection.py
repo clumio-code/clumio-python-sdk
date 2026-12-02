@@ -21,8 +21,8 @@ class Projection:
     Attributes:
         NonKeyAttributes:
             Represents the non-key attribute names which will be projected into the index.
-            for [post /restores/aws/dynamodb](#operation/restore-aws-dynamodb-table), this
-            must be empty if
+            for [post /restores/aws/dynamodb-tables](#operation/restore-aws-dynamodb-table),
+            this must be empty if
             'projection_type' is all or keys_only, and non-empty if 'projection_type' is
             include.
 

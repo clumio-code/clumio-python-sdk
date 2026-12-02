@@ -58,6 +58,7 @@ clumioapi.models.aws\_connection.AWSConnection
       ~AWSConnection.StackName
       ~AWSConnection.TargetSetupStatus
       ~AWSConnection.TemplatePermissionSet
+      ~AWSConnection.TemplateType
       ~AWSConnection.Token
    
    

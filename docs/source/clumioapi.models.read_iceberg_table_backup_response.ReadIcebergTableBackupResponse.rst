@@ -34,7 +34,6 @@ clumioapi.models.read\_iceberg\_table\_backup\_response.ReadIcebergTableBackupRe
       ~ReadIcebergTableBackupResponse.BackupAwsRegion
       ~ReadIcebergTableBackupResponse.ExpirationTimestamp
       ~ReadIcebergTableBackupResponse.Id
-      ~ReadIcebergTableBackupResponse.Links
       ~ReadIcebergTableBackupResponse.NewlyAddedSnapshots
       ~ReadIcebergTableBackupResponse.Schema
       ~ReadIcebergTableBackupResponse.SnapshotCreatedAt
@@ -43,6 +42,7 @@ clumioapi.models.read\_iceberg\_table\_backup\_response.ReadIcebergTableBackupRe
       ~ReadIcebergTableBackupResponse.Summary
       ~ReadIcebergTableBackupResponse.TableId
       ~ReadIcebergTableBackupResponse.TableName
+      ~ReadIcebergTableBackupResponse.Tags
       ~ReadIcebergTableBackupResponse.Type
       ~ReadIcebergTableBackupResponse.raw_response
    

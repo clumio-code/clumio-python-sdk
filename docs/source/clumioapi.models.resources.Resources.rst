@@ -33,7 +33,6 @@ clumioapi.models.resources.Resources
       ~Resources.ClumioIamRoleArn
       ~Resources.ClumioSupportRoleArn
       ~Resources.EventRules
-      ~Resources.ServiceInstanceProfiles
       ~Resources.ServiceRoles
    
    

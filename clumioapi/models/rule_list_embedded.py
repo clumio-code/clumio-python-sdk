@@ -5,7 +5,7 @@ import dataclasses
 from typing import Any, Dict, Mapping, Optional, overload, Sequence, TypeVar
 
 from clumioapi import api_helper
-from clumioapi.models import rule as rule_
+from clumioapi.models import rule_with_e_tag as rule_with_e_tag_
 import requests
 
 T = TypeVar('T', bound='RuleListEmbedded')
@@ -23,7 +23,7 @@ class RuleListEmbedded:
 
     """
 
-    Items: Sequence[rule_.Rule] | None = None
+    Items: Sequence[rule_with_e_tag_.RuleWithETag] | None = None
 
     def dict(self) -> Dict[str, Any]:
         """Returns the dictionary representation of the model."""
@@ -65,7 +65,7 @@ class RuleListEmbedded:
         val_items = []
         if val:
             for value in val:
-                val_items.append(rule_.Rule.from_dictionary(value))
+                val_items.append(rule_with_e_tag_.RuleWithETag.from_dictionary(value))
 
         # Return an object of this model
         return cls(

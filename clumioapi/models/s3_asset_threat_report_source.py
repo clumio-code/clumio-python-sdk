@@ -5,10 +5,11 @@ import dataclasses
 from typing import Any, Dict, Mapping, Optional, overload, TypeVar
 
 from clumioapi import api_helper
-from clumioapi.models import s3_asset_backup_time_range as s3_asset_backup_time_range_
 from clumioapi.models import s3_asset_threat_scan_task as s3_asset_threat_scan_task_
 from clumioapi.models import \
     threat_report_protection_group_backup as threat_report_protection_group_backup_
+from clumioapi.models import \
+    threat_report_s3_asset_backup_time_range as threat_report_s3_asset_backup_time_range_
 import requests
 
 T = TypeVar('T', bound='S3AssetThreatReportSource')
@@ -42,7 +43,9 @@ class S3AssetThreatReportSource:
 
     """
 
-    BackupTimeRange: s3_asset_backup_time_range_.S3AssetBackupTimeRange | None = None
+    BackupTimeRange: (
+        threat_report_s3_asset_backup_time_range_.ThreatReportS3AssetBackupTimeRange | None
+    ) = None
     ProtectionGroupBackup: (
         threat_report_protection_group_backup_.ThreatReportProtectionGroupBackup | None
     ) = None
@@ -85,7 +88,7 @@ class S3AssetThreatReportSource:
             return None
         # Extract variables from the dictionary
         val = dictionary.get('backup_time_range', None)
-        val_backup_time_range = s3_asset_backup_time_range_.S3AssetBackupTimeRange.from_dictionary(
+        val_backup_time_range = threat_report_s3_asset_backup_time_range_.ThreatReportS3AssetBackupTimeRange.from_dictionary(
             val
         )
 

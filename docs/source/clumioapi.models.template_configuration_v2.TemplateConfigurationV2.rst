@@ -30,6 +30,7 @@ clumioapi.models.template\_configuration\_v2.TemplateConfigurationV2
    .. autosummary::
    
       ~TemplateConfigurationV2.AssetTypesEnabled
+      ~TemplateConfigurationV2.AvailableTemplateMinorVersion
       ~TemplateConfigurationV2.AvailableTemplateVersion
       ~TemplateConfigurationV2.Dynamodb
       ~TemplateConfigurationV2.Ebs

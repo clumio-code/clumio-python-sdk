@@ -23,7 +23,7 @@ class GCSProtectionGroupRestoreSource:
     Attributes:
         BackupId:
             The clumio-assigned id of the protection group backup to be restored. use the
-            [get /backups/gcp/protection-groups](#operation/list-backup-gcs-protection-
+            [get /backups/gcp/protection-groups](#operation/list-backup-gcp-protection-
             groups)
             endpoint to fetch valid values.
             note that only one of `backup_id` or `pitr` must be given.
@@ -33,6 +33,13 @@ class GCSProtectionGroupRestoreSource:
             within the protection group to restore from. use the
             [get /datasources/gcp/gcs-assets](#operation/list-gcp-gcs-assets)
             endpoint to fetch valid values.
+            if given, every listed asset must belong to the protection group and be
+            within your organizational unit, and the restore is rejected otherwise. if
+            omitted, every asset in the backup or protection group must be available and
+            within your organizational unit; clumio rejects the restore rather than
+            restoring only part of the protection group.
+            at most 2,500 assets can be restored in one request, whether listed here
+            or resolved from the protection group.
 
         ObjectFilters:
             Search for or restore only objects that pass the source object filter.
